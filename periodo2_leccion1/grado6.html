@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El puente levadizo — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🌉 El puente levadizo</h1>
+    <div class="sub">Cómo se prende y se apaga la corriente</div>
+  </header>
+
+  <!-- CARD 1: INTRODUCCIÓN AL INTERRUPTOR -->
+  <section class="card orange">
+    <h2>🌉 Imagina un puente levadizo</h2>
+    <p>En los castillos antiguos, había un puente que se podía subir o bajar. Cuando estaba <strong>abajo</strong>, los carros podían cruzar el foso. Cuando estaba <strong>arriba</strong>, nadie podía pasar.</p>
+    <p>Los interruptores funcionan igual: son <strong>puentes levadizos para los electrones</strong>. Cuando el puente está abajo, la corriente puede pasar. Cuando está arriba, la corriente se detiene.</p>
+    <div class="highlight-box">
+      <p><strong>💡 Idea clave:</strong> un interruptor no genera energía. Solo <em>decide</em> si la energía puede pasar o no.</p>
+    </div>
+    <div class="highlight-box box-g6">
+      <p><strong>💡 ¿Qué pasa con la energía cuando el puente está arriba?</strong> Cuando el interruptor está abierto, los electrones no desaparecen. La pila sigue empujando (hay voltaje), pero no hay flujo (corriente). Es como una manguera de agua con la llave cerrada: hay presión en la tubería, pero el agua no fluye.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: ABIERTO Y CERRADO -->
+  <section class="card">
+    <h2>🚦 Abierto y cerrado: ¡ojo con las palabras!</h2>
+    <p>En electrónica, las palabras "abierto" y "cerrado" significan lo contrario de lo que podrías imaginar. Aquí va la aclaración:</p>
+    <ul>
+      <li><strong>Circuito abierto (apagado):</strong> el camino está <em>roto</em>. Es como un puente levadizo <strong>arriba</strong>: no se puede pasar.</li>
+      <li><strong>Circuito cerrado (encendido):</strong> el camino está <em>completo</em>. Es como un puente levadizo <strong>abajo</strong>: se puede pasar.</li>
+    </ul>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/abierto_cerrado.png" target="_blank" rel="noopener">
+        <img src="img/abierto_cerrado.png" alt="Comparación entre un circuito abierto (luz apagada) y un circuito cerrado (luz encendida)" />
+      </a>
+      <figcaption><strong>Fig. 1:</strong> Abierto = apagado. Cerrado = encendido. Es lo contrario del lenguaje cotidiano. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p><strong>⚠️ Ojo con esto:</strong> cuando alguien dice "el circuito está cerrado", no significa que esté encerrado o bloqueado, sino que está <em>completo</em> y funcionando.</p>
+    </div>
+  </section>
+
+  <!-- CARD 3: TIPOS DE INTERRUPTORES -->
+  <section class="card slate">
+    <h2>🔘 Tres tipos de interruptores que usarás</h2>
+    <p>No todos los interruptores son iguales. Aquí están los tres que encontrarás en tu kit de electrónica:</p>
+    <h3>🔘 El pulsador (el más común)</h3>
+    <p>Solo funciona <strong>mientras lo mantienes presionado</strong>. Al soltarlo, el circuito se abre automáticamente. Es como el timbre de una puerta o el botón de reset de un videojuego.</p>
+    <h3>🔘 La palanca (el de la luz de tu cuarto)</h3>
+    <p>Mantiene su posición hasta que alguien lo cambia. Si lo pones arriba, queda arriba. Si lo pones abajo, queda abajo. Es como el interruptor de la luz de tu cuarto.</p>
+    <h3>🔘 El interruptor DIP (el de configuración)</h3>
+    <p>Es un grupo de pequeños interruptores en una sola pieza. Cada uno se puede poner arriba o abajo por separado. Se usa para <em>configurar</em> aparatos: por ejemplo, para elegir el idioma de un televisor o la dirección de un control remoto.</p>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/tipos_interruptores.png" target="_blank" rel="noopener">
+        <img src="img/tipos_interruptores.png" alt="Colección de diferentes tipos de interruptores: pulsadores, palancas, DIP switches y controladores" />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> En el mundo real existen muchas formas de interruptor: pulsadores, palancas, interruptores DIP. ¡Todos hacen lo mismo: abrir o cerrar el circuito! <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    <div class="highlight-box box-g6">
+      <p><strong>💡 El estado de reposo:</strong> cada interruptor tiene un estado "natural", es decir, cómo está cuando nadie lo está tocando. A ese estado se le llama <strong>estado de reposo</strong>.</p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li>El <strong>pulsador</strong>, en reposo, está abierto (no pasa corriente).</li>
+        <li>La <strong>palanca</strong>, en reposo, mantiene la última posición que le dieron.</li>
+        <li>El <strong>interruptor DIP</strong>, en reposo, mantiene la configuración que le pusieron.</li>
+      </ul>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/pulsador_vs_dip.png" target="_blank" rel="noopener">
+        <img src="img/pulsador_vs_dip.png" alt="Comparación entre un pulsador y un interruptor DIP: el pulsador vuelve a su estado al soltarlo; el DIP mantiene la configuración" />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> Pulsador vs. interruptor DIP. El pulsador solo actúa mientras lo presionas; el DIP mantiene la posición que le pusiste. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="highlight-box box-g6">
+      <p><strong>🛡️ A prueba de fallos:</strong> los buenos sistemas se detienen de forma segura cuando algo falla. Por eso un ascensor activa sus frenos si se rompe un cable, y un microondas se apaga si abres la puerta. La seguridad no depende de que todo funcione siempre, sino de que, si algo falla, el sistema quede en el estado más seguro.</p>
+    </div>
+  </section>
+
+  <!-- TALLER DISTRIBUIDO EN DOS SEMANAS -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El puente levadizo humano</h2>
+    <p>Antes de tocar cables, vas a representar con tu cuerpo cómo funciona un interruptor. Después, construirás tu propio interruptor casero con materiales sencillos. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <div class="highlight-box">
+      <p><strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo en el aula (con el kit del colegio) o llevarlo a casa si tienes acceso a los materiales. Tu docente te dirá cuál elegir.</p>
+    </div>
+
+    <h3>📅 Semana 1: El puente levadizo humano (sin materiales)</h3>
+    <p><strong>Objetivo:</strong> Representar con el cuerpo cómo funciona un interruptor.</p>
+    <h4>1. Preparación del circuito (circuito cerrado)</h4>
+    <p><strong>Formación:</strong> los estudiantes se ubican en círculo, todos mirando hacia la espalda de la persona de adelante, y apoyan suavemente sus manos en los hombros del compañero del frente.</p>
+    <p><strong>El flujo (corriente):</strong> al dar la señal, el grupo empieza a dar pasos hacia adelante al mismo ritmo. Mientras las manos sigan apoyadas en los hombros, el "flujo de energía" avanza sin interrupciones.</p>
+    <h4>2. La acción del puente levadizo (el interruptor)</h4>
+    <p><strong>Apertura del circuito:</strong> a una orden del docente (o cuando un estudiante designado decide actuar como "interruptor"), la persona levanta los brazos y se echa hacia atrás.</p>
+    <p><strong>Regla física:</strong> al romperse el contacto físico, todo el círculo debe <strong>congelarse inmediatamente</strong>. No puede avanzar nadie porque el paso de la corriente se interrumpió en ese punto exacto.</p>
+    <p><strong>Cierre del circuito:</strong> cuando el "puente" vuelve a bajar sus manos sobre los hombros del compañero, la conexión se restablece y el grupo puede reanudar la marcha.</p>
+
+    <h3>📅 Semana 2: Construye tu propio interruptor</h3>
+    <p><strong>Objetivo:</strong> Construir un interruptor casero y comprobar cómo abre y cierra el circuito.</p>
+    <h4>Materiales</h4>
+    <ul>
+      <li>Un trozo de cartón rectangular (de unos 10 × 5 cm).</li>
+      <li>Un clip metálico grande.</li>
+      <li>Dos chinches o encuadernadores metálicos.</li>
+      <li>Una pila de 3 V o 5 V.</li>
+      <li>Un LED.</li>
+      <li>Una resistencia de 330 Ω.</li>
+      <li>Dos cables caimán (uno rojo, uno negro) o cinta pegante (transparente) o cinta aislante (negra) para unir los componentes.</li>
+    </ul>
+
+    <!-- BLOQUE DE SEGURIDAD (R-SEG-01: después de materiales, antes de procedimiento) -->
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si vas a cortar cables, usa gafas de protección y hazlo sobre la mesa. Recoge el cabello largo y evita mangas sueltas o accesorios colgantes.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la pila, verifica que los cables no estén tocándose entre sí sin pasar por el LED y la resistencia. Un cortocircuito calienta la pila y puede dañarla.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Voltaje seguro:</strong> trabaja siempre con 3 V o 5 V. Nunca uses voltajes de pared (110 V o 220 V).</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la pila de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
+    </div>
+
+    <h4>Procedimiento</h4>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/interruptor_casero_paso_a_paso.png" target="_blank" rel="noopener">
+        <img src="img/interruptor_casero_paso_a_paso.png" alt="Cuatro pasos del montaje del interruptor casero con un clip metálico: fijar el clip con un chinche, colocar el segundo chinche, comparar el circuito abierto (LED apagado) y el cerrado (LED encendido)" />
+      </a>
+      <figcaption><strong>Fig. 4:</strong> El montaje del interruptor casero, paso a paso. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    <ol>
+      <li><strong>Observa el clip.</strong> Verás que tiene un <strong>doblez natural</strong> (una curva en forma de J o V). Ese doblez no es un defecto: es lo que permitirá que el clip funcione como una palanca con resorte.</li>
+      <li><strong>Fija el clip al cartón con un chinche.</strong> El chinche debe atravesar uno de los bucles del clip, del lado opuesto al doblez. El clip debe poder girar libremente alrededor del chinche.</li>
+      <li><strong>Coloca el segundo chinche.</strong> Clávalo en el cartón, a unos dos centímetros del extremo libre del clip. Ese es el <strong>contacto estático</strong>.</li>
+      <li><strong>Conecta un cable al pivote.</strong> Con el caimán rojo, muerde el primer chinche.</li>
+      <li><strong>Conecta el segundo cable al contacto estático.</strong> Con el caimán negro, muerde el segundo chinche.</li>
+      <li><strong>Prueba el movimiento.</strong> Al presionar el clip, el LED enciende. Al soltarlo, se apaga.</li>
+    </ol>
+    
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1.5rem;">
+      <p>
+        <strong>🚀 Del clip a la placa:</strong> el mismo principio de abrir y
+        cerrar que acabas de construir con un clip es el que usan los
+        interruptores microscópicos que se soldan en las placas de los aparatos
+        electrónicos. La diferencia está en el tamaño, no en el principio.
+      </p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El interruptor que salvó vidas</h2>
+    <p>A finales del siglo XIX, los trenes eléctricos empezaron a reemplazar a los de vapor. Eran más rápidos y limpios, pero también más peligrosos: si el maquinista se desmayaba o soltaba los controles, el tren seguía avanzando sin conductor.</p>
+    <p>En 1902, un inventor afroamericano llamado <strong>Granville Woods</strong> (1856–1910) tuvo una idea revolucionaria: diseñó un sistema que <strong>detenía el tren automáticamente si el maquinista dejaba de presionar un interruptor</strong>. Era un interruptor que debía mantenerse accionado todo el tiempo; si el maquinista lo soltaba, el tren se detenía.</p>
+    <p>Ese invento, llamado <strong>"dead man's switch"</strong> (interruptor del hombre muerto), se convirtió en un estándar de seguridad. Hoy es un principio básico de la ingeniería: <strong>los sistemas deben fallar de forma segura</strong>.</p>
+    <span class="fuente">Fuentes: archivos históricos de la patente de Granville Woods.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El arte de esconder los interruptores.</strong> 
+      ¿Te has fijado en que los interruptores de tu casa son cada vez más pequeños y discretos? Eso no es casualidad. Los diseñadores industriales y los ingenieros trabajan juntos para que los interruptores sean fáciles de usar pero casi invisibles. En los automóviles modernos, por ejemplo, los interruptores de las ventanas están escondidos en el apoyabrazos, y en los celulares, los botones son solo pequeños relieves. El diseño (arte) y la electrónica (ingeniería) se unen para que la tecnología no estorbe. ¿Te imaginas un mundo con interruptores gigantes en cada pared?
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL CON LA INFOGRAFÍA -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <figure class="figura-ruta figura-ruta--amplia">
+    <a href="img/infografia_grado6.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado6.png" alt="Infografía: El puente levadizo. Cómo se prende y se apaga la corriente. Incluye los tres tipos de interruptores, el estado de reposo, el interruptor casero con clip y el principio a prueba de fallos." />
+    </a>
+    <figcaption><strong>Fig. 5:</strong> Repaso visual del Puente Levadizo. <em>(Toca la imagen para ampliarla)</em></figcaption>
+  </figure>
+
+  <!-- PODCAST -->
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El puente levadizo</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🚦</span><span><strong>Abierto y cerrado:</strong> por qué en electrónica significan lo contrario que en el lenguaje cotidiano.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🌉</span><span><strong>El puente levadizo:</strong> la analogía que explica el interruptor.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔘</span><span><strong>Los tres tipos:</strong> pulsador, palanca e interruptor DIP.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>Granville Woods:</strong> el inventor del interruptor que salvó vidas.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado6.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado6.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box box-g6">
+    <p>
+      <strong>🧠 Conexión con la IA: decisiones de sí o no.</strong> Como viste
+      en esta misma lección, un interruptor solo tiene dos estados:
+      <strong>abierto</strong> (no pasa la corriente) o <strong>cerrado</strong>
+      (sí pasa). Una inteligencia artificial también reduce sus operaciones a
+      dos estados: <strong>sí o no</strong>, <strong>0 o 1</strong>. Los
+      circuitos que ejecutan IA tienen millones de interruptores microscópicos
+      que se abren y se cierran para representar esos 0 y 1. Una decisión
+      compleja, como reconocer una imagen, se descompone en millones de
+      decisiones de sí o no.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si una IA solo puede decir sí o no, ¿cómo
+      crees que logra responder algo tan complejo como reconocer una imagen?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: ¿Qué descubriste hoy?</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El puente levadizo:</strong> ¿Por qué un interruptor es como un puente levadizo? ¿Qué pasa con la energía cuando el puente está arriba (circuito abierto)?</li>
+      <li><strong>Abierto y cerrado:</strong> ¿Qué significa "circuito abierto" y qué significa "circuito cerrado"? ¿Por qué en electrónica significan lo contrario que en el lenguaje cotidiano?</li>
+      <li><strong>Los tipos de interruptores:</strong> ¿Cuál es la diferencia entre un pulsador, una palanca y un interruptor DIP? ¿En qué situación usarías cada uno?</li>
+      <li><strong>El estado de reposo:</strong> ¿Qué es el estado de reposo de un interruptor? ¿Cómo es el estado de reposo de un pulsador, de una palanca y de un interruptor DIP?</li>
+      <li><strong>El diseño de interruptores (Dato STEAM):</strong> ¿Por qué los diseñadores esconden los interruptores? ¿Cómo influye el arte en la electrónica?</li>
+      <li><strong>La conexión con la IA:</strong> Si una IA toma decisiones basadas en millones de "sí" o "no", ¿qué crees que pasaría si una de esas decisiones es incorrecta? ¿Cómo podría afectar a las personas?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (R-FAM-03) -->
+  <section class="info-familia">
+    <h3>🏡 Una conversación de sobremesa</h3>
+    <p>
+      ¿Sabían que el interruptor de la luz de su casa funciona igual que el puente
+      levadizo de un castillo? Si esta semana su hija o hijo llega hablando de
+      puentes, chinches y clips, no hace falta que se sienten a "estudiar": basta
+      con que le pregunten qué pasó cuando el puente estaba arriba. La charla
+      puede surgir mientras lavan los platos o van en el bus. No hay nada que
+      firmar; la idea es que el descubrimiento se comparta.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g6">
+      <strong>🌉 Bajaste el puente levadizo.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

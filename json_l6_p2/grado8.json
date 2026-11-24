@@ -1,0 +1,18 @@
+{
+  "DocentePlanAula": "José Vicente Concha Escobar",
+  "GradoPlanAula": "Octavo (8°)",
+  "AreaPlanAula": "Tecnología e Informática",
+  "PeriodoPlanAula": "Segundo Periodo — Año escolar 2027 (Semanas 24 a 25)",
+  "EjeGeneradorPlanAula": "El control lógico de la corriente y su materialización en una PCB.",
+  "PreguntaProblematizadoraPlanAula": "¿Cómo podemos materializar un diseño lógico en una placa de circuito impreso (PCB) funcional y duradera?",
+  "MacroCompetenciaPlanAula": "Desarrollar en los estudiantes las competencias tecnológicas, informáticas y de pensamiento computacional necesarias para comprender la lógica digital, el control de la corriente y la materialización en hardware (PCB), y su proyección hacia la Inteligencia Artificial.",
+  "DBA1PlanAula": "Identifica interruptores, pulsadores y compuertas lógicas básicas (NOT, AND, OR, XOR), y reconoce cómo las resistencias Pull-Up y Pull-Down mantienen estable la señal digital.",
+  "EvidenciaAprendizaje1PlanAula": "• Explica la función de las capas de tierra en la PCB.\n• Identifica componentes SMD.\n• Reconoce el archivo Gerber.",
+  "DBA2PlanAula": "Reconoce las diferencias entre una protoboard y una PCB, y los procesos de diseño, fabricación y ensamblaje de componentes SMD.",
+  "EvidenciaAprendizaje2PlanAula": "• Diseña una PCB en EasyEDA con pistas y capas de tierra.\n• Genera un archivo Gerber.\n• Explica el proceso de soldadura SMD.",
+  "DBA3PlanAula": "Analiza la relación entre el diseño de hardware (PCBs, chips, GPU y TPU) y el funcionamiento de la inteligencia artificial.",
+  "EvidenciaAprendizaje3PlanAula": "• Reconoce las GPU y TPU como hardware para IA.\n• Analiza el impacto del ruido y las tolerancias.\n• Propone soluciones de diseño.",
+  "ExploracionSaberesPreviosPlanAula": "1. SABERES PREVIOS (10 min): Conversatorio «¿Cómo se convierte un diseño en una placa física?» y «¿Qué es un archivo Gerber?». Introducir el proceso de fabricación industrial.\n2. DESARROLLO (30 min): Taller «El arte de soldar». Diseñar una PCB en EasyEDA con pistas y capas de tierra. Generar el archivo Gerber. Explicar la técnica de soldadura SMD y las tolerancias.\n3. CIERRE (15 min): Analizar el impacto de las tolerancias en circuitos de precisión. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?\n⚠️ LISTA DE SEGURIDAD: No manipular placas conectadas a la corriente. Usar solo 3V o 5V. Si se suelda, usar cautín con supervisión.",
+  "RecursosPlanAula": "• Materiales impresos: bitácora, guía PDF, datasheets.\n• Recursos digitales: computadora, navegador, portal web, simulador EasyEDA, audio-guías.\n• Audio-guías: diseñadas para escucharse en familia o con amigos.\n• Materiales de taller: PCB real (opcional), componentes SMD (para observar), lupa, cautín (opcional).",
+  "EvaluacionPlanAula": "• FORMATIVA (continua): observación del diseño de PCB y la comprensión del proceso de fabricación. Revisión de la bitácora.\n• ACOMPAÑAMIENTO FAMILIAR (formativo, sin certificación): los audio-guías se ofrecen para escuchar en familia. NO es tarea, NO requiere firma (ver Anexo Pedagógico, secciones 2 y 5).\n• METACOGNITIVA: preguntas de cierre («¿Qué es una capa de tierra?», «¿Cómo se genera un archivo Gerber?»).\n• SUMATIVA: diseño de PCB en EasyEDA, generación de archivo Gerber, explicación de soldadura SMD, prueba escrita final.\n• COEVALUACIÓN: trabajo en equipo durante el taller, con rúbrica de colaboración.\n\nNota: Ver Anexo Pedagógico «El acompañamiento familiar como conversación, no como verificación», adjunto al Plan de Área."
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La ciudad impresa — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🔵 La ciudad impresa</h1>
+    <div class="sub">¿A qué se parece una PCB?</div>
+  </header>
+
+  <!-- Card 1: La analogía de la ciudad -->
+  <section class="card blue">
+    <h2>🏙️ Una PCB es como una ciudad en miniatura</h2>
+    <p>
+      Si miras una PCB con atención, verás que no es solo un pedazo de plástico
+      verde. Es como una <strong>ciudad planificada</strong>:
+    </p>
+    <ul>
+      <li>Las <strong>pistas de cobre</strong> son las <strong>avenidas y calles</strong> por donde viaja la información y la energía (los "autos" son los electrones).</li>
+      <li>Los <strong>componentes</strong> (chips, resistencias, condensadores) son los <strong>edificios, fábricas o casas</strong> donde ocurre la acción.</li>
+      <li>Las <strong>vías</strong> (pequeños agujeros metálicos) son como <strong>túneles o pasos a desnivel</strong> que permiten que las calles cambien de nivel sin chocar entre sí.</li>
+      <li>La <strong>serigrafía</strong> (las letras y marcas blancas en la placa) son los <strong>letreros de las calles</strong> y los nombres de los edificios (como R1, C1, U1).</li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <!-- Guarda esta imagen como 'pcb_ciudad_vias.png' en tu carpeta img/ -->
+      <a href="img/pcb_ciudad_vias.png" target="_blank" rel="noopener">
+        <img src="img/pcb_ciudad_vias.png" alt="Diagrama comparativo de una ciudad real con calles y puentes frente a una PCB con pistas de cobre, vías y componentes como R1 y C1." />
+      </a>
+      <figcaption>
+        Fig. 1: La analogía de la ciudad y la PCB. Observa cómo las avenidas se convierten en pistas de cobre y los pasos a desnivel en vías que conectan diferentes capas sin cortocircuitos.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Diseñar una PCB es como ser un arquitecto urbano: hay que evitar embotellamientos (cortocircuitos), planificar rutas cortas y eficientes, y dejar espacio para todos los servicios.
+      </p>
+    </div>
+  </section>
+
+  <!-- Card 2: Protoboard vs. PCB y Puente de IA -->
+  <section class="card">
+    <h2>🆚 Protoboard vs. PCB: el salto de lo temporal a lo permanente</h2>
+    <p>
+      Ya conoces la protoboard. Es excelente para experimentar, pero tiene limitaciones:
+    </p>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Característica</th><th>Protoboard</th><th>PCB (Placa de Circuito Impreso)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conexiones</strong></td>
+            <td>Cables sueltos que pueden salirse o enredarse.</td>
+            <td>Pistas de cobre fijas y grabadas en la placa.</td>
+          </tr>
+          <tr>
+            <td><strong>Tamaño</strong></td>
+            <td>Grande y voluminosa.</td>
+            <td>Compacta, ligera y adaptada al diseño.</td>
+          </tr>
+          <tr>
+            <td><strong>Durabilidad</strong></td>
+            <td>Temporal; se desarma fácilmente.</td>
+            <td>Permanente y resistente a vibraciones.</td>
+          </tr>
+          <tr>
+            <td><strong>Apariencia</strong></td>
+            <td>"Espagueti" de cables.</td>
+            <td>Ordenada, profesional y estética.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PUENTE HACIA LA IA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #e3f2fd; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> así como una ciudad necesita un buen
+        diseño urbano para funcionar sin atascos, una PCB necesita un buen
+        diseño de pistas para que los datos viajen rápido. Los sistemas de IA
+        dependen de hardware muy bien diseñado para procesar información a gran
+        velocidad.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🗺️ Planear las rutas antes de generar el Gerber</h2>
+    <p>
+      Cuando diseñas en un aplicativo (como EasyEDA), el programa te ayuda a trazar las rutas sin cruces indebidos y a exportar el archivo <strong>Gerber</strong>, que guarda el plano de pistas y capas de tu placa.
+    </p>
+    <p>
+      En esta ruta el propósito es diseñar y generar el archivo <strong>Gerber</strong> en el aplicativo, sin depender de esperar envíos externos durante el periodo (solo de manera opcional quienes deseen podrán gestionar la fabricación física aparte).
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Trazando la ciudad en el aplicativo y generando el Gerber</h2>
+    <p>Vas a comparar un circuito en la protoboard con su versión en PCB y a generar el archivo <strong>Gerber</strong> desde un aplicativo de diseño, sin necesidad de esperar entregas externas.</p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Un circuito sencillo que hayas armado o visto en protoboard (por ejemplo, un LED con resistencia y pulsador).</li>
+      <li>Computadora con acceso a internet y un aplicativo de diseño de PCB (como EasyEDA o Tinkercad).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Haz una lista de los cables y componentes de tu circuito de protoboard.</li>
+      <li>Abre el aplicativo de diseño y coloca los componentes equivalentes (identificando sus etiquetas como R1, LED1 o SW1).</li>
+      <li>Traza las "avenidas" (pistas de cobre) evitando cruces que generen cortocircuitos y revisa cómo quedaría el diseño.</li>
+      <li>Genera el archivo <strong>Gerber</strong> del proyecto dentro del aplicativo.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #e3f2fd; margin-top: 1.5rem;">
+      <p><strong>🏙️ La ciudad está lista:</strong> Has visto cómo los cables de la protoboard se transforman en rutas ordenadas sobre una PCB y cómo se prepara su archivo Gerber en el aplicativo.</p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Seguridad y protección:</strong> 
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li style="margin-bottom: 0.4rem;">
+          <strong>Soldador:</strong> Si en algún momento participas en soldadura, hazlo siempre bajo la supervisión de un adulto y en un lugar ventilado.
+        </li>
+        <li>
+          <strong>Estática:</strong> Antes de manipular componentes electrónicos sensibles (como chips o SMD), descarga la electricidad estática tocando una superficie metálica conectada a tierra o usando una <strong>pulsera antiestática</strong>.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 De las "cajas de cables" a los circuitos integrados</h2>
+    <p>
+      En los años 50, las computadoras ocupaban habitaciones enteras y tenían miles de cables que conectaban válvulas de vacío. Un solo cable suelto podía detener toda la máquina. La invención del circuito integrado y la mejora de las PCBs permitieron meter miles de componentes en un espacio minúsculo y mucho más confiable.
+    </p>
+    <span class="fuente">Fuentes: historia de la computación.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g7); background: #e3f2fd; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de la Ciudad Impresa. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>La ciudad impresa</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛣️</span><span><strong>Las avenidas de cobre:</strong> cómo viajan las señales por la placa.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🌉</span><span><strong>Las vías:</strong> los "túneles" que evitan choques entre pistas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🆚</span><span><strong>Protoboard vs. PCB:</strong> por qué dar el salto al diseño impreso.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado7.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g7); background: #e3f2fd;">
+    <p>
+      <strong>🧠 Conexión con la IA: rutas eficientes para datos rápidos.</strong> En
+      una ciudad, si las calles son estrechas o hay demasiados cruces mal
+      diseñados, se forma un trancón y nadie llega a tiempo. En una PCB ocurre
+      algo parecido: si las pistas están mal trazadas, las señales eléctricas
+      pueden sufrir interferencias o retrasos. Los sistemas de IA —que se
+      apoyan en hardware especializado como las <strong>GPUs</strong> (por ejemplo,
+      las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> de Google—
+      necesitan que los datos viajen de forma rápida y ordenada entre chips y
+      memorias. Un buen diseño de rutas es clave para que la tecnología
+      funcione sin atascos.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si tuvieras que diseñar las "calles" por donde
+      viajan los datos de una IA, ¿qué priorizarías: que el camino sea lo más
+      corto y directo posible, o que pase por muchos lugares aunque tarde más?
+      ¿Por qué?
+    </p>
+  </div>  
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: el arquitecto de la placa</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Por qué se compara una PCB con una <strong>ciudad planificada</strong>?</li>
+      <li>¿Qué función cumplen las <strong>vías</strong> en una placa de circuito impreso?</li>
+      <li>¿Cuál es la principal diferencia entre armar un circuito en una <strong>protoboard</strong> y diseñarlo para una <strong>PCB</strong> (y generar su archivo <strong>Gerber</strong>)?</li>
+      <li>¿Por qué importa el buen diseño de rutas en el hardware que sostiene la IA (como GPUs y TPUs)?</li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g7); background: #e3f2fd;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado la mirada comparativa de grado 7°!</strong> Aprendiste a ver una PCB como una ciudad ordenada y a generar su archivo Gerber. Explora las demás miradas de esta sexta lección:</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <!-- LÍNEA DE TIEMPO DEL PERIODO (GRADO 7°) -->
+  <section class="card blue">
+    <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 7°</h2>
+    <p>Recorre las lecciones vistas en grado 7° durante este periodo para repasar o conectar conceptos:</p>
+    <ol style="line-height: 1.7;">
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado7.html">Fundamentos de electricidad y circuitos básicos (Grado 7°)</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado7.html">Interruptores, pulsadores y control inicial (Grado 7°)</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado7.html">Compuertas lógicas básicas y toma de decisiones (Grado 7°)</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado7.html">Estabilidad de señal: Pull-Up y Pull-Down (Grado 7°)</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado7.html">Propiedad del Inverso (Complemento) (Grado 7°)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">La ciudad impresa (Grado 7°)</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

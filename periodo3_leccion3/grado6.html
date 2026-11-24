@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El dato que cuenta historias — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 El dato que cuenta historias</h1>
+    <div class="sub">Observar, registrar y graficar datos</div>
+  </header>
+
+  <section class="card orange">
+    <h2>🔢 ¿Qué es un dato?</h2>
+    <p>
+      Imagina que miras el termómetro de tu casa. Marca 25°C. Ese número es un <strong>dato</strong>. Por sí solo, no dice mucho. Pero si lo miras cada hora durante un día, obtienes una lista: 20°C, 21°C, 25°C, 28°C, 30°C... Ahí empieza a aparecer una <strong>historia</strong>: la temperatura sube al mediodía y baja en la noche.
+    </p>
+    <p>
+      Un dato es un valor que representa algo del mundo. Puede ser un número (25), un texto ("soleado") o una imagen. Lo importante es que se pueda registrar y comparar.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/termometro.png" target="_blank" rel="noopener">
+        <img src="img/termometro.png" alt="Termómetro marcando 25 grados centígrados" />
+      </a>
+      <figcaption>
+        Fig. 1: Un termómetro. El número que marca es un dato.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Un dato aislado no dice mucho. Pero cuando registras muchos datos y los comparas, aparecen patrones e historias.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📝 Registrando datos</h2>
+    <p>
+      Para registrar datos, necesitas una <strong>tabla</strong>. En la primera columna pones la hora, y en la segunda, la temperatura. Así:
+    </p>
+    <div class="tabla-scroll">
+      <table style="max-width: 300px; margin: 20px auto;">
+        <thead><tr><th>Hora</th><th>Temperatura</th></tr></thead>
+        <tbody>
+          <tr><td>8:00 a.m.</td><td>20°C</td></tr>
+          <tr><td>10:00 a.m.</td><td>23°C</td></tr>
+          <tr><td>12:00 p.m.</td><td>28°C</td></tr>
+          <tr><td>2:00 p.m.</td><td>30°C</td></tr>
+          <tr><td>4:00 p.m.</td><td>26°C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Esa tabla es un <strong>conjunto de datos</strong>. Ahora, si los dibujas en una gráfica, la historia se vuelve visible: la temperatura sube hasta el mediodía y luego baja.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/grafica_temperatura_simple.png" target="_blank" rel="noopener">
+        <img src="img/grafica_temperatura_simple.png" alt="Gráfica simple de la temperatura a lo largo del día" />
+      </a>
+      <figcaption>
+        Fig. 2: La gráfica de la temperatura. Los puntos suben y bajan, mostrando un patrón.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>📈 ¿Por qué las gráficas son útiles?</h2>
+    <p>
+      Las gráficas convierten una tabla de números en una imagen. Eso hace que sea mucho más fácil ver patrones: ¿la temperatura sube? ¿baja? ¿se mantiene? Una gráfica te lo dice en un segundo.
+    </p>
+    <p>
+      Los científicos y los ingenieros usan gráficas todo el tiempo para entender los datos que recogen de sus sensores.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Registrando la temperatura</h2>
+    <p>Vas a usar la micro:bit para registrar la temperatura y ver cómo cambia en una gráfica.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador (para MakeCode).</li>
+      <li>Micro:bit (opcional; el simulador funciona igual).</li>
+      <li>Cable USB (si usas la micro:bit física).</li>
+      <li>Cuaderno de bitácora.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    
+    <p><strong>Paso 1: Escribe el algoritmo.</strong></p>
+    <p>Antes de tocar MakeCode, escribe en tu bitácora los pasos que debe seguir el programa:</p>
+    <ol>
+      <li>Inicio.</li>
+      <li>Leer la temperatura.</li>
+      <li>Mostrar la temperatura en la matriz de LEDs.</li>
+      <li>Esperar 5 segundos.</li>
+      <li>Repetir desde el paso 2.</li>
+      <li>Fin.</li>
+    </ol>
+
+    <p><strong>Paso 2: Convierte el algoritmo en un programa.</strong></p>
+    <p>Ahora, en MakeCode, arrastra los bloques que corresponden a cada paso:</p>
+    <ol>
+      <li>Arrastra el bloque <code>para siempre</code>.</li>
+      <li>Dentro, coloca el bloque <code>mostrar número (temperatura °C)</code>.</li>
+      <li>Debajo, coloca el bloque <code>pausa (ms)</code> y escribe 5000 (5 segundos).</li>
+      <li>Ejecuta el programa en el simulador.</li>
+    </ol>
+
+    <p><strong>Paso 3: Observa y registra.</strong></p>
+    <ol>
+      <li>Anota en tu bitácora los valores que aparecen en la matriz de LEDs.</li>
+      <li>Dibuja una gráfica simple con los datos de tu tabla.</li>
+      <li>Responde: ¿la temperatura subió, bajó o se mantuvo?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de registrar datos y graficarlos. Eso es lo que hacen los científicos de datos: recogen datos, los organizan y buscan patrones. ¡Estás dando tu primer paso hacia la IA!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la micro:bit física, manipúlala con cuidado.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 De las tablillas de arcilla al registro digital</h2>
+    <p>
+      A menudo pensamos que el análisis y el registro de datos son inventos exclusivos de la era informática, pero la realidad es que <strong>registrar el mundo para entenderlo</strong> es una de las actividades más antiguas de la humanidad.
+    </p>
+    <p>
+      Hace más de dos milenios, los astrónomos babilonios no tenían computadoras ni pantallas LED, pero tenían algo igual de poderoso: la paciencia y la constancia. Escribían meticulosamente sobre <strong>tablillas de arcilla</strong> los movimientos de los planetas, las fases lunares y la posición de las estrellas. Al acumular datos durante décadas, lograron identificar patrones recurrentes, lo que les permitió anticipar eclipses y comprender los ciclos del tiempo.
+    </p>
+    <p>
+      Lo fascinante de este paralelismo es ver cómo la esencia de la ciencia no ha cambiado: ayer, un astrónomo babilónico apuntando notas en una tablilla de arcilla; hoy, un estudiante usando una micro:bit para registrar datos de temperatura o luz. En ambos casos, el objetivo es exactamente el mismo: <strong>convertir la observación del entorno en información útil</strong> para descifrar cómo funciona el universo.
+    </p>
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¿Te imaginas qué dirían aquellos antiguos astrónomos si vieran la velocidad con la que hoy podemos recopilar y procesar miles de datos con un pequeño chip en la mano?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la astronomía babilónica.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del dato que cuenta historias. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El dato que cuenta historias</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔢</span><span><strong>El dato:</strong> por qué un número aislado no dice nada, pero una serie de datos cuenta una historia.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📊</span><span><strong>La gráfica:</strong> cómo visualizar los datos para encontrar patrones.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Los babilonios:</strong> los primeros registros de datos de la historia.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: ¿Qué descubriste hoy?</h3>
+    <ul>
+      <li>¿Qué es un dato? Descríbelo con tus palabras.</li>
+      <li>¿Para qué sirve una tabla de datos?</li>
+      <li>¿Qué ventaja tienen las gráficas sobre las tablas?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #fff8e1; border-left: 4px solid var(--c-g6); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>📊 Registraste tu primer dato.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html" class="btn-estacion">🚰 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🧱 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🧠 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La unicidad del complemento — Grado 11°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+    <h1 style="margin-top: 0.6rem;">🔴 La unicidad del complemento</h1>
+    <div class="sub">La Ley de Involución y los buffers que estabilizan las señales</div>
+  </header>
+
+  <!-- CARD 1: LA PREGUNTA QUE CAMBIA TODO -->
+  <section class="card" style="border-left-color: var(--c-g11);">
+    <h2>🧮 ¿Puede una señal tener dos inversos?</h2>
+    <p>En lógica digital, el <strong>complemento</strong> de una señal es su inverso: si la señal es 1, su complemento es 0; si es 0, su complemento es 1. Pero, ¿puede una señal tener dos complementos diferentes? La respuesta es <strong>no</strong>. El complemento de una señal es <strong>único</strong>.</p>
+    <p>Esta propiedad se llama <strong>Unicidad del Complemento</strong> y es uno de los teoremas fundamentales del álgebra de Boole. Si no fuera cierta, un chip inversor (como el 7404) podría tener dos salidas diferentes para el mismo voltaje de entrada, lo que haría imposible diseñar circuitos confiables.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+      <p><strong>💡 Idea clave:</strong> la unicidad del complemento garantiza que cada señal tenga un único inverso. Sin esta certeza, el hardware digital no podría funcionar.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: LA LEY DE INVOLUCIÓN -->
+  <section class="card">
+    <h2>🔄 La Ley de Involución</h2>
+    <p>Si el complemento de A es <span style="text-decoration: overline;">A</span>, entonces el complemento del complemento de A es A. Esto se conoce como la <strong>Ley de Involución</strong>:</p>
+    <div class="formula">
+      <span style="text-decoration: overline;">A̅</span> = A
+    </div>
+    <p>En palabras sencillas: <strong>la doble negación devuelve el estado original</strong>. Si una señal se invierte dos veces, vuelve a ser la misma. Esta ley es la base de los <strong>buffers</strong>: circuitos que amplifican y estabilizan una señal sin invertirla.</p>
+    <p>Un buffer se puede construir con dos compuertas NOT en serie: la primera invierte la señal, la segunda la vuelve a invertir. El resultado es la señal original, pero más fuerte y estable.</p>
+  </section>
+
+  <!-- CARD 3: EL BUFFER -->
+  <section class="card slate">
+    <h2>⚡ El buffer: el guardián de la señal</h2>
+    <p>Un <strong>buffer</strong> (o amplificador de señal) es un circuito que recibe una señal débil y la entrega fortalecida, sin cambiar su valor lógico. Se usa cuando una señal debe viajar largas distancias o alimentar muchos componentes.</p>
+    <ul>
+      <li><strong>Sin buffer:</strong> la señal se debilita y puede llegar distorsionada.</li>
+      <li><strong>Con buffer:</strong> la señal llega fuerte y estable.</li>
+    </ul>
+    <p>El chip 7407 es un ejemplo de buffer no inversor. El chip 7404 es un inversor. La diferencia está en la Ley de Involución: el buffer no invierte la señal; el inversor sí.</p>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El buffer y la estabilidad de la señal</h2>
+    <p>Vas a comparar el comportamiento de un inversor (7404) y un buffer (usando dos NOT en serie o el 7407). <strong>Este taller se desarrolla en tres semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>Chip 7404 (inversor).</li>
+      <li>Chip 7407 (buffer) o dos compuertas NOT del 7404.</li>
+      <li>LEDs, resistencias de 330Ω.</li>
+      <li>Cables (jumpers).</li>
+      <li>Fuente de 5V.</li>
+      <li>Multímetro (para medir la señal).</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo 5V. Verifica la polaridad antes de encender. Si debes cortar cables, usa gafas de protección y hazlo sobre la mesa. Supervisión constante del docente. Descarga la estática antes de tocar los chips (ESD).</p>
+    </div>
+
+    <h3>📅 Semana 1: El inversor (7404)</h3>
+    <p><strong>Objetivo:</strong> Comprobar que el inversor cambia el estado de la señal.</p>
+    <ol>
+      <li>Monta el chip 7404 en la protoboard.</li>
+      <li>Conecta una entrada a un pulsador y la salida a un LED.</li>
+      <li>Prueba: cuando presionas el pulsador, el LED se apaga (o se enciende, según la lógica).</li>
+      <li>Anota la tabla de verdad del inversor.</li>
+    </ol>
+
+    <h3>📅 Semana 2: El buffer con dos NOT</h3>
+    <p><strong>Objetivo:</strong> Comprobar que dos inversores en serie devuelven la señal original.</p>
+    <ol>
+      <li>Conecta la salida del primer NOT a la entrada del segundo NOT.</li>
+      <li>Conecta la entrada del primer NOT a un pulsador y la salida del segundo NOT a un LED.</li>
+      <li>Prueba: cuando presionas el pulsador, el LED se enciende (la señal no se invierte).</li>
+      <li>Reflexiona: ¿por qué la doble negación devuelve el estado original?</li>
+    </ol>
+
+    <h3>📅 Semana 3: La estabilidad de la señal</h3>
+    <p><strong>Objetivo:</strong> Analizar por qué el buffer es importante en los sistemas de IA.</p>
+    <ol>
+      <li>Investiga cómo se usan los buffers en las GPU y los chips de IA.</li>
+      <li>Responde: ¿qué pasaría si una señal de datos se debilitara antes de llegar al procesador?</li>
+      <li>Reflexiona: ¿cómo se relaciona la unicidad del complemento con la confiabilidad de los sistemas críticos?</li>
+    </ol>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El hombre que demostró la unicidad</h2>
+    <p>En 1904, Edward V. Huntington formuló los axiomas del álgebra de Boole. Entre ellos, demostró que el complemento de un elemento es único. Esta demostración sentó las bases de la lógica digital moderna. Sin la unicidad del complemento, los chips inversores no podrían funcionar de manera confiable.</p>
+    <span class="fuente">Fuente: Archivos históricos de la American Mathematical Society.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: La sinfonía de los electrones.</strong> 
+      Los buffers de los chips de IA trabajan a frecuencias de gigahercios (miles de millones de ciclos por segundo). A esa velocidad, las señales pueden debilitarse o distorsionarse por la capacitancia parásita de las pistas. Los ingenieros diseñan buffers que restauran la señal, como un director de orquesta que mantiene el ritmo de los músicos. La física de los semiconductores y la ingeniería de radiofrecuencia se unen para que la IA funcione.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g11); background: #fef2f2; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de la Unicidad del Complemento. Mientras tanto, repasa los conceptos con las imágenes del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>La unicidad del complemento</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>La unicidad:</strong> por qué una señal solo puede tener un inverso.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔄</span><span><strong>La Ley de Involución:</strong> la doble negación devuelve el estado original.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado11.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+    <p>
+      <strong>🧠 Conexión con la IA: la certeza como base de la confianza.</strong> 
+      Los chips de IA contienen millones de buffers que restauran las señales para que los datos no se corrompan. La unicidad del complemento y la Ley de Involución garantizan que cada operación lógica sea predecible. En sistemas críticos (como los frenos de un vehículo autónomo), la Verificación Formal de Modelos (VFM) se basa en estos principios para demostrar que el sistema nunca tomará una decisión peligrosa.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si un buffer no pudiera restaurar una señal debilitada, ¿qué tipo de errores podría cometer un sistema de IA que depende de esa señal?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: la certeza que sostiene la tecnología</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>La unicidad del complemento:</strong> ¿Por qué una señal no puede tener dos inversos? ¿Qué pasaría si los tuviera?</li>
+      <li><strong>La Ley de Involución:</strong> ¿Qué dice la ley y cómo se aplica en la construcción de un buffer?</li>
+      <li><strong>El buffer:</strong> ¿Qué es un buffer y por qué es importante para la estabilidad de las señales?</li>
+      <li><strong>El inversor vs. el buffer:</strong> ¿Cuál es la diferencia entre el 7404 (inversor) y el 7407 (buffer)?</li>
+      <li><strong>La sinfonía de los electrones (Dato STEAM):</strong> ¿Cómo se relacionan los buffers con la física de los semiconductores y la ingeniería de radiofrecuencia?</li>
+      <li><strong>La conexión con la IA:</strong> ¿Por qué la Verificación Formal de Modelos (VFM) es crucial en sistemas críticos como los frenos de un vehículo autónomo?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>Esta lección trabaja conceptos abstractos de lógica digital y estabilidad de señales. En casa pueden conversar sobre situaciones donde "hay que estar seguro, no solo probar": un ascensor, un freno, un marcapasos. No hay tarea, no se requiere su firma. Si el estudiante quiere contar lo que aprendió, escúchelo con interés. Esa conversación es la evidencia.</p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g11">
+      <strong>🔴 Entraste al umbral de la mirada experta.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

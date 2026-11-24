@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energía estable para los LEDs — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 Energía estable para los LEDs</h1>
+    <div class="sub">El regulador 7805 y el filtrado</div>
+  </header>
+
+  <!-- CARD 1: EL PROBLEMA DE LA ENERGÍA INESTABLE -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>⚡ El problema de la energía inestable</h2>
+    <p>
+      Los LEDs, como todos los componentes electrónicos, necesitan una energía estable para funcionar correctamente. Si el voltaje varía (por ejemplo, porque la pila se está agotando o porque hay picos de energía), el LED puede parpadear, apagarse o incluso quemarse.
+    </p>
+    <p>
+      Lo mismo ocurre con los chips lógicos que controlan los LEDs. Los chips son muy sensibles a las variaciones de voltaje. Para resolver este problema, los ingenieros usan <strong>reguladores de voltaje</strong>, como el famoso <strong>7805</strong>, que recibe un voltaje mayor (por ejemplo, 9V o 12V) y lo convierte en <strong>5V estables</strong>.
+    </p>
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p><strong>💡 Idea clave:</strong> el regulador 7805 actúa como un "filtro" que garantiza que la energía que llega a los LEDs y chips sea siempre de 5V, sin importar las variaciones de la fuente original.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: ¿CÓMO FUNCIONA EL 7805? -->
+  <section class="card">
+    <h2>🔧 ¿Cómo funciona el 7805?</h2>
+    <p>
+      El 7805 tiene tres patas: <strong>entrada</strong> (voltaje alto), <strong>tierra</strong> (GND) y <strong>salida</strong> (5V regulados). Internamente, contiene un circuito que compara el voltaje de salida con una referencia interna y ajusta la corriente para mantener los 5V.
+    </p>
+    <p>
+      Además, en la mayoría de los circuitos se le añaden dos condensadores: uno a la entrada y otro a la salida. Estos condensadores <strong>filtran el rizado</strong> (las pequeñas variaciones de voltaje) y hacen que la señal sea aún más estable.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_7805.png" target="_blank" rel="noopener">
+        <img src="img/circuito_7805.png" alt="Circuito esquemático del regulador 7805 con condensadores de entrada y salida" />
+      </a>
+      <figcaption>
+        Fig. 1: El circuito típico del 7805. El condensador de entrada (C1) filtra el ruido de la fuente, y el de salida (C2) estabiliza los 5V. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p><strong>📌 El rizado:</strong> Es la pequeña variación de voltaje que queda después de la rectificación. Los condensadores lo "suavizan" para que el chip reciba una energía limpia.</p>
+    </div>
+  </section>
+
+  <!-- CARD 3: SIMULACIÓN EN TINKERCAD -->
+  <section class="card slate">
+    <h2>💻 Simulación en Tinkercad</h2>
+    <p>
+      Para entender cómo funciona el 7805, nada mejor que simularlo. En Tinkercad Circuits puedes montar el circuito y medir los voltajes con el multímetro virtual.
+    </p>
+    <ol>
+      <li>Coloca un regulador 7805 en la protoboard.</li>
+      <li>Conecta una fuente de 9V a la pata de entrada (IN).</li>
+      <li>Conecta la pata de tierra (GND) a la línea negativa de la protoboard.</li>
+      <li>Mide el voltaje en la pata de salida (OUT) con el multímetro. Debería ser aproximadamente 5V.</li>
+      <li>Agrega un condensador de 10 µF entre la salida y tierra. Observa cómo el voltaje se estabiliza aún más.</li>
+    </ol>
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+      <p><strong>🚀 Reto:</strong> ¿Qué pasa si cambias la fuente de 9V por una de 12V? ¿El voltaje de salida sigue siendo 5V? ¿Por qué?</p>
+    </div>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Análisis del regulador 7805</h2>
+    <p>Vas a analizar el comportamiento del 7805 y a comprobar cómo la energía inestable afecta a los circuitos lógicos. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>Regulador 7805.</li>
+      <li>Condensador electrolítico de 10 µF (para la salida).</li>
+      <li>Condensador electrolítico de 10 µF (opcional, para la entrada).</li>
+      <li>Resistencia de 330Ω y un LED.</li>
+      <li>Pila de 9V o fuente de laboratorio.</li>
+      <li>Multímetro.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo voltajes de 9V o 12V. Nunca conectes el 7805 a la red eléctrica de pared (110V o 220V). Verifica la polaridad del condensador electrolítico antes de conectarlo (la franja blanca marca el negativo).</p>
+    </div>
+
+    <h3>📅 Semana 1: Montaje y verificación</h3>
+    <p><strong>Objetivo:</strong> Comprender cómo el 7805 regula el voltaje y verificar su funcionamiento con el multímetro.</p>
+    <ol>
+      <li><strong>Monta el circuito básico:</strong> Conecta el 7805 con la entrada a 9V, la tierra a GND y la salida a una resistencia de 330Ω en serie con un LED.</li>
+      <li><strong>Mide el voltaje de salida:</strong> Con el multímetro en modo V=, mide entre la pata de salida y tierra. Anota el valor.</li>
+      <li><strong>Agrega el condensador de protección:</strong> Coloca el condensador electrolítico de 10 µF entre la salida y tierra. Mide de nuevo el voltaje. ¿Hay diferencia?</li>
+    </ol>
+
+    <h3>📅 Semana 2: Análisis y optimización</h3>
+    <p><strong>Objetivo:</strong> Analizar cómo la energía inestable afecta al circuito y cómo el regulador y el condensador lo protegen.</p>
+    <ol>
+      <li><strong>Simula en Tinkercad:</strong> Monta el mismo circuito en Tinkercad y compara los resultados con el montaje físico.</li>
+      <li><strong>Prueba con diferentes fuentes:</strong> Cambia la fuente de 9V por una de 12V. Mide la salida. ¿Sigue siendo 5V? ¿Por qué?</li>
+      <li><strong>Analiza el rizado:</strong> ¿Qué pasaría si no tuvieras el condensador? ¿Cómo afectaría al LED?</li>
+      <li><strong>Registra en tu bitácora:</strong> Responde: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+    </ol>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El chip que estabilizó la electrónica</h2>
+    <p>En la década de 1970, los circuitos integrados comenzaron a popularizarse. Pero había un problema: los chips lógicos necesitaban voltajes muy estables, y las fuentes de la época no siempre los proporcionaban. </p>
+    <p>La empresa <strong>Fairchild Semiconductor</strong> desarrolló una serie de reguladores de voltaje integrados, entre ellos el famoso <strong>7805</strong>. Su éxito fue tal que se convirtió en un estándar de la industria y todavía se sigue usando hoy, casi 50 años después.</p>
+    <span class="fuente">Fuentes: archivos históricos de Fairchild Semiconductor y la historia de los circuitos integrados.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El marcapasos que no se detiene.</strong> 
+      Los marcapasos modernos tienen reguladores de voltaje como el 7805 para garantizar que el corazón reciba pulsos eléctricos estables, sin importar si la batería se está agotando. La electrónica de precisión, la medicina y la física se unen para crear dispositivos que mantienen una vida latiendo. ¿Sabías que un marcapasos puede durar hasta 10 años funcionando sin interrupciones?
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Regulador 7805. Mientras tanto, repasa los conceptos con las imágenes del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El regulador 7805</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo obtener 5V estables a partir de una fuente de mayor voltaje:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>Energía inestable:</strong> por qué los chips necesitan voltajes estables.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔧</span><span><strong>El 7805:</strong> cómo funciona el regulador y por qué se le añaden condensadores.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧪</span><span><strong>El taller:</strong> cómo simular y medir el 7805 en Tinkercad.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: energía estable para sistemas inteligentes.</strong> Los chips de IA consumen mucha energía y necesitan voltajes muy estables. Si la energía fluctúa, los datos pueden corromperse y el modelo puede fallar. Los centros de datos de IA están diseñados con fuentes de alimentación redundantes y reguladores como el 7805 para garantizar que cada chip reciba energía limpia. Sin estabilidad energética, no hay inteligencia artificial.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿Por qué crees que una fluctuación de voltaje podría afectar el entrenamiento de un modelo de IA?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: estabilizar la energía para pensar</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El problema de la energía inestable:</strong> ¿Por qué los LEDs y chips necesitan un voltaje estable?</li>
+      <li><strong>El regulador 7805:</strong> ¿Cuál es su función y cómo la cumple?</li>
+      <li><strong>El rizado y el filtrado:</strong> ¿Qué es el rizado y cómo lo filtran los condensadores?</li>
+      <li><strong>El marcapasos que no se detiene (Dato STEAM):</strong> ¿Cómo se relaciona el 7805 con la estabilidad de los dispositivos médicos?</li>
+      <li><strong>La conexión con la IA:</strong> ¿Por qué los centros de datos de IA necesitan energía estable para funcionar?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (Variante para 9°) -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      En esta lección, los estudiantes analizan cómo estabilizar la energía (5V) a partir de fuentes variables y cómo esto se relaciona con el funcionamiento de los chips y la inteligencia artificial. Pueden conversar sobre situaciones donde "hay que estar seguro, no solo probar": un ascensor, un freno, un marcapasos. No se necesita firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9">
+      <strong>🌐 Estabilizaste la energía.</strong> Ya viste cómo el regulador 7805 protege los circuitos. Si quieres explorar otras formas de mirar el mismo fenómeno, las demás páginas están abiertas.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

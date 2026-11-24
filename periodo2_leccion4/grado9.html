@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El laboratorio de lógica — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 El laboratorio de lógica</h1>
+    <div class="sub">La NAND universal y la detección de diferencias con XOR</div>
+  </header>
+
+  <!-- CARD 1: LA NAND COMO COMPUERTA UNIVERSAL -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🧱 La compuerta universal: NAND</h2>
+    <p>
+      Las compuertas básicas son NOT, AND, OR y XOR. Pero, ¿y si te dijera que con <strong>un solo tipo de compuerta</strong> puedes construir otras compuertas lógicas? Esa compuerta es la <strong>NAND</strong> (que significa "NOT AND", es decir, un AND seguido de un NOT).
+    </p>
+    <p>
+      La NAND es especial porque es <strong>universal</strong>: con compuertas NAND (como las del chip 7400 o 74HC00) se pueden armar comportamientos NOT, AND, OR y XOR. Por eso es un bloque fundamental en la electrónica digital.
+    </p>
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p><strong>💡 Idea clave:</strong> la NAND es universal. A partir de una misma compuerta NAND puedes construir otras funciones lógicas conectándolas entre sí.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: CONSTRUYENDO NOT, AND Y OR CON NAND -->
+  <section class="card">
+    <h2>🔧 Construyendo NOT, AND y OR con NAND</h2>
+    <h3>🙃 NOT con NAND (puenteando entradas)</h3>
+    <p>
+      Si unes o puenteas las dos entradas de una compuerta NAND a la misma señal <strong>A</strong>, ambas entradas reciben el mismo valor (0 y 0, o 1 y 1). Como una NAND invierte el resultado de un AND, el circuito actúa como un <strong>NOT</strong>: si entra 0 sale 1, y si entra 1 sale 0.
+    </p>
+    <h3>🤝 AND con NAND</h3>
+    <p>
+      Si tomas una compuerta NAND con las entradas <strong>A</strong> y <strong>B</strong> y conectas su salida a una segunda NAND con las entradas puenteadas (que funciona como NOT), se invierte la salida negada y obtienes el comportamiento de un <strong>AND</strong>.
+    </p>
+    <h3>🛣️ OR con NAND</h3>
+    <p>
+      Si niegas por separado las entradas <strong>A</strong> y <strong>B</strong> puenteando cada una en su propia compuerta NAND, y llevas esas dos señales invertidas a una tercera NAND, el resultado final equivale a una compuerta <strong>OR</strong>.
+    </p>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuitos_not_and_or_con_nand.png" target="_blank" rel="noopener">
+        <img src="img/circuitos_not_and_or_con_nand.png" alt="Circuitos NOT, AND y OR construidos con compuertas NAND, mostrando las entradas puenteadas" />
+      </a>
+      <figcaption>Fig. 1: Construyendo NOT (a), AND (b) y OR (c) a partir de compuertas NAND puenteando entradas donde corresponde. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 3: LA XOR Y LA DETECCIÓN DE DIFERENCIAS -->
+  <section class="card slate">
+    <h2>🤨 La XOR: el juez de coherencia</h2>
+    <p>
+      La compuerta XOR (O Exclusiva) tiene una regla muy particular: su salida es 1 solo cuando las entradas son diferentes (0 y 1, o 1 y 0). Si las entradas son iguales (0 y 0, o 1 y 1), la salida es 0.
+    </p>
+    <p>
+      ¿Para qué sirve? En los sistemas digitales, la XOR se usa como un <strong>"juez de coherencia"</strong>: verifica si dos señales son iguales o diferentes. Por ejemplo, en un sistema de seguridad, si un sensor dice 0 y el otro dice 1, la XOR se activa y enciende una alarma. Si ambos sensores dicen lo mismo, no hay discrepancia.
+    </p>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p><strong>⚠️ Un dato importante:</strong> la XOR no se puede construir con dos interruptores simples. Requiere una combinación de compuertas más compleja. Por eso se usa su símbolo específico en los esquemas.</p>
+    </div>
+  </section>
+
+  <!-- CARD 4: CÓMO LEER LA HOJA DE DATOS DE UN CHIP 74XX -->
+  <section class="card">
+    <h2>📄 Cómo leer la hoja de datos de un chip 74xx</h2>
+    <p>
+      Antes de montar cualquier compuerta con un chip, necesitas saber cómo está organizado por dentro. Los chips de la familia 74xx (como el 7400, el 7404, el 7408, el 7432 y el 7402) siguen una numeración de pines ordenada, aunque cada chip distribuye sus compuertas según su diseño.
+    </p>
+
+    <h3>🔢 El pin 1 y la muesca: la brújula del chip</h3>
+    <p>
+      Todos los chips tienen una <strong>muesca</strong> (una pequeña hendidura semicircular) o un <strong>punto</strong> grabado en una de sus esquinas. Ese es el extremo donde está el <strong>pin 1</strong>. Si no ves la muesca, busca el punto: siempre está junto al pin 1.
+    </p>
+
+    <!-- IMAGEN DE TINKERCAD: AMBAS ORIENTACIONES -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/tinkercad_orientaciones.png" target="_blank" rel="noopener">
+        <img src="img/tinkercad_orientaciones.png" alt="Captura de pantalla de Tinkercad mostrando la protoboard en vertical (como en el teléfono) y horizontal (como en el TV), con el punto blanco del pin 1 en diferentes posiciones" />
+      </a>
+      <figcaption>
+        Fig. 2: Así se ve el chip en Tinkercad. <strong>A la izquierda (vertical, como en el teléfono):</strong> el punto blanco (pin 1) está arriba a la izquierda. <strong>A la derecha (horizontal, como en el TV):</strong> el punto blanco (pin 1) está abajo a la izquierda. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>🔍 ¿Dónde está el pin 1 en Tinkercad?</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        La regla es simple: <strong>el pin 1 siempre está junto al punto blanco</strong>. No importa si la protoboard está parada o acostada; solo tienes que buscar el punto y contar desde ahí en sentido antihorario.
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li>
+          <strong>Si la protoboard está parada (vertical, como en el teléfono):</strong> el punto blanco está arriba a la izquierda. El pin 1 es el primero de la fila izquierda (arriba).
+        </li>
+        <li>
+          <strong>Si la protoboard está acostada (horizontal, como en el TV):</strong> el punto blanco está abajo a la izquierda. El pin 1 es el primero de la fila inferior (izquierda).
+        </li>
+      </ul>
+      <p style="margin-top: 0.6rem; margin-bottom: 0;">
+        <strong>💡 Regla de oro:</strong> ubica el punto blanco (pin 1) y cuenta siempre en <strong>sentido antihorario recorriendo el perímetro del chip</strong>:
+      </p>
+      <ul style="margin-top: 0.4rem; margin-bottom: 0;">
+        <li>
+          <strong>En protoboard vertical:</strong> bajas por el lado izquierdo del pin 1 al 7, pasas al lado derecho por la parte inferior (pin 8) y subes hasta el pin 14.
+        </li>
+        <li>
+          <strong>En protoboard horizontal:</strong> avanzas hacia la derecha por la fila inferior del pin 1 al 7, pasas a la fila superior por el extremo derecho (pin 8) y avanzas hacia la izquierda hasta el pin 14.
+        </li>
+      </ul>
+    </div>
+
+    <h3>🔄 La numeración de los pines</h3>
+    <p>
+      Los pines se numeran en <strong>sentido antihorario</strong>, empezando por el pin 1 y terminando en el pin 14 (para los chips de 14 pines). En estos encapsulados de 14 pines, el pin 14 corresponde a la alimentación positiva (VCC) y el pin 7 a tierra (GND).
+    </p>
+
+    <h3>⚡ Los pines de alimentación</h3>
+    <p>
+      En todos los chips 74xx de 14 pines, los pines de alimentación son siempre los mismos:
+    </p>
+    <ul>
+      <li><strong>Pin 14 (VCC):</strong> se conecta al polo positivo de la fuente (5V).</li>
+      <li><strong>Pin 7 (GND):</strong> se conecta a tierra (el polo negativo).</li>
+    </ul>
+    <div class="nota-seguridad">
+      <p><strong>⚠️ ¡Cuidado!</strong> Si conectas VCC y GND al revés, el chip se quemará instantáneamente. Siempre verifica la muesca y la numeración antes de encender.</p>
+    </div>
+
+    <h3>🧩 La distribución de las compuertas</h3>
+    <p>
+      Un chip 7400 contiene <strong>4 compuertas NAND</strong>. Cada compuerta usa 3 pines: 2 entradas y 1 salida. La hoja de datos (datasheet) muestra exactamente qué pines corresponden a cada compuerta. Por ejemplo, en el 7400:
+    </p>
+    <ul>
+      <li><strong>Compuerta 1:</strong> entradas en los pines 1 y 2, salida en el pin 3.</li>
+      <li><strong>Compuerta 2:</strong> entradas en los pines 4 y 5, salida en el pin 6.</li>
+      <li><strong>Compuerta 3:</strong> entradas en los pines 9 y 10, salida en el pin 8.</li>
+      <li><strong>Compuerta 4:</strong> entradas en los pines 12 y 13, salida en el pin 11.</li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/datasheet_7400.png" target="_blank" rel="noopener">
+        <img src="img/datasheet_7400.png" alt="Diagrama de pines del chip 7400 (NAND), mostrando la muesca, la numeración y la distribución de las 4 compuertas" />
+      </a>
+      <figcaption>Fig. 3: La hoja de datos del chip 7400. Observa la muesca en el extremo izquierdo, la numeración en sentido antihorario y la distribución de las 4 compuertas NAND. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>🔍 Aclaración importante: ¿pin 1 físico o entrada 1?</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        El <strong>pin 1</strong> es el número físico del encapsulado (determinado por la muesca o el punto). La <strong>entrada 1</strong> es la primera entrada lógica de la compuerta. En el 7400, el 7408 y el 7432, el pin 1 <em>coincide</em> con la entrada 1A. Pero en otros chips (como el 7402 NOR), el pin 1 es una <strong>salida</strong>, no una entrada. 
+      </p>
+    </div>
+
+    <!-- IMAGEN DEL CHIP 7402 (NOR) -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/datasheet_7402.png" target="_blank" rel="noopener">
+        <img src="img/datasheet_7402.png" alt="Diagrama de pines del chip 7402 (NOR) que muestra que el pin 1 es una salida (X1) y no una entrada" />
+      </a>
+      <figcaption>
+        Fig. 4: La hoja de datos del chip 7402 (NOR). Observa que el pin 1 (X1) es una <strong>salida</strong>, mientras que en el 7400 era una entrada. Por eso, siempre hay que consultar la hoja de datos del chip específico antes de cablear. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="nota-seguridad">
+      <p>
+        <strong>⚠️ Regla de oro:</strong> nunca asumas que el pin 1 es siempre la entrada 1. En el 7400, el 7408 y el 7432 coincide, pero en el 7402 (NOR) el pin 1 es una salida. <strong>Siempre consulta la hoja de datos del chip específico</strong> antes de conectar los cables.
+      </p>
+    </div>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El laboratorio de lógica</h2>
+    <p>Vas a construir compuertas a partir de NAND y a montar una XOR. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>Chip 7400 o 74HC00 (NAND) —recuerda que un chip de 14 pines trae 4 compuertas NAND, por lo que para montajes que piden 3 NAND en simultáneo (como el OR con NAND) puedes usar un segundo chip si lo requieres.</li>
+      <li>Chip 7404 (NOT), 7408 (AND) y 7432 (OR) si necesitas comparar o apoyar montajes.</li>
+      <li>LEDs, resistencias de 330Ω y 10kΩ (Pull-Down).</li>
+      <li>Pulsadores o DIP switch y cables (jumpers).</li>
+      <li>Fuente de 5V.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V. Verifica la polaridad del chip antes de conectarlo. Si debes cortar cables, usa gafas de protección y hazlo sobre la mesa. Supervisión constante del docente.</p>
+    </div>
+
+    <h3>📅 Semana 1: NOT, AND y OR con NAND</h3>
+    <p><strong>Objetivo:</strong> Comprobar que la NAND es universal construyendo NOT, AND y OR a partir de compuertas NAND.</p>
+
+    <h3>🔌 Así se conecta una compuerta NAND (74HC00)</h3>
+    <p>
+      Antes de empezar, observa cómo se conecta una sola compuerta NAND del chip 74HC00. Fíjate en los detalles: las resistencias de Pull-Down (10 kΩ) mantienen las entradas en 0 cuando no se presiona el botón, y el diodo protege el circuito. El LED verde en la columna 30 funciona como indicador visual para verificar la salida.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_74HC00_nand_basico.png" target="_blank" rel="noopener">
+        <img src="img/circuito_74HC00_nand_basico.png" alt="Conexión de una de las 4 compuertas NAND del chip 74HC00 en protoboard, con Pull-Down, diodo de protección y LED indicador" />
+      </a>
+      <figcaption>
+        Fig. 5: Conexión de una compuerta NAND del chip 74HC00. Observa el punto blanco (pin 1) abajo a la izquierda. Las entradas están en los pines 1 y 2, y la salida en el pin 3. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+    
+    <ol>
+      <li><strong>Construye un NOT con NAND (Fig. 1a):</strong> une (puentea) las dos entradas de una compuerta NAND a una misma señal de entrada <strong>A</strong>. La salida será un LED. Comprueba que el LED se apaga al activar la entrada (comportamiento NOT).</li>
+      <li><strong>Construye un AND con NAND (Fig. 1b):</strong> conecta dos compuertas NAND en serie. La primera recibe <strong>A</strong> y <strong>B</strong> como NAND, y la segunda actúa como NOT (con sus dos entradas puenteadas). La salida será un LED. Comprueba que solo enciende cuando ambas entradas están en 1.</li>
+      <li><strong>Construye un OR con NAND (Fig. 1c):</strong> puentea las dos entradas de una primera NAND para invertir <strong>A</strong>, y puentea las dos entradas de una segunda NAND para invertir <strong>B</strong>. Lleva ambas salidas a una tercera NAND y conecta el LED a su salida. Comprueba que el LED enciende cuando al menos una de las entradas (A o B) está en 1.</li>
+      <li><strong>Registra los resultados</strong> en tu bitácora anotando cada combinación de entradas y el estado de la salida para NAND, NOT, AND y OR.</li>
+    </ol>
+
+    <h3>📅 Semana 2: La XOR y la detección de diferencias</h3>
+    <p><strong>Objetivo:</strong> Montar una XOR usando compuertas NAND y comprobar su función de "juez de coherencia".</p>
+    <h3>🔌 Así se ve la XOR construida con NAND (74HC00)</h3>
+    <p>La siguiente imagen muestra cómo se monta la XOR usando el chip 74HC00 (que contiene 4 compuertas NAND). Observa el LED verde en la columna 30 que te permite verificar la salida directamente en la protoboard.</p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_74HC00_xor.png" target="_blank" rel="noopener">
+        <img src="img/circuito_74HC00_xor.png" alt="Circuito XOR construido con chip 74HC00 (NAND), Pull-Down y LED indicador" />
+      </a>
+      <figcaption>Fig. 6: Montaje de la XOR con el chip 74HC00. El LED verde te permite verificar la salida sin necesidad de un multímetro. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    <ol>
+      <li><strong>Monta la XOR:</strong> sigue el esquema de la Fig. 6 usando las compuertas del 74HC00. La salida encenderá el LED solo cuando las dos entradas sean diferentes (0 y 1, o 1 y 0).</li>
+      <li><strong>Registra los cuatro casos</strong> en tu bitácora (00, 01, 10, 11) y anota también cuándo se daría el caso contrario (salida 1 cuando son iguales).</li>
+      <li><strong>Reflexiona:</strong> ¿en qué situaciones de la vida real usarías una XOR? (Por ejemplo, para detectar si dos sensores de una alarma dicen lo mismo).</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>💡 ¿Qué descubriste?</strong> La NAND es universal: puenteando entradas o combinando compuertas NAND puedes construir NOT, AND, OR y XOR. La XOR es una herramienta de comparación: te dice si dos señales son diferentes. Juntas son muy útiles en sistemas de detección y control.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El chip que revolucionó la industria</h2>
+    <p>
+      En 1961, Texas Instruments comercializó el chip lógico 7400, que reunía cuatro compuertas NAND en un encapsulado de 14 pines. Su versatilidad hizo que se convirtiera en un referente clásico de la electrónica digital.
+    </p>
+    <p>
+      La NAND se emplea ampliamente porque permite armar diversas funciones lógicas a partir de un mismo tipo de compuerta.
+    </p>
+    <span class="fuente">Fuente: Archivos históricos de Texas Instruments y la historia de los circuitos integrados.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: La detección de errores en los satélites.</strong> 
+      Los satélites de comunicación usan compuertas XOR para detectar si la señal que reciben difiere de la esperada. Si hay discrepancia entre dos señales de control, la XOR activa una alerta. La física (comunicación por ondas) y la electrónica (compuertas lógicas) se unen para mantener los sistemas funcionando.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Laboratorio de Lógica. Mientras tanto, repasa los conceptos con las notas de entradas y salidas y los esquemas del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El laboratorio de lógica</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo construir compuertas con NAND:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧱</span><span><strong>La NAND universal:</strong> cómo un mismo tipo de compuerta permite armar NOT, AND y OR.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤨</span><span><strong>La XOR:</strong> el juez que detecta si dos señales son diferentes.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>El chip 7400:</strong> la historia del circuito integrado que acercó la lógica a la protoboard.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: la NAND y la detección de diferencias.</strong> Los sistemas de computación e IA se apoyan en compuertas lógicas para procesar señales y comparar estados. La NAND permite construir funciones lógicas a partir de un bloque común, y la XOR resulta útil para detectar discrepancias o cambios entre dos señales.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un circuito tiene varias compuertas conectadas, ¿cómo puede ayudarte una XOR a detectar si dos señales de control dejaron de coincidir?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: la NAND universal y el juez de coherencia</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>La NAND universal:</strong> ¿Por qué se dice que la NAND es universal? ¿Cómo se construyen NOT, AND y OR puenteando o combinando compuertas NAND?</li>
+      <li><strong>La XOR:</strong> ¿Cómo funciona y para qué sirve como "juez de coherencia"?</li>
+      <li><strong>La hoja de datos (datasheet):</strong> ¿Cómo se identifica el pin 1? ¿Cómo se numeran los pines? ¿Cuáles son los pines de alimentación? ¿Cuál es la diferencia entre el pin 1 físico y la entrada 1?</li>
+      <li><strong>La detección de errores (Dato STEAM):</strong> ¿Cómo usan los satélites la XOR para detectar discrepancias en las señales?</li>
+      <li><strong>La conexión con la IA:</strong> ¿Por qué combinamos reglas como NAND y XOR al analizar señales y decisiones?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique por qué la NAND es universal y cómo se construyen NOT, AND y OR con ella. No se necesita firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9" style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🌐 Construiste la lógica con lo mínimo.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El interruptor sin dedos — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 El interruptor sin dedos</h1>
+    <div class="sub">Transistores, relés y el principio de seguridad</div>
+  </header>
+
+  <!-- CARD 1: EL LÍMITE HUMANO -->
+  <section class="card green">
+    <h2>⚡ El límite de la velocidad humana</h2>
+    <p>Un interruptor mecánico es una maravilla de la ingeniería: simple, confiable, económico. Pero tiene un límite: <strong>necesita un dedo humano para accionarlo</strong>. Y el ser humano más rápido del mundo apenas puede pulsar un botón unas 10 veces por segundo.</p>
+    <p>Sin embargo, un chip moderno ejecuta <strong>miles de millones de operaciones por segundo</strong>. ¿Cómo se controla un interruptor a esa velocidad? La respuesta: con un interruptor que <strong>no necesita dedos</strong>. Se acciona con corriente eléctrica.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p><strong>💡 Idea clave:</strong> para automatizar, hace falta un interruptor que se accione con electricidad en lugar de con la mano. Ese componente existe desde 1947 y se llama <strong>transistor</strong>.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: EL TRANSISTOR -->
+  <section class="card">
+    <h2>🔌 El transistor: una corriente que controla a otra</h2>
+    <p>El <strong>transistor</strong> es un componente semiconductor con tres terminales. Se comporta como un interruptor, pero con una diferencia crucial:</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p>En un interruptor mecánico, un <em>dedo</em> controla el paso de la corriente. En un transistor, <strong>una pequeña corriente controla el paso de una corriente mayor</strong>.</p>
+    </div>
+    <h3>🧠 Los tres terminales del transistor</h3>
+    <ul>
+      <li><strong>Emisor:</strong> por aquí <em>entra</em> la corriente principal.</li>
+      <li><strong>Colector:</strong> por aquí <em>sale</em> la corriente principal.</li>
+      <li><strong>Base:</strong> este es el "botón". Una pequeña corriente en la base controla el paso de una corriente mucho mayor.</li>
+    </ul>
+    <p>Es como una <strong>válvula hidráulica</strong>: un pequeño esfuerzo en la palanca permite controlar el paso de un caudal enorme.</p>
+
+    <h3>🧠 MOSFET vs. BJT: los transistores de la IA</h3>
+    <p>Existen dos grandes familias de transistores. El que acabamos de describir (con Base, Colector y Emisor) es un <strong>BJT</strong> (Transistor Bipolar de Unión), que se controla con corriente. Pero los chips de IA usan otro tipo: el <strong>MOSFET</strong> (Transistor de Efecto de Campo de Semiconductor de Óxido Metálico).</p>
+    <p>La diferencia es clave: el MOSFET se controla con <strong>voltaje</strong> (no con corriente) y gasta <strong>casi cero energía</strong> cuando está apagado o encendido (solo gasta energía en el instante en que cambia de estado). Esa es la razón por la que podemos meter miles de millones de transistores en un solo chip sin que se derritan.</p>
+  </section>
+
+  <!-- CARD 3: EL RELÉ -->
+  <section class="card slate">
+    <h2>🧲 El relé: un puente entre dos mundos</h2>
+    <p>Antes de que existieran los transistores, ya existía otro interruptor automático: el <strong>relé</strong>.</p>
+    <h3>🔍 ¿Cómo funciona?</h3>
+    <ol>
+      <li>Una pequeña corriente pasa por una <strong>bobina</strong> y crea un campo magnético.</li>
+      <li>Ese campo magnético <strong>atrae una pieza metálica móvil</strong>.</li>
+      <li>La armadura, al moverse, <strong>cierra o abre un contacto</strong> eléctrico.</li>
+      <li>Cuando la corriente desaparece, el campo magnético se apaga y el contacto vuelve a su posición original.</li>
+    </ol>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Ventajas</th><th>Desventajas</th></tr></thead>
+        <tbody>
+          <tr><td>Puede controlar corrientes muy altas.</td><td>Es más lento que el transistor.</td></tr>
+          <tr><td>Aísla eléctricamente el circuito de control.</td><td>Tiene partes móviles y se desgasta.</td></tr>
+          <tr><td>Es muy robusto.</td><td>Produce ruido eléctrico al conmutar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CARD 4: SEGURIDAD -->
+  <section class="card green">
+    <h2>🛡️ El principio de seguridad: a prueba de fallos</h2>
+    <p>Los interruptores que controlan sistemas críticos deben diseñarse pensando en qué pasa <strong>si algo falla</strong>.</p>
+    <h3>⚠️ Los dos tipos de fallo</h3>
+    <ul>
+      <li><strong>Falla activa (peligrosa):</strong> el sistema se queda <em>encendido</em> cuando debería apagarse.</li>
+      <li><strong>Falla inerte (segura):</strong> el sistema se <em>apaga</em> cuando algo falla.</li>
+    </ul>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Sistema</th><th>Estado seguro</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Semáforo</strong></td><td>Apagado (mejor que quedarse en verde).</td></tr>
+          <tr><td><strong>Máquina industrial</strong></td><td>Detenida.</td></tr>
+          <tr><td><strong>Marcapasos</strong></td><td>Modo de emergencia.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CARD 5: CHIPS DE IA -->
+  <section class="card">
+    <h2>🧠 Miles de millones de interruptores: los chips de IA</h2>
+    <p>Un solo transistor es un interruptor microscópico. Si pones <strong>miles de millones</strong>, puedes construir un procesador capaz de entrenar modelos de inteligencia artificial.</p>
+    <ul>
+      <li>Un procesador doméstico contiene <strong>miles de millones de transistores</strong>.</li>
+      <li>Una <strong>GPU</strong> de entrenamiento de IA contiene aún más.</li>
+      <li>Cada uno se enciende y se apaga millones de veces por segundo.</li>
+    </ul>
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p><strong>💡 La conexión con la IA:</strong> cuando entrenas un modelo, se ejecutan billones de operaciones. Cada una se realiza con interruptores microscópicos. El <strong>interruptor</strong> es el ladrillo más pequeño con el que se construye la inteligencia artificial.</p>
+    </div>
+  </section>
+
+  <!-- TALLER DISTRIBUIDO EN DOS SEMANAS -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Análisis de un sistema a prueba de fallos</h2>
+    <p>Vas a analizar cómo se diseñan los sistemas que deben ser seguros incluso cuando fallan. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <div class="highlight-box">
+      <p><strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo como un análisis escrito (sin materiales). Si tu docente decide hacer el montaje físico de alguno de los casos, necesitarás una protoboard, cables, una pila de 9 V y los componentes del caso elegido (un pulsador, un LED y una resistencia de 330 Ω).</p>
+    </div>
+
+    <h3>📅 Semana 1: Análisis de casos (sin materiales)</h3>
+    <p><strong>Objetivo:</strong> Comprender el principio de "falla segura" analizando tres casos concretos.</p>
+    
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> si montas circuitos, trabaja siempre con 3 V, 5 V o 9 V. Nunca uses voltajes de pared (110 V o 220 V). Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
+    </div>
+
+    <h4>Caso 1: La alarma de puerta</h4>
+    <p>Imagina que estás diseñando una alarma que debe sonar cuando alguien abra la puerta de un almacén. ¿Qué tipo de interruptor usarías? ¿Qué pasaría si alguien corta el cable de la alarma?</p>
+    <p><em>Pista: Si usas un interruptor NC, al cortar el cable el circuito se abre y la alarma suena. ¡Es el estado seguro!</em></p>
+    
+    <h4>Caso 2: La máquina industrial</h4>
+    <p>En una fábrica, hay una prensa que debe detenerse si alguien abre la puerta. ¿Usarías un interruptor NO o NC para la seguridad? ¿Qué pasa si el cable se corta?</p>
+    <p><em>Pista: Se usa NC. Si el cable se corta, el circuito se abre y la máquina se detiene.</em></p>
+    
+    <h4>Caso 3: El marcapasos</h4>
+    <p>Si la batería se agota, el dispositivo no puede detenerse del todo. ¿Qué tipo de "fallo" es más seguro en un marcapasos?</p>
+    <p><em>Pista: El "fallo" seguro es entrar en un modo de emergencia que mantenga el corazón latiendo, aunque sea a un ritmo fijo y no óptimo.</em></p>
+
+    <h3>📅 Semana 2: Profundización y montaje (opcional)</h3>
+    <p><strong>Objetivo:</strong> Analizar el impacto de los transistores en la IA y, si es posible, montar un circuito simple de relé o transistor en protoboard.</p>
+    <ol>
+      <li><strong>Reflexiona:</strong> ¿Cómo se relaciona el principio de seguridad con el entrenamiento de modelos de IA? ¿Qué pasaría si un sistema de IA tomara una decisión peligrosa por un fallo de hardware?</li>
+      <li><strong>Montaje (opcional):</strong> Si tienes acceso a una protoboard, un relé y una pila de 9 V, monta un circuito básico de control con relé. Observa cómo una pequeña corriente en la bobina puede cerrar un contacto que maneja una corriente mayor.</li>
+      <li><strong>Registra en tu bitácora:</strong> ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>💡 ¿Qué descubriste?</strong> Los sistemas críticos deben diseñarse para fallar de forma segura. En la IA, un error de hardware puede tener consecuencias graves, por eso se usan sistemas redundantes y verificaciones formales.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 Los tres físicos que inventaron el interruptor sin dedos</h2>
+    <p>En 1947, en los laboratorios de Bell Telephone, tres físicos trabajaban en cómo controlar la corriente sin partes móviles. Los tubos de vacío eran grandes, frágiles y se quemaban.</p>
+    <p><strong>John Bardeen</strong>, <strong>Walter Brattain</strong> y <strong>William Shockley</strong> lograron el primer transistor. Era pequeño, rústico, pero funcionaba.</p>
+    <p>En 1956 recibieron el <strong>Premio Nobel de Física</strong>. Los tubos de vacío desaparecieron. Las radios, computadoras y televisores se volvieron más pequeños. Y décadas después, cuando se logró meter miles de millones de transistores en un chip, nació la IA.</p>
+    <span class="fuente">Fuentes: archivos históricos del Premio Nobel de Física y Bell Telephone Laboratories.</span>
+  </section>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g10); background: #f0fdf4; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Interruptor sin Dedos. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El interruptor sin dedos</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 7 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>El límite humano:</strong> por qué no podemos pulsar botones a la velocidad que necesita un chip.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>A prueba de fallos:</strong> cómo diseñar sistemas que se apaguen de forma segura.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Los chips de IA:</strong> miles de millones de interruptores microscópicos pensando al mismo tiempo.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado10.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado10.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado10.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: el transistor como unidad de cómputo.</strong> Como viste en esta misma lección, los chips que entrenan modelos de IA contienen miles de millones de transistores. El <strong>MOSFET</strong>, en particular, gasta muy poca energía cuando está apagado o encendido, y solo gasta en el instante en que cambia de estado. Esa es la razón por la que se pueden meter miles de millones de transistores en un chip. Cuando un modelo de IA se entrena, cada operación se reduce a millones de conmutaciones. El transistor no "piensa": conmuta.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si el MOSFET gasta poco cuando está apagado o encendido, pero gasta en cada conmutación, ¿qué <strong>compromiso</strong> enfrenta un ingeniero al decidir cuántas veces por segundo debe conmutar un chip para entrenar un modelo?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero de sistemas</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Por qué el interruptor mecánico no es suficiente para la computación moderna?</li>
+      <li>¿Qué significa "a prueba de fallos"?</li>
+      <li>¿Qué relación hay entre los transistores y el costo energético de la IA?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (Versión para Grado 10°, sin negrillas excesivas) -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      En este grado, el podcast aborda temas de mayor profundidad técnica (como el transistor y los sistemas a prueba de fallos). Invitamos a los estudiantes a escucharlo no solo en casa, sino también con amigos o en grupos de estudio, para fomentar el debate y la construcción colectiva del conocimiento.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      Pueden reunirse en un círculo más amplio y preguntarse: <em>"¿Qué pasaría si un marcapasos no tuviera un sistema a prueba de fallos?"</em> o <em>"¿Cómo afecta el número de transistores a la velocidad de una IA?"</em>. Compartir lo aprendido con otros es una de las mejores formas de consolidarlo. No se requiere firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN (Con texto de transición dinámico y omitiendo el botón actual) -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g10">
+      <strong>🔌 El interruptor más pequeño también es el más importante.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

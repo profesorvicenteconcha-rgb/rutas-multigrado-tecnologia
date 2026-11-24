@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El circuito que sobrevive a las fallas — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 El circuito que sobrevive a las fallas</h1>
+    <div class="sub">Resiliencia y redundancia en los sistemas electrónicos</div>
+  </header>
+
+  <!-- CARD 1: LA RESILIENCIA -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🛡️ ¿Qué es la resiliencia?</h2>
+    <p>Imagina un puente con dos carriles. Si un carril se cierra por reparación, el otro sigue funcionando. El puente es <strong>resiliente</strong>: puede resistir una perturbación y seguir operando. En electrónica, un circuito resiliente es aquel que, si una de sus ramas falla, las demás siguen funcionando.</p>
+    <p>La resiliencia no es magia: se logra con <strong>independencia</strong>. Si cada rama tiene su propio camino (su propia resistencia y su propio interruptor), un fallo en una rama no afecta a las demás. Pero si todas comparten un recurso (como una sola resistencia), el fallo se propaga como un efecto dominó: es el <strong>fallo en cascada</strong>.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p><strong>💡 Idea clave:</strong> un sistema es resiliente cuando sus partes son independientes. La independencia evita que un fallo local se convierta en un fallo total.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: EL FALLO EN CASCADA -->
+  <section class="card">
+    <h2>💥 El fallo en cascada</h2>
+    <p>El fallo en cascada ocurre cuando un problema en una parte del sistema afecta a todas las demás. En un circuito con una sola resistencia compartida, si esa resistencia se quema o se recalienta, todos los LEDs se apagan. El fallo de un componente arrastra a todo el sistema.</p>
+    <p>Para evitar el fallo en cascada, se diseñan sistemas con <strong>ramas independientes</strong>. Cada rama tiene su propia protección (resistencia) y su propio control (interruptor). Así, si una rama falla, las otras siguen funcionando.</p>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p><strong>⚠️ Error clásico:</strong> compartir una sola resistencia para varios LEDs. Es la receta perfecta para un fallo en cascada.</p>
+    </div>
+  </section>
+
+  <!-- CARD 3: LA REDUNDANCIA -->
+  <section class="card slate">
+    <h2>🔄 La redundancia: el seguro de vida del sistema</h2>
+    <p>En los sistemas críticos (como los aviones o los marcapasos), no basta con tener ramas independientes. Se necesita <strong>redundancia</strong>: tener componentes o caminos de respaldo que entren en acción si el principal falla. La redundancia es la forma más alta de resiliencia.</p>
+    <p>En un circuito, la redundancia puede ser tan simple como tener dos resistencias en paralelo para un LED crítico. Si una falla, la otra sigue limitando la corriente.</p>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El circuito que sobrevive a las fallas</h2>
+    <p>Vas a montar un circuito con cuatro ramas en paralelo. Primero con ramas independientes y luego con una resistencia compartida. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>4 LEDs.</li>
+      <li>4 resistencias de 330Ω.</li>
+      <li>4 interruptores (o un DIP switch de 4 posiciones).</li>
+      <li>Cables (jumpers).</li>
+      <li>Fuente de 4.5V o 5V.</li>
+      <li>Multímetro (opcional, para verificar continuidad).</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V. Verifica las conexiones antes de encender. No toques cables con corriente. Si debes cortar cables, usa gafas de protección y hazlo sobre la mesa. Supervisión constante del docente.</p>
+    </div>
+
+    <h3>📅 Semana 1: Ramas independientes</h3>
+    <p><strong>Objetivo:</strong> Montar cuatro ramas independientes y comprobar que un fallo en una no afecta a las demás.</p>
+    <ol>
+      <li>Conecta la energía a los rieles (rojo y azul).</li>
+      <li>Monta cuatro ramas en paralelo. Cada rama debe tener: un interruptor, una resistencia y un LED.</li>
+      <li>Enciende todas las ramas. Luego, abre el interruptor de una rama. ¿Qué pasa con las otras tres?</li>
+      <li>Anota en tu bitácora: ¿el sistema fue resiliente? ¿Por qué?</li>
+    </ol>
+
+    <h3>📅 Semana 2: El fallo en cascada</h3>
+    <p><strong>Objetivo:</strong> Comprobar qué pasa cuando todas las ramas comparten una sola resistencia.</p>
+    <ol>
+      <li>Retira las resistencias individuales y coloca una sola resistencia compartida para todos los LEDs.</li>
+      <li>Enciende todas las ramas. Observa la intensidad de los LEDs y la temperatura de la resistencia.</li>
+      <li>Desconecta un LED (simulando un fallo). ¿Qué pasa con los demás?</li>
+      <li>Reflexiona: ¿por qué el sistema con una sola resistencia es menos resiliente?</li>
+    </ol>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El avión que no se cayó</h2>
+    <p>En 1983, un avión de la Fuerza Aérea de EE. UU. sufrió un fallo en uno de sus sistemas hidráulicos. Gracias a que tenía <strong>tres sistemas redundantes</strong>, los pilotos pudieron aterrizar sin problemas. Ese incidente demostró que la redundancia y la independencia de las ramas son la clave de la seguridad en sistemas críticos.</p>
+    <span class="fuente">Fuente: Archivos históricos de la aviación.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El cerebro que no se apaga.</strong> 
+      Los marcapasos modernos tienen un sistema de redundancia: si un circuito falla, otro entra en acción para mantener el corazón latiendo. La electrónica, la medicina y la física se unen para crear dispositivos que salvan vidas. ¿Sabías que un marcapasos puede durar hasta 10 años funcionando sin interrupciones?
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de la Resiliencia en Circuitos. Mientras tanto, repasa los conceptos con las imágenes del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El circuito que sobrevive a las fallas</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>Resiliencia:</strong> qué es y por qué es clave en los sistemas críticos.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💥</span><span><strong>Fallo en cascada:</strong> cómo un error local puede tumbar todo el sistema.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: la IA también necesita redundancia.</strong> 
+      Un vehículo autónomo no puede permitirse el lujo de fallar si un sensor se daña. Por eso, los ingenieros de IA diseñan sistemas con sensores redundantes: si una cámara falla, un radar o un lidar toman el control. La independencia de las ramas y la redundancia que aprendiste en el circuito son la base de la seguridad en los sistemas de IA críticos.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si un vehículo autónomo tiene tres sensores y uno falla, ¿cómo debería comportarse el sistema para ser resiliente?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: construir sistemas que sobreviven</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>La resiliencia:</strong> ¿Qué significa que un sistema sea resiliente? ¿Cómo se logra la independencia de las ramas?</li>
+      <li><strong>El fallo en cascada:</strong> ¿Qué es y por qué ocurre cuando se comparte una sola resistencia?</li>
+      <li><strong>La redundancia:</strong> ¿Qué es la redundancia y cómo se aplica en un circuito?</li>
+      <li><strong>El avión que no se cayó (Dato STEAM):</strong> ¿Cómo ayudaron los sistemas redundantes a evitar una tragedia?</li>
+      <li><strong>La conexión con la IA:</strong> ¿Por qué un vehículo autónomo necesita sensores redundantes para ser seguro?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique por qué es importante que cada rama de un circuito tenga su propia resistencia. No se requiere firma.</p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9">
+      <strong>🌐 Ya construiste un sistema resiliente.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La máquina que siente — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 La máquina que siente</h1>
+    <div class="sub">Los sensores de la micro:bit</div>
+  </header>
+
+  <section class="card orange">
+    <h2>👀 ¿Cómo sabe una máquina que hay luz?</h2>
+    <p>
+      Imagina que estás en un cuarto oscuro. Tus ojos no ven nada. De repente, alguien enciende la luz y tus ojos reaccionan. ¿Cómo lo hacen? Con los <strong>sentidos</strong>.
+    </p>
+    <p>
+      La micro:bit también tiene "sentidos". Se llaman <strong>sensores</strong>. Tiene un sensor de luz que detecta si está oscuro o iluminado, un sensor de temperatura que mide el calor, y un acelerómetro que detecta el movimiento.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/microbit_sensores.png" target="_blank" rel="noopener">
+        <img src="img/microbit_sensores.png" alt="Sensores integrados de la micro:bit: luz, temperatura, acelerómetro" />
+      </a>
+      <figcaption>
+        Fig. 1: Los sensores de la micro:bit. Cada uno le permite "sentir" algo diferente.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Un sensor es como un ojo o un oído para la máquina. Le permite saber qué está pasando a su alrededor.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🌗 Tu misión: una máquina que se enciende cuando está oscuro</h2>
+    <p>
+      Vamos a programar la micro:bit para que detecte la luz. Si hay poca luz (está oscuro), mostrará una cara feliz. Si hay mucha luz, mostrará una cara triste.
+    </p>
+    <p>
+      El algoritmo sería:
+    </p>
+    <ol>
+      <li>Inicio.</li>
+      <li>Leer el sensor de luz.</li>
+      <li>Si la luz es menor a 50, mostrar cara feliz.</li>
+      <li>Si no, mostrar cara triste.</li>
+      <li>Repetir desde el paso 2.</li>
+    </ol>
+  </section>
+
+  <section class="card slate">
+    <h2>💻 Programando con sensores</h2>
+    <p>
+      En MakeCode, los sensores están en la categoría "Entrada". Allí encontrarás bloques como <code>nivel de luz</code>, <code>temperatura</code> y <code>aceleración</code>.
+    </p>
+    <p>
+      Para leer el sensor de luz, arrastra el bloque <code>nivel de luz</code> dentro de un condicional. Luego, compara con un número (por ejemplo, 50). Si el nivel de luz es menor a 50, significa que está oscuro.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1;">
+      <p>
+        <strong>💡 ¿Qué pasa si cambias el número?</strong> Si pones 30, la máquina solo reaccionará cuando esté muy oscuro. Si pones 70, reaccionará con más facilidad. ¡Tú controlas la sensibilidad!
+      </p>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: La máquina que siente la luz</h2>
+    <p>Vas a programar la micro:bit para que reaccione a la luz.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador (para MakeCode).</li>
+      <li>Micro:bit (opcional; el simulador funciona igual).</li>
+      <li>Cable USB (si usas la micro:bit física).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre MakeCode en el navegador.</li>
+      <li>Arrastra el bloque <code>para siempre</code>.</li>
+      <li>Dentro, coloca un bloque <code>si... entonces...</code>.</li>
+      <li>En la condición, coloca el bloque <code>nivel de luz</code> y compáralo con 50 (menor que 50).</li>
+      <li>Dentro del "entonces", coloca <code>mostrar ícono (cara feliz)</code>.</li>
+      <li>En el "sino", coloca <code>mostrar ícono (cara triste)</code>.</li>
+      <li>Ejecuta el programa y usa la mano para tapar la luz del simulador (o de la micro:bit). ¿Qué pasa?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de usar un sensor para tomar una decisión. En el futuro, los sensores que uses podrán alimentar un modelo de IA que aprenda de los datos. ¡Ese es el primer paso!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la micro:bit física, manipúlala con cuidado.</p>
+  </section>
+
+    <section class="capsula-edison">
+    <h2>📜 Los sentidos de la máquina a través del tiempo</h2>
+    <p>
+      ¿Sabías que los sensores existen desde mucho antes de la electricidad? La humanidad lleva siglos creando dispositivos para "sentir" el entorno y reaccionar ante él.
+    </p>
+    <p>
+      <strong>Antes de la electricidad:</strong> 
+    </p>
+    <ul>
+      <li><strong>Termómetros (siglo XVIII):</strong> El termómetro de mercurio de Gabriel Fahrenheit (1714) medía los cambios de temperatura usando la dilatación de los líquidos.</li>
+      <li><strong>Barómetros (siglo XVII):</strong> Evangelista Torricelli inventó en 1643 un dispositivo que detectaba los cambios de presión atmosférica.</li>
+      <li><strong>Termostatos mecánicos (siglo XVII):</strong> Cornelis Drebbel creó en 1620 un sistema que regulaba automáticamente la temperatura en incubadoras de aves, sin usar electricidad.</li>
+    </ul>
+    <p>
+      <strong>El gran salto de 1883:</strong> Julius Elster y Hans Geitel inventaron la célula fotoeléctrica. Lo revolucionario no fue que el dispositivo reaccionara a la luz, sino que <strong>convirtió la luz en una señal eléctrica</strong>. Eso abrió la puerta a que las máquinas pudieran procesar datos y comunicarse. Fue el nacimiento de los sensores que hoy usamos en la micro:bit.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la física y la electrónica.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de los sentidos de la máquina. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>La máquina que siente</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">👀</span><span><strong>Los sensores:</strong> cómo la máquina puede "sentir" la luz, la temperatura y el movimiento.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💻</span><span><strong>La decisión:</strong> cómo usar el sensor de luz para encender una cara feliz o triste.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>El primer sensor:</strong> la célula fotoeléctrica de 1883.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: ¿Qué descubriste hoy?</h3>
+    <ul>
+      <li>¿Qué es un sensor y para qué sirve?</li>
+      <li>¿Cómo usaste el sensor de luz en tu programa?</li>
+      <li>¿Qué pasaría si cambiaras el número de comparación (50)?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #fff8e1; border-left: 4px solid var(--c-g6); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>👀 Descubriste los sentidos de la máquina.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html" class="btn-estacion">🚰 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🧱 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🧠 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

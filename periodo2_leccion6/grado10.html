@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El diseño del futuro — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 El diseño del futuro</h1>
+    <div class="sub">¿Cuáles son los límites del diseño, las tolerancias y el papel de la IA?</div>
+  </header>
+
+  <!-- Card 1: Hardware de IA y PCBs -->
+  <section class="card green">
+    <h2>🧠 Hardware de IA, GPUs y TPUs sobre PCBs de alta complejidad</h2>
+    <p>
+      Los modelos de Inteligencia Artificial no operan en el vacío: requieren aceleradores especializados como las <strong>GPUs</strong> (por ejemplo, las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> (Unidades de Procesamiento Tensorial diseñadas por Google), integrados sobre <strong>PCBs de múltiples capas</strong>.
+    </p>
+    <p>
+      En estas placas confluyen exigencias críticas de ingeniería:
+    </p>
+    <ul>
+      <li><strong>Integridad de señal y ruido:</strong> rutas cortas, control de impedancias, transiciones ordenadas y capas o planos de tierra para reducir interferencias electromagnéticas a altas frecuencias.</li>
+      <li><strong>Distribución de energía y tolerancias:</strong> entregar corrientes elevadas con caídas de tensión mínimas, considerando que todo componente real posee un margen de tolerancia.</li>
+      <li><strong>Gestión térmica:</strong> disipación de calor mediante planos de cobre, vías térmicas, disipadores y canales de refrigeración para evitar sobrecalentamiento.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Diseñar tu primera PCB y generar su archivo Gerber es un primer paso cercano a la lógica del hardware que sostiene los sistemas de IA modernos.
+      </p>
+    </div>
+  </section>
+
+  <!-- Card 2: Gerber, diseño asistido por IA y supervisión humana -->
+  <section class="card">
+    <h2>⚙️ Generación de Gerber, diseño asistido por IA y criterio analítico</h2>
+    <p>
+      En aplicativos como <strong>EasyEDA</strong>, el diseñador define el esquema, ubica componentes, traza pistas y exporta el archivo <strong>Gerber</strong>. Hoy existen herramientas apoyadas en <strong>IA</strong> que sugieren ubicaciones, enrutamientos o revisiones de reglas de diseño (DRC).
+    </p>
+    <p>
+      Sin embargo, la IA acelera propuestas, pero no reemplaza el criterio analítico humano: verificar tolerancias, holguras, capas de referencia y coherencia funcional sigue siendo responsabilidad de quien diseña.
+    </p>
+  </section>
+
+  <section class="card slate">
+    <h2>🧭 Alcance práctico del periodo: diseñar y generar el Gerber</h2>
+    <p>
+      Por dificultades logísticas no es necesario esperar la entrega física de una fábrica durante el periodo; el trabajo se centra en usar aplicativos para diseñar la PCB y generar el archivo <strong>Gerber</strong>. Solo de manera opcional quienes deseen o cuenten con medios podrán enviar su Gerber por su cuenta para implementarlo en una tarjeta física.
+    </p>
+  </section>
+
+  <!-- Lógica booleana aplicada: De Morgan (suma), Absorción dual y simplificación -->
+  <section class="card slate">
+    <h2>📐 Lógica booleana en el diseño: De Morgan (NOR), Absorción dual y simplificación</h2>
+    <p>
+      Antes de llevar un circuito de control a su trazado de PCB y generación de <strong>Gerber</strong>, estas reglas permiten reescribir expresiones y eliminar redundancias lógicas sin cambiar el comportamiento esperado:
+    </p>
+
+    <h3>1. Segunda Ley de De Morgan para la suma (<span style="text-decoration: overline;">A + B</span> = <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">B</span>)</h3>
+    <p>
+      Negar una suma lógica (<strong>OR</strong>) equivale al producto lógico (<strong>AND</strong>) de cada entrada negada: la salida vale <strong>1</strong> solo cuando <strong>A</strong> y <strong>B</strong> valen <strong>0</strong> (equivalencia entre una compuerta <strong>NOR</strong> y entradas negadas con <strong>NOT</strong> hacia una <strong>AND</strong>).
+    </p>
+    <p>
+      <strong>Aplicación en clase:</strong> supón que un bloque de prueba en el banco solo debe habilitarse cuando <em>no</em> hay bloqueo de seguridad (<strong>A</strong>) <em>ni</em> alerta térmica (<strong>B</strong>). Expresar <span style="text-decoration: overline;">A + B</span> como <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">B</span> te permite comparar qué arreglo de compuertas encaja mejor con los componentes disponibles y el enrutado de tu placa.
+    </p>
+
+    <h3>2. Variante dual de la Ley de Absorción (A · (A + B) = A)</h3>
+    <p>
+      Así como <em>A + A · B = A</em> elimina una suma redundante, su forma dual con producto muestra que si <strong>A</strong> ya multiplica a <em>(A + B)</em>, el término extra no cambia el resultado final: cuando <strong>A = 0</strong> la salida es <strong>0</strong>, y cuando <strong>A = 1</strong> la expresión <em>(1 + B)</em> vale <strong>1</strong>, dejando <strong>1 · 1 = 1</strong>.
+    </p>
+    <p>
+      <strong>Aplicación en clase:</strong> si al revisar el esquema de una etapa de control detectas una condición tipo <em>A · (A + B)</em>, simplificarla a <strong>A</strong> evita arrastrar una compuerta <strong>OR</strong> adicional y reduce conexiones antes de pasar al diseño de la PCB.
+    </p>
+
+    <h3>3. Reglas de simplificación complementarias (A + <span style="text-decoration: overline;">A</span> · B = A + B)</h3>
+    <p>
+      Cuando una variable aparece directa y también negada combinada con otra señal, es posible reducir la expresión: <strong>A + <span style="text-decoration: overline;">A</span> · B = A + B</strong> (y de forma dual, <strong>A · (<span style="text-decoration: overline;">A</span> + B) = A · B</strong>). Si <strong>A = 1</strong>, la salida ya es <strong>1</strong>; si <strong>A = 0</strong>, <span style="text-decoration: overline;">A</span> vale <strong>1</strong> y la salida depende directamente de <strong>B</strong>.
+    </p>
+    <p>
+      <strong>Aplicación en clase:</strong> imagina una señal de aviso que se activa si está encendido el selector directo (<strong>A</strong>) <strong>O</strong> si, estando apagado el selector directo (<span style="text-decoration: overline;">A</span>), se activa una condición auxiliar (<strong>B</strong>). Simplificar <em>A + <span style="text-decoration: overline;">A</span> · B</em> a <strong>A + B</strong> limpia el circuito, disminuye compuertas y reduce puntos sensibles a ruido o tolerancias en el montaje.
+    </p>
+
+    <div class="highlight-box" style="margin-top: 1.5rem;">
+      <p>
+        <strong>📌 Para concluir:</strong> aplicar la segunda ley de De Morgan, la absorción dual y las reglas de simplificación complementarias permite depurar la lógica de control antes de trazar pistas o generar el Gerber, logrando circuitos más compactos y fáciles de verificar.
+      </p>
+      <p>
+        <strong>❓ Pregunta para tu bitácora:</strong> antes de exportar el archivo Gerber de un circuito de control, ¿qué ventaja práctica tiene simplificar una expresión redundante en el esquema en lugar de dejar compuertas extra "por si acaso"?
+      </p>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Análisis de tolerancias, hardware de IA y generación de Gerber</h2>
+    <p>Vas a analizar límites físicos, tolerancias y arquitectura de hardware de IA mientras diseñas un circuito en un aplicativo y generas su archivo <strong>Gerber</strong>, sin esperar envíos externos.</p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Computadora con acceso a internet y aplicativo de diseño de PCB (como EasyEDA).</li>
+      <li>Bitácora o cuaderno de análisis técnico y hojas de datos / valores nominales con tolerancia.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Selecciona un circuito de control o señal básica y registra el valor nominal y la tolerancia de sus componentes (por ejemplo, resistencias al ±5% o ±1%).</li>
+      <li>Calcula los valores mínimos y máximos reales que pueden presentarse y evalúa cómo afectan el comportamiento del circuito.</li>
+      <li>Diseña la placa en el aplicativo cuidando separación de pistas, retorno/tierra y orden de componentes, y genera el archivo <strong>Gerber</strong>.</li>
+      <li>Redacta un breve análisis comparando las exigencias de una PCB sencilla con las de una placa multicapa para GPUs (como NVIDIA) o TPUs.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #e8f5e9; margin-top: 1.5rem;">
+      <p><strong>🔬 Mirada analítica en acción:</strong> Has conectado el cálculo de tolerancias y la generación de un archivo Gerber con los límites reales del hardware de cómputo.</p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Seguridad y protección:</strong>
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li style="margin-bottom: 0.4rem;">
+          <strong>Soldador y pruebas eléctricas:</strong> Si se realiza soldadura o medición física con supervisión docente, trabaja en un espacio ventilado, a bajo voltaje (3V o 5V) y nunca manipules circuitos conectados a la red eléctrica doméstica.
+        </li>
+        <li>
+          <strong>Estática:</strong> Descarga la electricidad estática tocando una superficie metálica conectada a tierra o usando <strong>pulsera antiestática</strong> antes de manipular componentes sensibles.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 Del cálculo manual a la automatización EDA e IA</h2>
+    <p>
+      Durante décadas, el trazado de PCBs se realizaba con cintas adhesivas sobre películas transparentes y cálculos manuales de holguras. Con la llegada del software EDA y, más recientemente, de asistentes basados en IA, el diseño ganó velocidad y trazabilidad, aunque los límites físicos de la electricidad, el calor y las tolerancias siguen marcando la frontera del diseño.
+    </p>
+    <span class="fuente">Fuentes: evolución de la ingeniería electrónica y sistemas EDA.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g10); background: #e8f5e9; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Diseño del Futuro. Mientras tanto, repasa los conceptos de tolerancias, Gerber y hardware de IA de esta guía.</p>
+  </div>
+
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El diseño del futuro</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos analizarás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>GPUs, TPUs y PCBs:</strong> cómo se integran los aceleradores de IA sobre placas complejas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📏</span><span><strong>Tolerancias y límites:</strong> cómo influyen las variaciones reales y el ruido en el diseño.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚙️</span><span><strong>Gerber e IA:</strong> generar el paquete Gerber y mantener el criterio humano frente a la automatización.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #e8f5e9;">
+    <p>
+      <strong>🧠 Conexión con la IA: escalamiento, tolerancia y supervisión.</strong> Los sistemas de IA se apoyan en arquitecturas como las <strong>GPUs</strong> (por ejemplo, las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> de Google, donde miles de unidades de cómputo trabajan en conjunto. A esa escala, cualquier imprecisión en tolerancias, alimentación, refrigeración o trazado de señales puede degradar el rendimiento general del sistema.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿por qué el criterio humano sigue siendo indispensable incluso cuando usamos herramientas asistidas por IA para diseñar PCBs o generar archivos Gerber?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: el analista de sistemas</h3>
+
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Cómo se relacionan las <strong>GPUs</strong> (como las de NVIDIA) y las <strong>TPUs</strong> con las PCBs de alta complejidad?</li>
+      <li>¿Qué papel cumplen las <strong>tolerancias</strong> y el control de señal/energía al pasar de un esquema a generar el archivo <strong>Gerber</strong>?</li>
+      <li>¿Qué aporta y qué limita la <strong>IA</strong> en el diseño de circuitos y placas impresas?</li>
+    </ul>
+
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g10); background: #e8f5e9;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado la mirada analítica de grado 10°!</strong> Analizaste límites, tolerancias, generación de Gerber y hardware de IA. Explora las demás miradas de esta sexta lección:</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <!-- LÍNEA DE TIEMPO DEL PERIODO (GRADO 10°) -->
+  <section class="card green">
+    <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 10°</h2>
+    <p>Recorre las lecciones vistas en grado 10° durante este periodo para repasar o conectar conceptos:</p>
+    <ol style="line-height: 1.7;">
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado10.html">Fundamentos de electricidad y análisis de circuitos (Grado 10°)</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado10.html">Interruptores, pulsadores y control lógico (Grado 10°)</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado10.html">Compuertas lógicas y álgebra booleana (Grado 10°)</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado10.html">Estabilidad de señal: resistencias Pull-Up y Pull-Down (Grado 10°)</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado10.html">Propiedad del Inverso (Complemento) (Grado 10°)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">El diseño del futuro (Grado 10°)</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

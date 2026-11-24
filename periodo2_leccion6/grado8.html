@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El arte de soldar — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 El arte de soldar</h1>
+    <div class="sub">¿Cómo diseño mi placa y genero el archivo Gerber?</div>
+  </header>
+
+  <!-- Card 1: Diseño en aplicativo y Gerber -->
+  <section class="card purple">
+    <h2>💻 Del esquema al archivo Gerber en el aplicativo</h2>
+    <p>
+      Diseñar una PCB en un aplicativo como <strong>EasyEDA</strong> es un proceso paso a paso:
+    </p>
+    <ol>
+      <li><strong>Esquema eléctrico:</strong> dibujas tu circuito con símbolos (resistencias, LEDs, compuertas o chips) y defines sus conexiones lógicas.</li>
+      <li><strong>Diseño de la placa (PCB layout):</strong> colocas los componentes en la placa, trazas las pistas de cobre y verificas que no haya cruces indeseados ni pistas demasiado estrechas.</li>
+      <li><strong>Archivo Gerber:</strong> exportas el paquete Gerber con las capas y datos de tu diseño, listo para revisarse o enviarse a fabricación cuando se decida hacerlo.</li>
+    </ol>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/diseno_easyeda.png" target="_blank" rel="noopener">
+        <img src="img/diseno_easyeda.png" alt="Captura de pantalla de un diseño de PCB en EasyEDA mostrando pistas, componentes y vista de la placa." />
+      </a>
+      <figcaption>
+        Fig. 1: Diseño de PCB en un aplicativo. Observa cómo se organizan los componentes y se trazan las pistas de cobre antes de generar el archivo Gerber.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Un buen diseño en el aplicativo evita errores antes de pensar en hardware físico: comprobar conexiones, ancho de pista y tolerancias ahorra tiempo y fallos.
+      </p>
+    </div>
+  </section>
+
+  <!-- Card 2: Técnica de soldadura y tolerancias -->
+  <section class="card">
+    <h2>🔥 Criterios de soldadura SMD y tolerancias</h2>
+    <p>
+      Cuando se aborda la materialización física o el análisis de montaje de componentes <strong>SMD</strong> (que no tienen patas largas y se apoyan sobre almohadillas), dos aspectos son decisivos:
+    </p>
+    <ul>
+      <li><strong>Flux y limpieza:</strong> ayuda a remover óxidos y facilita que el estaño fluya bien sobre la almohadilla y el terminal del componente, evitando uniones frías.</li>
+      <li><strong>Cantidad justa de estaño:</strong> un exceso puede crear un puente entre pines cercanos y provocar un cortocircuito; muy poco deja una unión débil.</li>
+      <li><strong>Tolerancias:</strong> los componentes reales tienen un margen de variación respecto a su valor nominal (por ejemplo, ±5%), por lo que el diseño debe contemplar ese margen de funcionamiento.</li>
+    </ul>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> diseñar con precisión y verificar reglas antes de construir es fundamental tanto en electrónica como en los sistemas de IA, donde los errores de base se amplifican al escalar.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>⚙️ Enfoque práctico del periodo: generar el Gerber</h2>
+    <p>
+      Por dificultades logísticas no se requiere esperar a que lleguen placas enviadas a fábricas durante el periodo; el trabajo central se enfoca en usar aplicativos para diseñar la placa y generar el archivo <strong>Gerber</strong>. Quienes deseen o cuenten con medios podrán enviar su Gerber por su cuenta para implementarlo en una tarjeta física.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Diseñando en el aplicativo y generando tu archivo Gerber</h2>
+    <p>Vas a estructurar un circuito sencillo en un aplicativo de diseño y a exportar su archivo <strong>Gerber</strong>, revisando criterios de pistas, tolerancias y soldadura.</p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Computadora con acceso a internet y aplicativo de diseño de PCB (como EasyEDA).</li>
+      <li>Bitácora o cuaderno para registrar tus decisiones de diseño y tolerancias.</li>
+      <li>Opcional (solo con supervisión docente y en espacio ventilado): cautín, estaño, flux, lupa y placa o componente de práctica.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre el aplicativo de diseño y arma el esquema de un circuito básico (por ejemplo, LED, resistencia limitadora y pulsador).</li>
+      <li>Pasa al diseño de la placa, ubica los componentes con orden y traza las pistas de cobre cuidando separaciones y anchos.</li>
+      <li>Revisa en tu bitácora el rango de tolerancia de los componentes elegidos y cómo se comportaría el circuito.</li>
+      <li>Genera y descarga el archivo <strong>Gerber</strong> desde el aplicativo.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5; margin-top: 1.5rem;">
+      <p><strong>🚀 Del esquema al Gerber:</strong> Has dado un paso clave de ingeniería al estructurar una placa en el aplicativo y obtener su archivo Gerber listo para revisión o fabricación opcional.</p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Seguridad y protección:</strong>
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li style="margin-bottom: 0.4rem;">
+          <strong>Soldador:</strong> Si realizas práctica de soldadura con supervisión docente, sujétalo como un lápiz, no toques la punta caliente y trabaja en un lugar ventilado y a bajo voltaje (3V o 5V).
+        </li>
+        <li>
+          <strong>Estática:</strong> Descarga la electricidad estática tocando una superficie metálica conectada a tierra o usando <strong>pulsera antiestática</strong> antes de manipular componentes sensibles.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 De los cables sueltos a la estandarización Gerber</h2>
+    <p>
+      A medida que los circuitos se hicieron más densos y pequeños, comunicar con exactitud dónde va cada pista, perforación y capa dejó de depender de notas informales. Los formatos Gerber estandarizaron el intercambio de datos de diseño de PCBs entre herramientas de diseño y procesos de fabricación.
+    </p>
+    <span class="fuente">Fuentes: historia del diseño electrónico asistido por computadora (EDA).</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f3e5f5; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Arte de Soldar. Mientras tanto, repasa los pasos del diseño y la generación del Gerber.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El arte de soldar</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💻</span><span><strong>Diseño y Gerber:</strong> cómo estructurar la placa en el aplicativo y generar el archivo Gerber.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔥</span><span><strong>Montaje y tolerancias:</strong> qué cuidar en la unión de componentes y en los márgenes reales.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>Seguridad:</strong> prevención de cortocircuitos, ventilación y control de estática.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5;">
+    <p>
+      <strong>🧠 Conexión con la IA: precisión en la base física.</strong> Los sistemas de IA se ejecutan sobre hardware complejo —como las <strong>GPUs</strong> (por ejemplo, las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> de Google— montado en placas de alta densidad. Cuando el diseño lógico y físico se planifica con cuidado y se verifican sus parámetros, el sistema completo gana estabilidad y confiabilidad.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿qué ocurre si en un diseño electrónico se ignora una tolerancia o se deja una pista mal trazada antes de generar el Gerber?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: el diseñador estructural</h3>
+
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Qué pasos sigues en un aplicativo como EasyEDA para pasar del esquema a generar el archivo <strong>Gerber</strong>?</li>
+      <li>¿Por qué son importantes el flux, la cantidad adecuada de estaño y el respeto por las <strong>tolerancias</strong>?</li>
+      <li>¿Cómo se conectan el diseño cuidadoso del hardware (incluyendo placas para GPUs y TPUs) con la confiabilidad tecnológica?</li>
+    </ul>
+
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g8); background: #f3e5f5;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado la mirada estructural de grado 8°!</strong> Aprendiste a estructurar tu placa en el aplicativo y generar su archivo Gerber. Explora las demás miradas de esta sexta lección:</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <!-- LÍNEA DE TIEMPO DEL PERIODO (GRADO 8°) -->
+  <section class="card purple">
+    <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 8°</h2>
+    <p>Recorre las lecciones vistas en grado 8° durante este periodo para repasar o conectar conceptos:</p>
+    <ol style="line-height: 1.7;">
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado8.html">Fundamentos de electricidad y circuitos (Grado 8°)</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado8.html">Interruptores, pulsadores y control lógico (Grado 8°)</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado8.html">Compuertas lógicas básicas y álgebra booleana inicial (Grado 8°)</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado8.html">Estabilidad de señal: resistencias Pull-Up y Pull-Down (Grado 8°)</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado8.html">Propiedad del Inverso (Complemento) (Grado 8°)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">El arte de soldar (Grado 8°)</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

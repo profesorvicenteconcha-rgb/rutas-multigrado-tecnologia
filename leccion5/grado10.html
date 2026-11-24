@@ -545,6 +545,13 @@
         sistemas críticos, la redundancia no es un lujo: es un requisito.
       </p>
     </div>
+    <div class="puente-corriente">
+      <strong>Puente hacia la IA:</strong> el paralelismo de un circuito —varios
+      caminos que reparten la corriente— es la misma idea que usan las
+      computadoras para repartir el trabajo. Pero el paralelismo tiene un
+      costo: más caminos significan más consumo, más calor y más agua de
+      refrigeración.
+    </div>
   </section>
 
   <!-- Taller -->
@@ -583,16 +590,38 @@
       en paralelo.
     </p>
 
-    <div class="highlight-box" style="border-left-color: #d97706; background: #fff8e1;">
+        <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
       <p>
-        <strong>⚠️ La regla más importante del modo corriente:</strong> el
-        multímetro debe conectarse <strong>en serie</strong> con el circuito,
-        no en paralelo.
+        <strong>⚠️ ¡REGLA DE ORO!</strong> "Voltaje en paralelo, corriente en serie. Si conectas el amperímetro en paralelo, harás un <strong>CORTOCIRCUITO</strong> y quemarás el fusible del multímetro."
       </p>
+      <p style="margin-top: 0.6rem; margin-bottom: 0;">
+        <strong>¿Por qué es tan peligroso?</strong> Al conectar el amperímetro en paralelo, estás creando un camino de <em>resistencia casi cero</em> directamente entre positivo y negativo. La corriente se desbocará por este camino, generando calor extremo. Además, el componente que querías medir dejará de recibir corriente y se apagará.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/medicion_voltaje_corriente.png" target="_blank" rel="noopener">
+        <img src="img/medicion_voltaje_corriente.png"
+             alt="Izquierda: Voltímetro conectado en paralelo a un LED. Derecha: Amperímetro conectado en serie con un LED y una resistencia." />
+      </a>
+      <figcaption>
+        Fig. 3: Voltaje (Izquierda) es Paralelo. Corriente (Derecha) es Serie.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="reto-box" style="border-left-color: var(--c-g10); margin-top: 1.5rem;">
+      <p><strong>🧑‍🏫 Nota para el docente (sugerencia de clase):</strong></p>
+      <p>
+        Antes de que los estudiantes usen el multímetro de forma autónoma, realiza esta demostración práctica:
+      </p>
+      <ol style="margin-top: 0.6rem;">
+        <li>Mide el voltaje de un LED en paralelo (correcto).</li>
+        <li>Mide la corriente del LED en serie (correcto).</li>
+        <li>Intencionalmente mide la corriente en paralelo (¡con un multímetro de bajo costo o un fusible de repuesto!) para que vean cómo se quema el fusible.</li>
+      </ol>
       <p style="margin-top: 0.6rem;">
-        Si por error lo conectas en paralelo (como si midieras voltaje), el
-        multímetro hará un <strong>cortocircuito</strong> y su fusible interno
-        se quemará. Es el error más común con esta función.
+        Luego, pregunta a los estudiantes: <em>"¿Por qué el LED se apagó cuando medimos la corriente en paralelo? ¿Qué pasó con la corriente?"</em> Esta experiencia práctica refuerza la diferencia de manera inolvidable.
       </p>
     </div>
 
@@ -616,8 +645,7 @@
       </li>
       <li>
         <strong>Inserta el multímetro en el camino del circuito:</strong>
-        conecta la punta roja al punto donde estaba el cable que quitaste, y
-        la punta negra al otro extremo. La corriente ahora fluirá
+        conecta la punta roja al componente o punto de la rama, y la punta negra al otro lado del circuito abierto. La corriente ahora fluirá
         <em>a través</em> del multímetro.
       </li>
       <li>
@@ -779,7 +807,7 @@
            alt="Infografía: El reparto de la corriente. Muestra el divisor de corriente, el cálculo de potencia, el efecto dominó y el paralelismo en IA" />
     </a>
     <figcaption>
-      <strong>Fig. 3:</strong> <strong>🗺️ Tu mapa completo:</strong> antes de
+      <strong>Fig. 4:</strong> <strong>🗺️ Tu mapa completo:</strong> antes de
       escuchar el podcast, mira esta infografía. Resume los temas que acabas
       de recorrer: el reparto de corriente, la potencia en cada rama, el efecto
       dominó y el paralelismo en la IA. ¿Reconoces cada parte? ¿Cuál te
@@ -839,8 +867,30 @@
     <p style="text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-top: 0.85rem; font-style: italic;">
       💡 Ten tu calculadora o tu cuaderno a mano: hay cálculos que querrás hacer tú mismo.
     </p>
-
   </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: el compromiso del paralelismo.</strong>
+      El <strong>paralelismo</strong> es la estrategia de resolver varias
+      tareas al mismo tiempo. Una computadora que entrena IA lo usa para
+      repartir el trabajo entre miles de <strong>núcleos</strong>. Pero el
+      paralelismo tiene un costo: más núcleos significan más consumo
+      eléctrico, más calor y más agua de refrigeración. Además, la
+      <strong>ley de Amdahl</strong> dice que el tiempo total nunca puede ser
+      menor que el tiempo de la parte que debe hacerse en serie. Por eso los
+      ingenieros enfrentan un <strong>compromiso</strong>: más paralelismo
+      acelera, pero multiplica el costo.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si el paralelismo acelera pero multiplica el
+      consumo, ¿qué criterio usarías para decidir cuántas computadoras usar
+      al entrenar un modelo: el tiempo de entrenamiento, el costo energético,
+      o ambos? ¿Por qué?
+    </p>
+  </div>
+  <!-- Advertencia para el docente: el paralelismo no escala infinitamente
+       (ley de Amdahl). Hay un punto donde añadir núcleos ya no acelera. -->
 
   <!-- Cierre metacognitivo -->
   <section class="cierre-metacognitivo">

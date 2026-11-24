@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Protoboard: El mapa de la ciudad — Seis Miradas</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+    </div>
+  </nav>
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">🛠️ La Protoboard</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <div class="panel-bienvenida">
+    <h2>🛠️ Seis miradas, una misma mesa de trabajo</h2>
+    <p>
+      Sujetar los cables con los dedos o con cinta adhesiva es una pesadilla: se sueltan, hacen falso contacto y el circuito falla. Para solucionar esto, los ingenieros usan una herramienta fundamental: la <strong>Protoboard</strong> (o placa de pruebas).
+    </p>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin: 1rem 0;">
+      <p style="color: #991b1b;">
+        <strong>⚠️ ¿Qué es un falso contacto?</strong> Es cuando un cable o un componente no está bien sujeto y la conexión falla de forma intermitente. El LED parpadea o se apaga solo. La protoboard está diseñada precisamente para <em>eliminar los falsos contactos</em>.
+      </p>
+    </div>
+    <p style="margin-top: 0.8rem; padding: 0.6rem 0.9rem; background: rgba(255,255,255,0.15); border-left: 3px solid rgba(255,255,255,0.5); border-radius: 0 8px 8px 0; font-size: 0.95rem;">
+      <strong>💡 Dato curioso:</strong> su nombre viene del inglés <em>"breadboard"</em> (tabla para cortar pan). En los años 20, los primeros radioaficionados clavaban los componentes en tablas de madera de sus cocinas.
+    </p>
+    <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.25);">
+      <strong>🧠 ¿Y qué tiene que ver esto con la Inteligencia Artificial?</strong>
+      La protoboard es para <em>prototipar</em> (probar ideas rápido). Los sistemas que entrenan modelos de IA están construidos sobre conexiones microscópicas que no se ven a simple vista. Entender cómo se conectan los cables hoy es el primer paso para entender cómo se conectan millones de componentes mañana.
+    </p>
+  </div>
+
+  <!-- KIT DE IA Y GLOSARIO -->
+  <section class="card slate" style="border-left-color: var(--c-portal);">
+    <h2>🧠 Las 3 ideas de la IA que verás en este periodo</h2>
+    <p>
+      En las lecciones de este periodo vamos a usar algunas ideas del mundo de la Inteligencia Artificial. <strong>No son materia de examen</strong>, ni tienes que memorizarlas. Son solo "llaves" para abrir la puerta de lo que estás aprendiendo.
+    </p>
+    <ul>
+      <li>
+        <strong>Idea 1: La IA también tiene una estructura física.</strong> Los modelos de IA no flotan en el aire: viven en aparatos que tienen circuitos, cables y conexiones. Entender cómo se conectan los circuitos ayuda a entender dónde "vive" la IA.
+      </li>
+      <li>
+        <strong>Idea 2: La IA reduce todo a decisiones simples.</strong> Un sistema de IA parece muy complejo, pero en el fondo toma millones de decisiones de "sí o no", como un interruptor que se abre o se cierra. Lo complejo emerge de lo simple.
+      </li>
+      <li>
+        <strong>Idea 3: La IA necesita señales estables.</strong> Si una señal es inestable —como un cable suelto que hace falso contacto—, el sistema falla. La IA también necesita datos confiables para funcionar bien.
+      </li>
+    </ul>
+  </section>
+
+  <!-- MINI-GLOSARIO DE IA -->
+  <section class="card slate" style="border-left-color: var(--c-portal);">
+    <h2>🔑 Cuatro palabras de IA que aparecerán en este periodo</h2>
+    <p>
+      En las lecciones de este periodo vas a encontrar algunas palabras del mundo de la Inteligencia Artificial. <strong>No necesitas memorizarlas</strong> ni estudiarlas para un examen. Solo te las presentamos aquí para que, cuando las veas en la lección, ya sepas qué significan y no te detengas a buscarlas.
+    </p>
+
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Palabra</th><th>Qué significa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Chip</strong> (circuito integrado)</td>
+            <td>Placa de silicio que contiene millones de componentes microscópicos conectados entre sí. Es el "cerebro" de los aparatos electrónicos.</td>
+          </tr>
+          <tr>
+            <td><strong>Señal digital</strong></td>
+            <td>Señal que solo tiene dos valores posibles: encendido (1) o apagado (0). No hay valores intermedios.</td>
+          </tr>
+          <tr>
+            <td><strong>Transistor</strong></td>
+            <td>Interruptor microscópico que se acciona con electricidad en lugar de con un dedo. Los chips contienen miles de millones de transistores.</td>
+          </tr>
+          <tr>
+            <td><strong>Modelo de IA</strong></td>
+            <td>Sistema que aprende patrones a partir de ejemplos y produce respuestas. No "piensa" como una persona: reconoce regularidades en los datos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Por qué estas cuatro y no otras?</strong> Porque son las que aparecen una y otra vez en las seis miradas de este periodo. Si las reconoces, cualquier lección te resultará más fácil de leer. Y si en casa o con un amigo surge la conversación sobre lo que estás aprendiendo, puedes contar lo que sabes usando estas palabras. Explicarlas con tus propias palabras también es una forma de aprender.
+      </p>
+    </div>
+  </section>
+    <!-- GLOSARIO DE SIGLAS Y TÉRMINOS DE LA LECCIÓN 2 -->
+  <section class="card slate" style="border-left-color: var(--c-portal);">
+    <h2>🔑 Siglas y términos que verás en esta ruta</h2>
+    <p>
+      En las lecciones de esta ruta aparecerán algunas siglas y términos técnicos. No necesitas memorizarlos ahora, pero tenerlos a mano te ayudará a no detenerte cuando los encuentres.
+    </p>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Sigla / Término</th><th>Qué significa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PCB</strong></td>
+            <td><em>Printed Circuit Board</em> (Placa de Circuito Impreso). Es la placa de fabricación real donde los cables se convierten en pistas de cobre.</td>
+          </tr>
+          <tr>
+            <td><strong>SMD</strong></td>
+            <td><em>Surface Mount Device</em> (Dispositivo de Montaje Superficial). Componentes minúsculos que se sueldan directamente sobre la superficie de la PCB.</td>
+          </tr>
+          <tr>
+            <td><strong>Fan-out</strong></td>
+            <td>Capacidad de un chip para alimentar varias entradas sin perder la señal. Es un límite físico importante en el diseño de circuitos.</td>
+          </tr>
+          <tr>
+            <td><strong>Gerber</strong></td>
+            <td>Formato de archivo estándar que se envía a una fábrica para que produzca una PCB.</td>
+          </tr>
+          <tr>
+            <td><strong>Buffer</strong></td>
+            <td>Circuito que amplifica y estabiliza una señal. Se usa para que la señal no se debilite al pasar por muchos componentes.</td>
+          </tr>
+          <tr>
+            <td><strong>Unicidad del complemento</strong></td>
+            <td>Principio matemático que garantiza que cada señal tiene un único complemento (su inverso). Es la base de la estabilidad de las señales.</td>
+          </tr>
+          <tr>
+            <td><strong>Ley de Involución</strong></td>
+            <td>Principio que dice que la doble negación devuelve el estado original: <span style="text-decoration: overline;">A̅</span> = A.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Por qué estos términos y no otros?</strong> Porque son los que aparecen de forma recurrente en las seis miradas de esta ruta. Si los reconoces, cualquier lección te resultará más fácil de leer. No es necesario memorizarlos: solo saber qué significan para no detenerte cuando los encuentres.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🧭 ¿Cómo usar esta ruta?</h2>
+    <p>Tres pasos sencillos para sacarle el máximo provecho:</p>
+    <ol>
+      <li><strong>Empieza por tu grado.</strong> Cada mirada se sostiene por sí sola. Si estás en grado 8°, entra directamente a la <em>Mirada Estructural</em>.</li>
+      <li><strong>Escucha el audio al terminar de leer.</strong> Cada mirada tiene un podcast que resume los temas de la página.</li>
+      <li><strong>Descarga la infografía.</strong> Es un mapa visual que sintetiza todo en una sola imagen.</li>
+    </ol>
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1.5rem;">
+      <h3 style="margin-top: 0; color: var(--c-portal); font-size: 1rem;">🏭 El reto del periodo</h3>
+      <p style="font-size: 0.9rem; margin-bottom: 0;">
+        La protoboard es el laboratorio donde se prueban las ideas. Cuando un circuito funciona y debe ser confiable, se lleva a una placa de fabricación real, donde los cables se convierten en pistas de cobre. Lo que aprendas aquí sobre nodos, rieles y conexiones será la base para ese diseño.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📏 Conceptos clave que verás todo el tiempo</h2>
+    <p>Para dominar el laberinto de plástico, primero debemos entender su lógica interna:</p>
+    <ul>
+      <li><strong>Rieles de alimentación:</strong> las líneas de los bordes (roja y azul) que distribuyen energía a toda la placa.</li>
+      <li><strong>Columna o nodo:</strong> grupo de 5 agujeros unidos verticalmente. Si dos componentes tocan la misma columna, están conectados.</li>
+      <li><strong>Canal central:</strong> la zanja del medio que separa eléctricamente la parte superior de la inferior (ideal para chips).</li>
+      <li><strong>Jumper (cable puente):</strong> un cable corto con terminales macho que se usa para unir dos puntos de la protoboard que no están conectados internamente.</li>
+      <li><strong>Prototipo:</strong> un modelo inicial o versión de prueba de un producto. La protoboard es la herramienta ideal para crear prototipos rápidos antes de soldar.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🎭 Las seis miradas: ¿por qué se llaman así?</h2>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Mirada</th><th>Se pregunta…</th><th>Pensada para</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--c-g6);">🔌 Curiosa</strong></td>
+            <td>¿Qué es esta tabla mágica?</td>
+            <td>Grado 6° — exploración táctil y visual de la herramienta</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g7);">🚰 Comparativa</strong></td>
+            <td>¿A qué se parece un protoboard?</td>
+            <td>Grado 7° — analogía de la ciudad y las tuberías de agua</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g8);">🧱 Estructural</strong></td>
+            <td>¿Cómo hago un nodo y evito cortos?</td>
+            <td>Grado 8° — coordenadas, el diodo guardián y el riel partido</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g9);">🌐 Sistémica</strong></td>
+            <td>¿Cómo se articulan las piezas en un sistema?</td>
+            <td>Grado 9° — compuertas, lógica combinacional y sistemas de decisión</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g10);">🧠 Analítica</strong></td>
+            <td>¿Cuáles son los límites físicos de esta herramienta?</td>
+            <td>Grado 10° — capacitancia parásita, límites de corriente y el salto a la placa</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g11);">🔴 Experta</strong></td>
+            <td>¿Cómo se demuestra que un sistema funciona siempre?</td>
+            <td>Grado 11° — axiomas de Huntington, comprobar vs. demostrar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-portal">
+    <!-- Mirada Curiosa -->
+    <div class="card orange">
+      <span class="badge-grado" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+      <h3 style="margin-bottom: 0.4rem;">🟠 El tablero mágico</h3>
+      <p style="font-size: 0.9rem;">Adiós a la cinta adhesiva. Descubre cómo esta tabla de plástico con agujeros mantiene tus circuitos firmes y ordenados.</p>
+      <a href="grado6.html" class="btn-ingresar" style="background: var(--c-g6);">🚀 Explorar mirada curiosa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Comparativa -->
+    <div class="card blue">
+      <span class="badge-grado" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+      <h3 style="margin-bottom: 0.4rem;">🔵 La ciudad electrónica</h3>
+      <p style="font-size: 0.9rem;">Autopistas de energía, edificios de conexión y un río central. La analogía que hace que nunca más te equivoques al conectar.</p>
+      <a href="grado7.html" class="btn-ingresar" style="background: var(--c-g7);">🚀 Explorar mirada comparativa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Estructural -->
+    <div class="card purple">
+      <span class="badge-grado" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+      <h3 style="margin-bottom: 0.4rem;">🟣 El cableado perfecto</h3>
+      <p style="font-size: 0.9rem;">Coordenadas (letras y números), el secreto del nodo compartido, cómo evitar el cortocircuito y el truco del diodo guardián.</p>
+      <a href="grado8.html" class="btn-ingresar" style="background: var(--c-g8);">🚀 Explorar mirada estructural</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Sistémica -->
+    <div class="card" style="border-left-color: var(--c-g9);">
+      <span class="badge-grado" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+      <h3 style="margin-bottom: 0.4rem;">🌐 El jurado de las compuertas</h3>
+      <p style="font-size: 0.9rem;">Tres jurados, una regla de mayoría y un sistema que decide. Descubre cómo se articulan las compuertas para resolver un problema real.</p>
+      <a href="grado9.html" class="btn-ingresar" style="background: var(--c-g9);">🚀 Explorar mirada sistémica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado9.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado9.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado9.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Analítica -->
+    <div class="card green">
+      <span class="badge-grado" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+      <h3 style="margin-bottom: 0.4rem;">🟢 El límite de la mesa de trabajo</h3>
+      <p style="font-size: 0.9rem;">Capacitancia parásita, límites de corriente y por qué los circuitos profesionales terminan en una placa de fabricación real.</p>
+      <a href="grado10.html" class="btn-ingresar" style="background: var(--c-g10);">🚀 Explorar mirada analítica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Experta -->
+    <div class="card" style="border-left-color: var(--c-g11);">
+      <span class="badge-grado" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+      <h3 style="margin-bottom: 0.4rem;">🔴 El límite de la fuerza bruta</h3>
+      <p style="font-size: 0.9rem;">Cuando probar todos los casos deja de ser posible, los axiomas toman el relevo. La certeza matemática como base de los sistemas críticos.</p>
+      <a href="grado11.html" class="btn-ingresar" style="background: var(--c-g11);">🚀 Explorar mirada experta</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado11.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado11.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado11.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- TALLER COMPARTIDO -->
+  <!-- TALLER COMPARTIDO (PARA LA L2: EXPLORANDO LA PROTOBOARD) -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller Compartido: El mapa de la protoboard</h2>
+    <p>
+      Antes de hacer montajes complejos, vamos a explorar la protoboard como si fuera un mapa. Vamos a identificar sus partes y a hacer un montaje muy sencillo. <strong>Cualquier persona puede guiar este taller, no se necesita saber electrónica.</strong>
+    </p>
+
+    <!-- GALERÍA DE TAMAÑOS DE PROTOBOARD -->
+    <h3>📏 ¿Qué tamaño de protoboard tienes?</h3>
+    <p>Existen tres tamaños comerciales. Identifica la tuya:</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 20px 0;">
+      <div style="flex: 1; min-width: 200px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/protoboard_grande.png" target="_blank" rel="noopener">
+            <img src="img/protoboard_grande.png" alt="Protoboard grande de 830 puntos con rieles de alimentación" style="max-height: 150px; object-fit: contain;" />
+          </a>
+          <figcaption><strong>Grande (830 puntos)</strong><br>Letras de la A a la J, números del 1 al 60.</figcaption>
+        </figure>
+      </div>
+      <div style="flex: 1; min-width: 200px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/protoboard_mediana.png" target="_blank" rel="noopener">
+            <img src="img/protoboard_mediana.png" alt="Protoboard mediana de 400 puntos con rieles de alimentación" style="max-height: 150px; object-fit: contain;" />
+          </a>
+          <figcaption><strong>Mediana (400 puntos)</strong><br>Letras de la a a la j, números del 1 al 30.</figcaption>
+        </figure>
+      </div>
+      <div style="flex: 1; min-width: 200px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/protoboard_mini.png" target="_blank" rel="noopener">
+            <img src="img/protoboard_mini.png" alt="Protoboard mini de 170 puntos sin rieles de alimentación" style="max-height: 150px; object-fit: contain;" />
+          </a>
+          <figcaption><strong>Mini (170 puntos)</strong><br>Letras de la A a la J, números del 1 al 17. Sin rieles.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 ¿Qué necesitas para este taller?</strong> Una protoboard <strong>mediana</strong> (como la de la imagen central), un LED, una resistencia de 330Ω (la identificarás por sus franjas de colores), cables (jumpers) y una fuente de 4.5V (portapilas de 3 pilas AA).
+      </p>
+    </div>
+
+    <!-- IMAGEN DEL MONTAJE -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/montaje_protoboard_basico.png" target="_blank" rel="noopener">
+        <img src="img/montaje_protoboard_basico.png" alt="Montaje básico en protoboard con 3 pilas AA, un LED, una resistencia y cables puente" />
+      </a>
+      <figcaption>Fig. 2: El montaje que vamos a construir. Observa la posición de los cables (rojo y negro), la resistencia y el LED. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>🛠️ Procedimiento: Reconociendo el terreno y montando</h3>
+    <ol>
+      <li>
+        <strong>Los rieles (las autopistas):</strong> Toca los bordes de la protoboard. Verás dos líneas largas, una roja (+) y una azul (-). Toda la línea roja está conectada internamente, y toda la línea azul también. <em>Aquí conectaremos la energía.</em>
+      </li>
+      <li>
+        <strong>Las columnas (los edificios):</strong> En el centro, verás grupos de 5 agujeros unidos por una línea vertical. Si insertas dos patas en la misma columna, quedarán conectadas. <em>Aquí irán nuestros componentes.</em>
+      </li>
+      <li>
+        <strong>El canal central (el río):</strong> Es la zanja del medio. Separa la parte de arriba de la de abajo. Sirve para que los chips no se toquen entre sí. <em>No conecta nada por sí mismo.</em>
+      </li>
+    </ol>
+
+    <h3>🔌 Montaje guiado: El LED que enciende (Paso a paso)</h3>
+    <p>Ahora que conocemos el mapa, vamos a montar el circuito de la imagen. Sigue estos pasos:</p>
+    <ol>
+      <li><strong>Energía:</strong> Conecta el cable rojo de la fuente al riel rojo (positivo, arriba). Conecta el cable negro al riel azul (negativo, arriba).</li>
+      <li><strong>El puente rojo:</strong> Conecta un cable (jumper) del riel rojo a la columna <strong>10</strong> (fila "j").</li>
+      <li><strong>La resistencia:</strong> Inserta una pata de la resistencia en la columna <strong>10</strong> (fila "f") y la otra pata en la columna <strong>14</strong> (fila "f"). Queda acostada horizontalmente.</li>
+      <li><strong>El puente negro:</strong> Conecta un cable (jumper) del riel azul (negativo) a la columna <strong>15</strong> (fila "j").</li>
+      <li><strong>El LED:</strong> Inserta la pata larga (ánodo) en la columna <strong>14</strong> (fila "g") y la pata corta (cátodo) en la columna <strong>15</strong> (fila "g"). <em>(Ver nota abajo sobre la pata curva en Tinkercad)</em>.</li>
+      <li><strong>Prueba:</strong> Si todo está bien, el LED encenderá. Si no, revisa la polaridad o si los cables están flojos.</li>
+    </ol>
+
+    <!-- NOTA SOBRE LA LONGITUD DE LOS COMPONENTES -->
+    <div class="highlight-box" style="border-left-color: #f59e0b; background: #fffbeb; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Nota importante: Tinkercad vs. el mundo real</strong><br>
+        Si estás usando el simulador <strong>Tinkercad</strong>, debes tener en cuenta que los componentes tienen medidas fijas: la resistencia siempre ocupa 6 huecos y el LED 2 huecos. Además, en Tinkercad, <strong>la pata curva del LED representa el ánodo (positivo)</strong> y la pata recta el cátodo (negativo).<br><br>
+        En el <strong>mundo real</strong>, las patas de la resistencia y del LED son más largas y flexibles, por lo que puedes adaptarlas a la distancia que necesites. ¡No te preocupes si en tu protoboard física las distancias no son exactas!
+      </p>
+    </div>
+
+    <!-- NOTA SOBRE LA ROTULACIÓN DE COORDENADAS -->
+    <div class="highlight-box" style="border-left-color: #8b5cf6; background: #f5f3ff; margin-top: 1rem;">
+      <p>
+        <strong>🔤 Nota sobre las letras y los números (Tinkercad vs. Mundo real)</strong><br>
+        En el simulador <strong>Tinkercad</strong>, la protoboard mediana tiene las letras en un orden específico (por ejemplo, la letra <strong>"j"</strong> en la parte superior y la <strong>"a"</strong> en la inferior). Sin embargo, cuando compras una protoboard física (como la MB-102 de 830 puntos), es muy probable que la letra <strong>"a"</strong> esté arriba y la <strong>"j"</strong> abajo, o que los números de las columnas cambien de dirección.<br><br>
+        <strong>¿Por qué pasa esto?</strong> Porque los fabricantes no se han puesto de acuerdo en un estándar único de rotulación. Las letras y los números son solo una <strong>guía visual</strong> para ayudarte a ubicar los agujeros, pero lo verdaderamente importante es entender la <strong>conexión interna</strong>: los 5 agujeros de una columna (entre la "a" y la "e", o entre la "f" y la "j") siempre están conectados entre sí. Así que, si tu protoboard física tiene las letras al revés, ¡no te preocupes! Sigue la lógica de las conexiones y no la posición de las letras.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>
+        <strong>🔌 ¿Qué pasa si conectas mal el LED?</strong> Si conectas la pata larga al negativo y la corta al positivo, el LED no encenderá. Esa es la <strong>polaridad</strong>: el LED tiene un dueño. ¡Siempre revisa la pata larga en el mundo físico, y la pata curva en Tinkercad!
+      </p>
+    </div>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V. Nunca uses voltajes de pared (110V o 220V). Si usas una pila de 9V, no la conectes directamente al LED: necesitas una resistencia.</p>
+    </div>
+  </section>
+
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>Esta ruta incluye actividades prácticas. En casa pueden observar cómo los cables ya no se sostienen con cinta, sino que se insertan firmemente en la placa. Pídale a su hijo/a que le explique el recorrido de la energía usando la analogía de la ciudad. No se requiere ninguna firma.</p>
+  </section>
+
+  <p style="text-align: center; margin: 2.5rem 0 0.5rem;">
+    <a href="#top" style="display: inline-block; padding: 0.6rem 1.2rem; background: #fff; color: var(--text-dark); border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none;">↑ Volver arriba</a>
+  </p>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Versión 1.0 — Noviembre de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

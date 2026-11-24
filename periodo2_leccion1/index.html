@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El control lógico de la corriente — Seis Miradas</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+    </div>
+  </nav>
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">⚡ El control de la corriente</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <div class="panel-bienvenida">
+    <h2>⚡ Seis miradas, un mismo objetivo: controlar la corriente</h2>
+    <p>
+      ¿Cómo hace una máquina para "decidir" si deja pasar la corriente o no? La respuesta está en los <strong>interruptores</strong> y las <strong>compuertas lógicas</strong>. En esta ruta, explorarás cómo se controla la corriente desde seis perspectivas distintas, desde el simple pulsador hasta los sistemas de votación y los transistores microscópicos.
+    </p>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin: 1rem 0;">
+      <p style="color: #991b1b;">
+        <strong>⚠️ Idea clave:</strong> Un interruptor no genera energía. Solo <em>decide</em> si la energía puede pasar o no. Es el elemento de control del circuito.
+      </p>
+    </div>
+    <p style="margin-top: 0.8rem; padding: 0.6rem 0.9rem; background: rgba(255,255,255,0.15); border-left: 3px solid rgba(255,255,255,0.5); border-radius: 0 8px 8px 0; font-size: 0.95rem;">
+      <strong>💡 Dato curioso:</strong> El primer interruptor automático de la historia fue el "dead man's switch" (interruptor del hombre muerto), patentado en 1902 por Granville Woods para detener los trenes si el maquinista se desmayaba. ¡La seguridad siempre ha sido prioridad!
+    </p>
+    <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.25);">
+      <strong>🧠 ¿Y qué tiene que ver esto con la Inteligencia Artificial?</strong>
+      La IA se basa en millones de decisiones de "sí o no". Cada interruptor, cada compuerta, es una unidad mínima de decisión. Entender cómo se controla la corriente es entender cómo se toman las decisiones en los sistemas inteligentes.
+    </p>
+  </div>
+
+  <!-- KIT DE IA Y GLOSARIO -->
+  <section class="card slate" style="border-left-color: var(--c-portal);">
+    <h2>🧠 Palabras clave de la IA que verás en esta ruta</h2>
+    <p>
+      En esta ruta vamos a encontrar algunas ideas del mundo de la Inteligencia Artificial. No son materia de examen, pero te ayudarán a entender mejor las lecciones.
+    </p>
+    <ul>
+      <li>
+        <strong>Umbral:</strong> Es el nivel mínimo de señal que se necesita para que un sistema "se active". Una neurona artificial también tiene un umbral.
+      </li>
+      <li>
+        <strong>Lógica binaria:</strong> Es la base de la IA. Todo se reduce a 0 y 1 (encendido/apagado).
+      </li>
+      <li>
+        <strong>Circuito lógico:</strong> Es la combinación de compuertas que permite tomar decisiones más complejas.
+      </li>
+    </ul>
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 Siglas y términos de esta lección:</strong> NO (Normalmente Abierto), NC (Normalmente Cerrado), SPDT (Single Pole Double Throw), BJT (Transistor Bipolar), MOSFET (Transistor de Efecto de Campo).
+      </p>
+    </div>
+  </section>
+
+  <!-- LAS SEIS MIRADAS -->
+  <section class="card">
+    <h2>🎭 Las seis miradas: ¿por qué se llaman así?</h2>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Mirada</th><th>Se pregunta…</th><th>Pensada para</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--c-g6);">🔌 Curiosa</strong></td>
+            <td>¿Cómo se prende y se apaga la corriente?</td>
+            <td>Grado 6° — el interruptor como puente levadizo</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g7);">🚰 Comparativa</strong></td>
+            <td>¿A qué se parece un interruptor?</td>
+            <td>Grado 7° — la lógica NO/NC y el circuito de escalera</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g8);">🧱 Estructural</strong></td>
+            <td>¿Cómo se conecta un pulsador?</td>
+            <td>Grado 8° — simbología, SPST/SPDT y las 4 patas del pulsador</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g9);">🌐 Sistémica</strong></td>
+            <td>¿Cómo se combinan las compuertas?</td>
+            <td>Grado 9° — el sistema de votación con compuertas AND y OR</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g10);">🧠 Analítica</strong></td>
+            <td>¿Cómo se controla la corriente a alta velocidad?</td>
+            <td>Grado 10° — transistores, relés y el principio de seguridad</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g11);">🔴 Experta</strong></td>
+            <td>¿Cómo se demuestra que un sistema funciona sin probar todos los casos?</td>
+            <td>Grado 11° — los 5 axiomas de Huntington y la VFM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GRID DE TARJETAS -->
+  <div class="grid-portal">
+
+    <!-- Grado 6° -->
+    <div class="card orange">
+      <span class="badge-grado" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+      <h3 style="margin-bottom: 0.4rem;">🌉 El puente levadizo</h3>
+      <p style="font-size: 0.9rem;">Cómo se prende y se apaga la corriente. Un interruptor es como un puente levadizo para los electrones.</p>
+      <a href="grado6.html" class="btn-ingresar" style="background: var(--c-g6);">🚀 Explorar mirada curiosa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Grado 7° -->
+    <div class="card blue">
+      <span class="badge-grado" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+      <h3 style="margin-bottom: 0.4rem;">🚪 El portero del circuito</h3>
+      <p style="font-size: 0.9rem;">Analogías para entender el interruptor. La diferencia entre Normalmente Abierto y Normalmente Cerrado.</p>
+      <a href="grado7.html" class="btn-ingresar" style="background: var(--c-g7);">🚀 Explorar mirada comparativa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Grado 8° -->
+    <div class="card purple">
+      <span class="badge-grado" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+      <h3 style="margin-bottom: 0.4rem;">🟣 El mapa del interruptor</h3>
+      <p style="font-size: 0.9rem;">Simbología, contactos y conexión de un pulsador. El secreto de las 4 patas y por qué se conecta en diagonal.</p>
+      <a href="grado8.html" class="btn-ingresar" style="background: var(--c-g8);">🚀 Explorar mirada estructural</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Grado 9° -->
+    <div class="card" style="border-left-color: var(--c-g9);">
+      <span class="badge-grado" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+      <h3 style="margin-bottom: 0.4rem;">🌐 El jurado de las compuertas</h3>
+      <p style="font-size: 0.9rem;">Tres jurados, una regla de mayoría y un sistema que decide. El inicio de la lógica combinacional.</p>
+      <a href="grado9.html" class="btn-ingresar" style="background: var(--c-g9);">🚀 Explorar mirada sistémica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado9.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado9.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado9.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Grado 10° -->
+    <div class="card green">
+      <span class="badge-grado" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+      <h3 style="margin-bottom: 0.4rem;">🟢 El interruptor sin dedos</h3>
+      <p style="font-size: 0.9rem;">Transistores, relés y el principio de seguridad. Cómo controlar la corriente a alta velocidad.</p>
+      <a href="grado10.html" class="btn-ingresar" style="background: var(--c-g10);">🚀 Explorar mirada analítica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Grado 11° -->
+    <div class="card" style="border-left-color: var(--c-g11);">
+      <span class="badge-grado" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+      <h3 style="margin-bottom: 0.4rem;">🔴 El límite de la fuerza bruta</h3>
+      <p style="font-size: 0.9rem;">¿Cómo se garantiza que un sistema funcione sin probar todos los casos? Los 5 axiomas de Huntington y la diferencia entre comprobar y demostrar.</p>
+      <a href="grado11.html" class="btn-ingresar" style="background: var(--c-g11);">🚀 Explorar mirada experta</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado11.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado11.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado11.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TALLER COMPARTIDO: EL INTERRUPTOR CASERO -->
+  <section class="taller-electroscopio">
+    <h2>🌉 Taller Compartido: El puente levadizo que puedes construir en casa</h2>
+    <p>
+      Este taller está diseñado para que <strong>cualquier persona</strong> pueda acompañar a un estudiante. No necesitas saber de electrónica, ni tener una protoboard, ni saber qué es un LED. Solo necesitas un clip, dos chinches y un trozo de cartón.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 ¿Qué necesitas?</strong> Un clip metálico grande, dos chinches o encuadernadores, un trozo de cartón rectangular, una pila de 3V (CR2032) con su portapilas (o cinta adhesiva), un LED (opcional, puede ser una linterna pequeña) y cables caimán o cables comunes.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/taller_interruptor_casero.png" target="_blank" rel="noopener">
+        <img src="img/taller_interruptor_casero.png" alt="Interruptor casero con clip metálico, chinches y cartón" />
+      </a>
+      <figcaption>
+        Fig. 1: Un interruptor casero. Al presionar el clip, el circuito se cierra y el LED enciende. <em>(Toca la imagen para ampliarla)</em>.
+      </figcaption>
+    </figure>
+
+    <h3>🛠️ Procedimiento (paso a paso, sin jerga técnica)</h3>
+    <ol>
+      <li>
+        <strong>Fija el clip al cartón.</strong> Toma un chinche y atraviésalo por uno de los bucles del clip. Clávalo en el cartón. El clip debe poder girar libremente.
+      </li>
+      <li>
+        <strong>Coloca el segundo chinche.</strong> Clávalo en el cartón, a unos dos centímetros del extremo libre del clip. Ese será el "contacto estático".
+      </li>
+      <li>
+        <strong>Conecta los cables.</strong> Conecta un cable al primer chinche (el del clip) y otro al segundo chinche. Estos cables irán a la pila y al LED.
+      </li>
+      <li>
+        <strong>Prueba el interruptor.</strong> Al presionar el clip contra el segundo chinche, el circuito se cierra y el LED enciende. Al soltarlo, se apaga.
+      </li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1.5rem;">
+      <p>
+        <strong>🚀 Una reflexión sobre la conexión:</strong> Acabas de construir un interruptor con un clip y un chinche. Es una conexión sencilla, pero si movieras el clip con fuerza, el contacto podría fallar. En el mundo de la electrónica, la firmeza de las uniones es tan importante como el componente mismo. ¿Qué otras formas de unir cables o piezas se te ocurren para hacer que un circuito sea más estable?
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #f0fdf4; margin-top: 1.5rem;">
+      <p>
+        <strong>💬 Para conversar en familia:</strong> ¿Qué otros aparatos de la casa tienen interruptores? ¿Alguna vez se ha dañado un interruptor en casa? ¿Qué pasó? ¿Cómo se dieron cuenta de que estaba dañado? Esa conversación es la evidencia: no hay que firmar nada, solo compartir lo que se descubrió.
+      </p>
+    </div>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo pilas de 3V o 5V. Nunca uses voltajes de pared (110V o 220V). Si usas una pila de 9V, no la conectes directamente al LED: necesitas una resistencia.</p>
+    </div>
+  </section>
+
+  <!-- ORIENTACIÓN PARA FAMILIAS (PORTAL) -->
+  <section class="info-familia" style="background: #f0fdf4; border-left: 5px solid #22c55e; padding: 1.5rem 1.8rem; border-radius: var(--radius-card); margin-top: 2rem;">
+    <h3 style="color: #15803d; margin: 0 0 0.8rem; font-size: 1.15rem;">🏡 Familias, cuidadores y amigos: los invitamos a leer y compartir</h3>
+    <p style="font-size: 0.96rem; color: #166534; margin: 0 0 0.6rem;">
+      Al final de cada una de las seis miradas (grados 6° a 11°) encontrarán una pequeña nota dirigida a ustedes. No es una tarea, no es una prueba y no hay nada que firmar. Es una <strong>invitación a conversar</strong> con el estudiante sobre lo que aprendió, a compartir anécdotas de la casa y a descubrir juntos cómo la tecnología está en nuestra vida diaria.
+    </p>
+    <p style="font-size: 0.96rem; color: #166534; margin: 0 0 0.6rem;">
+      Por ejemplo, en la mirada de grado 9° (que pueden leer más arriba) encontrarán este texto:
+    </p>
+    <blockquote style="background: #fff; border-left: 4px solid #22c55e; padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 0 0 1rem; font-style: italic; color: #166534;">
+      <p style="margin: 0 0 0.5rem;"><strong>🏡 Cuando la mayoría decide</strong></p>
+      <p style="margin: 0;">"Esta semana el curso exploró cómo una máquina puede 'decidir por mayoría' usando compuertas lógicas. Es una idea que se puede conversar en casa con ejemplos sencillos: ¿cómo deciden en familia a qué película ver? ¿Vale lo mismo un voto que tres? ¿Qué pasa cuando hay empate? No hay una respuesta correcta; se trata de pensar juntos cómo se combinan las voces para llegar a una decisión. No hay tarea, ni firma, ni formato que llenar: la conversación misma es el aprendizaje."</p>
+    </blockquote>
+    <p style="font-size: 0.96rem; color: #166534; margin: 0;">
+      Cada grado tiene su propia nota, escrita con un tono propio y un motivo distinto. Los invitamos a leer la del grado de su hija o hijo y a sumarse a la conversación. La participación de ustedes no se califica, pero sí se nota: los estudiantes llegan a clase con más preguntas, más confianza y más historias para compartir.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Versión 1.0 — Noviembre de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

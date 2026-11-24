@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las tablas de la verdad — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 Las tablas de la verdad</h1>
+    <div class="sub">La formalización de la lógica</div>
+  </header>
+
+  <section class="card purple">
+    <h2>📊 El patrón invisible: Las tablas de verdad</h2>
+    <p>
+      En la electrónica digital, nada se deja al azar. Todo comportamiento sigue
+      un patrón estricto y predecible. Para entender y organizar compuertas
+      lógicas, los ingenieros usan una herramienta clara y ordenada: la
+      <strong>Tabla de Verdad</strong>.
+    </p>
+    <p>
+      Una tabla de verdad es como el <strong>registro completo</strong> de cómo
+      responde un circuito. En ella se anotan todas las combinaciones posibles de
+      entrada (0 y 1) y el resultado exacto de salida para cada caso.
+    </p>
+
+    <div class="highlight-box box-g8">
+      <p>
+        <strong>💡 Ejemplo rápido (Compuerta AND):</strong>
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li>Si entra 0 y 0 ➔ Sale 0</li>
+        <li>Si entra 0 y 1 ➔ Sale 0</li>
+        <li>Si entra 1 y 0 ➔ Sale 0</li>
+        <li>Si entra 1 y 1 ➔ <strong>Sale 1 (¡Solo aquí se activa!)</strong></li>
+      </ul>
+    </div>
+
+    <!-- PUENTE HACIA LA IA (Card 1) -->
+    <div class="highlight-box box-g8" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> una tabla de verdad muestra
+        todas las respuestas posibles de un circuito para cada combinación de
+        entradas. Una IA también evalúa combinaciones de datos para determinar
+        una respuesta.
+      </p>
+    </div>
+  </section> 
+
+  <section class="card">
+    <h2>🙃 Compuerta NOT</h2>
+    <p>
+      El circuito NOT invierte la señal. Solo tiene una entrada y una salida.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_not_inversor.png" target="_blank" rel="noopener">
+        <img src="img/circuito_not_inversor.png" alt="Circuito NOT con resistencia Pull-Up y LED indicador" />
+      </a>
+      <figcaption>Fig. 1: Circuito NOT. El pulsador en paralelo desvía la corriente a tierra, apagando el LED. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="tabla-scroll">
+      <table style="max-width: 300px; margin: 20px auto;">
+        <thead><tr><th>Entrada (A)</th><th>Salida (LED)</th></tr></thead>
+        <tbody>
+          <tr><td>0 (Abierto)</td><td>1 (Encendido)</td></tr>
+          <tr><td>1 (Cerrado)</td><td>0 (Apagado)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🤝 Compuerta AND</h2>
+    <p>
+      En el circuito AND, ambos interruptores deben estar cerrados. Si falta uno, la corriente no pasa.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_and_serie.png" target="_blank" rel="noopener">
+        <img src="img/circuito_and_serie.png" alt="Circuito AND con dos pulsadores en serie" />
+      </a>
+      <figcaption>Fig. 2: Circuito AND. Ambos pulsadores deben estar cerrados para que el LED encienda. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="tabla-scroll">
+      <table style="max-width: 400px; margin: 20px auto;">
+        <thead><tr><th>A</th><th>B</th><th>Salida (LED)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1 (Solo aquí enciende)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🛣️ Compuerta OR</h2>
+    <p>
+      En el circuito OR, basta con que al menos uno de los interruptores esté cerrado para que la corriente fluya.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_or_paralelo.png" target="_blank" rel="noopener">
+        <img src="img/circuito_or_paralelo.png" alt="Circuito OR con dos pulsadores en paralelo" />
+      </a>
+      <figcaption>Fig. 3: Circuito OR. Con uno de los dos pulsadores cerrados, el LED enciende. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="tabla-scroll">
+      <table style="max-width: 400px; margin: 20px auto;">
+        <thead><tr><th>A</th><th>B</th><th>Salida (LED)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1 (Enciende en 3 casos)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card green">
+    <h2>🤨 Compuerta XOR</h2>
+    <p>
+      La compuerta XOR (O Exclusiva) enciende solo cuando las entradas son <strong>diferentes</strong>. Si ambas son iguales, se apaga.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_xor.png" target="_blank" rel="noopener">
+        <img src="img/circuito_xor.png" alt="Símbolo de la compuerta XOR con sus entradas A y B y su salida" />
+      </a>
+      <figcaption>Fig. 4: El símbolo estándar de la compuerta XOR. La línea curva extra en la entrada la distingue del OR. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="tabla-scroll">
+      <table style="max-width: 400px; margin: 20px auto;">
+        <thead><tr><th>A</th><th>B</th><th>Salida (LED)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1 (Enciende)</td></tr>
+          <tr><td>1</td><td>0</td><td>1 (Enciende)</td></tr>
+          <tr><td>1</td><td>1</td><td>0 (Apagado)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box box-g11">
+      <p>
+        <strong>⚠️ Un dato importante:</strong> a diferencia del AND y el OR, la XOR no se puede construir con dos interruptores simples. Requiere una combinación interna de compuertas (por eso se usa su símbolo específico y no un dibujo de interruptores). ¡Pero su tabla de verdad es muy sencilla!
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔣 El mapa visual: Símbolos de las compuertas</h2>
+    <p>
+      En los esquemáticos técnicos, en lugar de dibujar interruptores, se usan <strong>símbolos</strong> que representan las compuertas lógicas. Existen dos normas internacionales principales para dibujarlos:
+    </p>
+    <ul>
+      <li><strong>Estilo americano (ANSI/IEEE):</strong> Usa formas curvas y puntiagudas.</li>
+      <li><strong>Estilo europeo (IEC):</strong> Usa rectángulos con símbolos o números en su interior.</li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/simbolos_compuertas.png" target="_blank" rel="noopener">
+        <img src="img/simbolos_compuertas.png" alt="Comparación de símbolos lógicos para NOT, AND, OR y XOR en estilo americano y europeo" />
+      </a>
+      <figcaption>
+        Fig. 5: Los símbolos de las compuertas lógicas. Arriba, el estilo americano (ANSI/IEEE). Abajo, el estilo europeo (IEC). Observa que la XOR tiene una línea curva extra en la entrada (o el símbolo "=1" en su interior) para indicar que es "exclusiva".
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box box-g8">
+      <p>
+        <strong>💡 Regla de oro:</strong> Si ves un círculo en la salida de un símbolo, significa que la señal está invertida (negación). Por ejemplo, un AND con un círculo en la salida es un NAND (AND invertido).
+      </p>
+    </div>
+
+    <!-- === GUÍA DE REFERENCIA PROFESIONAL: ESTÁNDAR IEC 60617 === -->
+  <section class="card slate" aria-label="Guía de referencia del estándar IEC 60617">
+    <h2>📏 Guía de Referencia: El Estándar IEC 60617</h2>
+    <p>
+      Mientras que el estándar americano (ANSI/IEEE) usa formas distintas para cada compuerta, el estándar internacional <strong>IEC 60617</strong> utiliza un <strong>rectángulo</strong> (o triángulo para inversión/buffer) donde la función se identifica mediante una <strong>marca interna</strong> específica.
+    </p>
+
+    <div class="tabla-scroll" style="margin: 1.2rem 0;">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Compuerta</th>
+            <th scope="col">Símbolo IEC</th>
+            <th scope="col">Marca Interna</th>
+            <th scope="col">Función Lógica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AND</strong></td><td>Rectángulo</td><td><strong>&amp;</strong></td><td>Salida 1 solo si TODAS las entradas son 1</td></tr>
+          <tr><td><strong>OR</strong></td><td>Rectángulo</td><td><strong>&ge;1</strong></td><td>Salida 1 si AL MENOS UNA entrada es 1</td></tr>
+          <tr><td><strong>NOT</strong></td><td>Triángulo / Rectángulo</td><td><strong>&#9702; en salida</strong></td><td>Invierte la entrada</td></tr>
+          <tr><td><strong>NAND</strong></td><td>Rectángulo</td><td><strong>&amp; + &#9702;</strong></td><td>Salida 0 solo si TODAS las entradas son 1</td></tr>
+          <tr><td><strong>NOR</strong></td><td>Rectángulo</td><td><strong>&ge;1 + &#9702;</strong></td><td>Salida 1 solo si TODAS las entradas son 0</td></tr>
+          <tr><td><strong>XOR</strong></td><td>Rectángulo</td><td><strong>=1</strong></td><td>Salida 1 si las entradas son DIFERENTES</td></tr>
+          <tr><td><strong>XNOR</strong></td><td>Rectángulo</td><td><strong>=1 + &#9702;</strong></td><td>Salida 1 si las entradas son IGUALES</td></tr>
+          <tr><td><strong>Buffer</strong></td><td>Triángulo</td><td>Sin marca</td><td>Mantiene la señal sin invertirla</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box box-g8" style="margin-top: 1rem;">
+      <p>
+        <strong>&#9702; El Círculo de Negación:</strong> Un pequeño círculo en la salida (o entrada) indica una inversión (<strong>NOT</strong>). Gracias a esa marca, puedes leer un símbolo negado sin confundirlo con su versión directa.
+      </p>
+    </div>
+
+    <div class="highlight-box box-g8" style="margin-top: 1rem;">
+      <p>
+        <strong>🔢 Multientrada:</strong> Para representar compuertas con más de dos entradas (3, 4 u 8), se añaden más líneas de conexión al lado de entrada manteniendo la misma marca interna.
+      </p>
+    </div>
+
+    <div class="highlight-box box-g8" style="margin-top: 1rem;">
+      <p>
+        <strong>🔭 Lectura de esquemas técnicos:</strong> La norma IEC 60617 organiza los símbolos de forma uniforme para que, al revisar un diagrama de compuertas, puedas identificar rápidamente qué hace cada bloque.
+      </p>
+    </div>
+  </section>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Completando las tablas</h2>
+    <p>Vas a armar los circuitos y comprobar de forma práctica las tablas de verdad en la protoboard. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard y cables de conexión.</li>
+      <li>Fuente de 5V (pila, módulo USB o fuente de laboratorio).</li>
+      <li>Un LED y una resistencia de 330Ω (para ver la salida).</li>
+      <li>Una resistencia de 10kΩ (para Pull-Down en las entradas).</li>
+      <li><strong>Pulsadores:</strong> dos pulsadores para probar combinaciones de entrada.</li>
+      <li><strong>Chips lógicos (Semana 2):</strong> un chip 7404 (NOT), un chip 7408 (AND) y un chip 7432 (OR).</li>
+    </ul>
+
+    <div class="nota-seguridad" style="margin-top: 1.5rem;">
+      <p><strong>⚠️ Seguridad:</strong></p>
+      <ul>
+        <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas de los componentes, debes usar gafas de seguridad.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> pilas de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V).</li>
+        <li><strong>Polaridad del chip:</strong> Verifica la muesca y la posición del pin 1 antes de conectar la alimentación. Si inviertes VCC y GND, el chip se quemará.</li>
+        <li><strong>Supervisión:</strong> El uso de herramientas de corte y el manejo de la energía se realizarán siempre bajo la supervisión directa del docente.</li>
+      </ul>
+      <p class="version-footer">
+        <em>Estas normas se alinean con la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia) y la Resolución 0312 de 2019 (Estándares Mínimos de Seguridad y Salud en el Trabajo).</em>
+      </p>
+    </div>
+
+    <h3>📅 Semana 1: comprobación de las tablas con pulsadores</h3>
+    <ol>
+      <li>Monta el circuito NOT (Fig. 1): el LED encendido y el pulsador en paralelo. Comprueba que al presionar, se apaga.</li>
+      <li>Monta el circuito AND (Fig. 2): dos pulsadores en serie. Comprueba que necesitas ambos para encender.</li>
+      <li>Monta el circuito OR (Fig. 3): dos pulsadores en paralelo. Comprueba que con uno basta.</li>
+      <li>Anota en tu bitácora cada combinación (0 y 1) y el estado del LED para verificar las tablas de esta lección.</li>
+    </ol>
+
+    <h3>📅 Semana 2: comprobación usando chips lógicos 74xx</h3>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/chip_7408_pinout_2.png" target="_blank" rel="noopener">
+        <img src="img/chip_7408_pinout_2.png" alt="Diagrama de distribución de pines (1 al 14) en sentido antihorario a partir de la muesca del circuito integrado" />
+      </a>
+      <figcaption>
+        Fig. 6: Ubicación de los pines 1 a 14 en sentido antihorario a partir de la muesca del chip. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+    <ol>
+      <li>Conecta la alimentación del chip: el pin 14 al positivo (VCC) y el pin 7 a tierra (GND).</li>
+      <li>Monta la resistencia Pull-Down de 10kΩ a tierra en la entrada del chip.</li>
+      <li>Conecta el pulsador entre el positivo y la entrada del chip.</li>
+      <li>Conecta el LED (con su resistencia de 330Ω) desde la salida del chip hacia tierra.</li>
+      <li>Prueba las combinaciones de entrada (00, 01, 10, 11) y anota cuándo enciende el LED.</li>
+      <li>Compara tus resultados con las tablas de verdad de esta lección.</li>
+    </ol>
+
+    <div class="highlight-box box-g8" style="margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la práctica:</strong> comparar las entradas y salidas en una tabla te permite comprobar si el circuito que armaste cumple exactamente la regla esperada antes de seguir ampliando el montaje.</p>
+    </div>
+
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 Los chips que reunieron compuertas en un encapsulado</h2>
+    <p>
+      Antes de los circuitos integrados, las máquinas usaban miles de interruptores mecánicos o relés. En 1961 se comercializaron los primeros chips lógicos de la familia 74xx.
+    </p>
+    <p>
+      Con ellos, varias compuertas lógicas quedaron reunidas en un pequeño bloque con pines para facilitar el montaje y el orden en los circuitos.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de Texas Instruments.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box box-g8" style="margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El arte de las tablas de verdad.</strong>
+      ¿Sabías que las tablas de verdad también ayudan a organizar reglas en el diseño gráfico y en la música? En edición de imágenes se combinan condiciones para seleccionar zonas, y en música electrónica se combinan pulsos para crear patrones rítmicos.
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box box-g8" style="text-align: center; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de las Tablas de la Verdad. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>Las tablas de la verdad</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔢</span><span><strong>El sistema binario:</strong> cómo se representan los estados 0 y 1.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📊</span><span><strong>Las tablas:</strong> cómo leer las combinaciones de NOT, AND, OR y XOR.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔣</span><span><strong>Los símbolos:</strong> cómo reconocer cada compuerta en un esquema.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box box-g8">
+    <p>
+      <strong>🧠 Conexión con la IA: tablas de verdad gigantes.</strong> Una
+      <strong>tabla de verdad</strong> organiza las combinaciones posibles de
+      entrada (00, 01, 10, 11) y su resultado. Cuando un sistema de IA toma una
+      decisión, también evalúa combinaciones de datos y busca patrones
+      aprendidos. A nivel físico, cada operación se apoya en circuitos que
+      responden a estas reglas básicas.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un sistema tiene que evaluar 10 datos de
+      entrada (cada uno puede ser 0 o 1), ¿cuántas combinaciones posibles
+      tendría que revisar? ¿Por qué eso exige más pasos que revisar una
+      compuerta de 2 entradas?
+    </p>
+  </div>  
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero estructural</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>Las tablas de verdad:</strong> ¿Cuántas combinaciones tiene una compuerta de dos entradas? ¿En cuál combinación de la tabla AND enciende el LED?</li>
+      <li><strong>La compuerta OR:</strong> ¿En cuántas combinaciones enciende la compuerta OR?</li>
+      <li><strong>La compuerta XOR:</strong> ¿Qué diferencia a la compuerta XOR de las demás?</li>
+      <li><strong>Los símbolos (ANSI vs. IEC):</strong> ¿Qué diferencia hay entre el estilo americano y el europeo? ¿Qué significa el círculo en la salida de un símbolo?</li>
+      <li><strong>El arte de las tablas de verdad (Dato STEAM):</strong> ¿Cómo se relacionan las tablas de verdad con el diseño gráfico o la música?</li>
+      <li><strong>La conexión con la IA:</strong> Si un sistema tiene que evaluar 10 datos de entrada, ¿cuántas combinaciones posibles tendría que revisar?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. La idea no es controlar, sino compartir. Pídale a su hijo/a que le explique qué es una tabla de verdad y cómo se lee la tabla de la compuerta AND. No se requiere su firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g8"><strong>🟣 Completaste las tablas.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

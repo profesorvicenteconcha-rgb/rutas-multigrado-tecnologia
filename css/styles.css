@@ -973,43 +973,20 @@ table tbody tr:nth-child(even) {
   text-decoration: none;
 }
 
-/* Colores por grado */
+/* Colores por grado cuatro líneas candidatas a borrado
 .btn-mini-doc-grado6  { background: var(--c-g6);  }
 .btn-mini-doc-grado7  { background: var(--c-g7);  }
 .btn-mini-doc-grado8  { background: var(--c-g8);  }
 .btn-mini-doc-grado10 { background: var(--c-g10); }
-
-/* ==========================================================================
-   Mini-botones de descarga por grado
-   Reemplaza cualquier definición anterior de .btn-mini-doc o .btn-mini-grado
-   ========================================================================== */
-
-.btn-mini-doc {
-  display: inline-block;
-  color: #fff !important;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.85rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 700;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  min-width: 46px;
-  text-align: center;
-}
-
-.btn-mini-doc:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
-  text-decoration: none;
-}
+*/
 
 /* Colores por grado */
 .btn-mini-doc-grado6  { background: var(--c-g6);  }
 .btn-mini-doc-grado7  { background: var(--c-g7);  }
 .btn-mini-doc-grado8  { background: var(--c-g8);  }
+.btn-mini-doc-grado9  { background: var(--c-g9);  }  /* <-- Agregado */
 .btn-mini-doc-grado10 { background: var(--c-g10); }
+.btn-mini-doc-grado11 { background: var(--c-g11); }  /* <-- Agregado */
 
 .math-breakdown {
   background: rgba(255,255,255,0.1);

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El proceso de entrenamiento — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 El proceso de entrenamiento</h1>
+    <div class="sub">El paso a paso del Machine Learning</div>
+  </header>
+
+  <section class="card purple">
+    <h2>🔬 ¿Cómo se entrena una máquina?</h2>
+    <p>
+      Entrenar una máquina no es magia: es un proceso con pasos claros. Así como un chef sigue una receta para preparar un plato, un científico de datos sigue una secuencia para entrenar un modelo de IA. Los pasos son:
+    </p>
+    <ol>
+      <li><strong>Recolección:</strong> obtener los datos (con sensores, cámaras, encuestas).</li>
+      <li><strong>Limpieza:</strong> eliminar datos erróneos, incompletos o duplicados.</li>
+      <li><strong>Etiquetado:</strong> asignar una categoría a cada dato.</li>
+      <li><strong>Entrenamiento:</strong> el modelo aprende de los patrones en los datos.</li>
+      <li><strong>Evaluación:</strong> se mide qué tan bien funciona el modelo con datos nuevos.</li>
+    </ol>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/proceso_entrenamiento.png" target="_blank" rel="noopener">
+        <img src="img/proceso_entrenamiento.png" alt="Diagrama de flujo del proceso de entrenamiento de un modelo de IA" />
+      </a>
+      <figcaption>
+        Fig. 1: El proceso de entrenamiento. Desde la recolección de datos hasta la evaluación del modelo.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p>
+        <strong>💡 Idea clave:</strong> La calidad del modelo depende de la calidad de los datos. Si los datos son pocos, sucios o sesgados, el modelo fallará.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🏷️ El etiquetado: enseñándole a la máquina</h2>
+    <p>
+      El <strong>etiquetado</strong> es el paso más importante (y el más costoso). Consiste en asignarle una categoría a cada dato. Por ejemplo, si quieres entrenar un modelo que reconozca frutas, necesitas miles de fotos de manzanas etiquetadas como "manzana", y miles de fotos de peras etiquetadas como "pera".
+    </p>
+    <p>
+      Sin etiquetas, la máquina no sabe qué está viendo. Las etiquetas son la "verdad" que le permite aprender.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p>
+        <strong>📖 ¿Qué es un dataset?</strong> Un <em>dataset</em> es una colección organizada de datos etiquetados. Es la materia prima del entrenamiento. Los datasets pueden ser imágenes, textos, audios o tablas.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>⚖️ La evaluación: ¿qué tan bien aprendió?</h2>
+    <p>
+      Una vez entrenado el modelo, hay que evaluarlo. Para eso, se le muestran datos nuevos (que no vio durante el entrenamiento) y se mide cuántas veces acierta. Si acierta el 90% de las veces, el modelo es bueno. Si acierta solo el 50%, necesita más datos o un mejor entrenamiento.
+    </p>
+    <p>
+      La evaluación es clave: un modelo que funciona bien con los datos de entrenamiento pero falla con datos nuevos se llama <strong>modelo sobreajustado</strong> (<em>overfitting</em>). Es como un estudiante que memoriza las respuestas de un examen, pero no entiende los conceptos.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Entrenando un modelo paso a paso</h2>
+    <p>Vas a entrenar un modelo que reconozca dos objetos y evaluarás su precisión.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador y cámara (o celular).</li>
+      <li>Acceso a internet (para Teachable Machine).</li>
+      <li>Dos objetos diferentes (por ejemplo, una taza y un lápiz).</li>
+      <li>Cuaderno de bitácora.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre Teachable Machine y crea un "Proyecto de imagen".</li>
+      <li>Crea dos categorías: "taza" y "lápiz".</li>
+      <li>Graba 30 ejemplos de cada objeto, variando la posición, la luz y el fondo.</li>
+      <li>Entrena el modelo y observa la precisión que reporta la herramienta.</li>
+      <li>Prueba el modelo con objetos nuevos (una taza distinta, un lápiz distinto).</li>
+      <li>Anota en tu bitácora: ¿acertó? ¿Falló? ¿Por qué crees que falló?</li>
+      <li>Agrega 20 ejemplos más de cada categoría y vuelve a entrenar. ¿Mejoró la precisión?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de seguir el proceso completo de entrenamiento: recolección, etiquetado, entrenamiento y evaluación. Es el mismo proceso que usan los científicos de datos para entrenar modelos gigantes. ¡Estás construyendo la base de la IA!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la cámara, asegúrate de tener el permiso de tus padres o cuidadores.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 De los dígitos escritos a mano a los objetos cotidianos</h2>
+    <p>
+      A finales de los 90, el científico francés <strong>Yann LeCun</strong> se enfrentó a un reto enorme: enseñar a una red neuronal a diferenciar un "3" de un "8" escritos a mano por distintas personas. Cada ser humano tiene un trazo único, por lo que el modelo necesitó miles de ejemplos para descifrar los patrones ocultos y lograr "ver" los números. Aquel logro se convirtió en el abuelo de los sistemas que hoy leen códigos postales y cheques bancarios de forma automatizada.
+    </p>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      🔬 Tu propio experimento
+    </h3>
+    <p>
+      Cuando en el taller grabas 30 ejemplos de una taza y un lápiz variando la luz, el fondo y la posición, estás recorriendo las mismas etapas científicas: <strong>recolección, etiquetado, entrenamiento y evaluación</strong>. Al probar el modelo con objetos nuevos y registrar si falla, estás midiendo su <strong>capacidad de generalización</strong>.
+    </p>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      ⚖️ La regla de oro de la Inteligencia Artificial
+    </h3>
+    <p>
+      La lección deja una enseñanza fundamental: <strong>la calidad de los datos lo es todo</strong>. Si un modelo recibe información escasa, sucia o sesgada, fallará independientemente de qué tan avanzada sea la tecnología. Justamente por eso, al agregar más ejemplos y reentrenar la herramienta, compruebas cómo mejora drásticamente la precisión.
+    </p>
+
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¿Qué crees que pasa con la precisión de tu modelo cuando le presentas una taza completamente diferente en forma y color a la que usaste para entrenarlo?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de Bell Labs, Yann LeCun y el proyecto LeNet-5.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del proceso de entrenamiento. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El proceso de entrenamiento</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>Los pasos:</strong> recolección, limpieza, etiquetado, entrenamiento y evaluación.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏷️</span><span><strong>El etiquetado:</strong> por qué es el paso más importante y el más costoso.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚖️</span><span><strong>La evaluación:</strong> qué es el sobreajuste y por qué es peligroso.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero de IA</h3>
+    <ul>
+      <li>¿Cuáles son los pasos del entrenamiento de un modelo?</li>
+      <li>¿Por qué el etiquetado es tan importante?</li>
+      <li>¿Qué es el sobreajuste y cómo se evita?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #f5f3ff; border-left: 4px solid var(--c-g8); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🟣 Seguiste el proceso completo de entrenamiento.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

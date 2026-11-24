@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="El ancla del ruido: Pull-Up, Pull-Down, alta impedancia (Hi-Z), leyes del Álgebra de Boole y principio GIGO en seis miradas." />
+  <title>El ancla del ruido: Pull-Up y Pull-Down — Seis Miradas</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal" aria-label="Portal de la lección El ancla del ruido">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura en voz alta" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura en voz alta" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+    </div>
+  </nav>
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">⚓ El ancla del ruido</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <section class="panel-bienvenida" aria-label="Introducción a las resistencias de anclaje y la IA">
+    <h2>⚓ Seis miradas, un mismo anclaje</h2>
+    <p>
+      Cuando un interruptor está abierto, el cable de salida no está conectado ni al positivo ni al negativo. Queda "al aire". En el mundo digital, un cable al aire no es un cero; es una <strong>incógnita</strong>. Actúa como una antena que capta el ruido del ambiente, haciendo que el circuito tome decisiones aleatorias.
+    </p>
+    <div class="highlight-box box-g6" style="color: #1e293b;">
+      <p style="color: #1e293b; margin: 0;">
+        <strong style="color: #0f172a;">💡 ¿Qué son Pull-Down y Pull-Up?</strong> Son resistencias de anclaje (habitualmente de <strong style="color: #0f172a;">10kΩ</strong>) que fijan un estado definido en reposo: <strong style="color: #0f172a;">Pull-Down</strong> ata la señal a Tierra (0V) y <strong style="color: #0f172a;">Pull-Up</strong> la ata a la alimentación positiva (VCC), evitando que la entrada quede flotando en alta impedancia (<strong style="color: #0f172a;">Hi-Z</strong>).
+      </p>
+    </div>
+    <p style="margin-top: 0.8rem; padding: 0.6rem 0.9rem; background: rgba(255,255,255,0.15); border-left: 3px solid rgba(255,255,255,0.5); border-radius: 0 8px 8px 0; font-size: 0.95rem; color: #fff;">
+      <strong>💡 Dato curioso:</strong> Las resistencias Pull-Up y Pull-Down son como "pesas" o "anclas" invisibles que obligan al cable a decidirse siempre por un estado seguro (0 o 1). Los botones de los ascensores, por ejemplo, usan Pull-Up para que, aunque el cable vibre, el ascensor no se detenga en un piso equivocado.
+    </p>
+    <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.25); color: #fff;">
+      <strong>🧠 ¿Y qué tiene que ver esto con la Inteligencia Artificial?</strong>
+      En IA, el fenómeno se conoce como "Garbage In, Garbage Out" (Basura entra, basura sale). Si el hardware le envía datos con ruido a un modelo de IA, este tomará decisiones erróneas o "alucinará". El Pull-Up/Pull-Down es el primer filtro de limpieza de datos en el mundo físico.
+    </p>
+  </section>
+
+  <section class="card slate" aria-label="Guía de uso de la ruta">
+    <h2>🧭 ¿Cómo usar esta ruta?</h2>
+    <ol>
+      <li><strong>Empieza por tu grado.</strong> Cada mirada se sostiene por sí sola.</li>
+      <li><strong>Escucha el audio.</strong> Resume los temas de la página.</li>
+      <li><strong>Descarga la infografía.</strong> Un mapa visual para repasar.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-label="Conceptos clave de la lección">
+    <h2>📏 Conceptos clave que verás todo el tiempo</h2>
+    <p>Para entender cómo se estabiliza una señal, primero debemos conocer estos términos:</p>
+    <ul>
+      <li><strong>Estado flotante (Hi-Z):</strong> Cuando un pin o un cable no está conectado ni a positivo ni a negativo. Actúa como una antena que capta el ruido del ambiente.</li>
+      <li><strong>Pull-Down:</strong> Una resistencia que "ancla" la señal al piso (0V) para que no flote cuando el botón está suelto.</li>
+      <li><strong>Pull-Up:</strong> Una resistencia que "ancla" la señal al techo (VCC). Es el estándar en la industria porque garantiza un estado seguro ante fallos.</li>
+      <li><strong>Ruido electromagnético:</strong> Las interferencias del ambiente (Wi-Fi, estática, motores) que pueden inducir voltajes falsos en un cable flotante.</li>
+      <li><strong>Rebote mecánico:</strong> El fenómeno físico por el cual un pulsador "rebota" varias veces al presionarlo, enviando señales falsas. Se soluciona con código o condensadores, no con resistencias de anclaje.</li>
+      <li><strong>GIGO (Garbage In, Garbage Out):</strong> El principio que dice que si un sistema de IA recibe datos "sucios" o ruidosos, sus decisiones serán erróneas.</li>
+      <li><strong>Impedancia:</strong> La oposición total al paso de una señal. Cuando es alta (Hi-Z), el cable no opone casi nada y cualquier ruido externo lo domina.</li>
+    </ul>
+  </section>
+
+  <section class="card slate" aria-label="El secreto de la Tierra GND">
+    <h2>🌍 El Secreto de la Tierra (GND): ¿Es "Nada" o es "Algo"?</h2>
+    <p>
+      En esta lección hablaremos de "anclar" la señal a la tierra. Pero, ¿qué es realmente la tierra? Muchos principiantes creen que es un "agujero" por donde se escapa la energía, o un cable vacío. Pero no es así.
+    </p>
+    <p>
+      La Tierra (GND, por <em>Ground</em>) es el <strong>punto de referencia del circuito</strong>. Es el "nivel del mar" al que se comparan todos los voltajes. Sin ella, no podríamos decir que un punto tiene 5V, porque el voltaje es una <em>diferencia</em> entre dos puntos. Si no hay un punto de referencia (la Tierra), no hay con qué comparar.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #1976d2; background: #e3f2fd;">
+      <h3 style="margin-top: 0; color: #0d47a1; font-size: 1.1rem;">💡 Tres ideas clave sobre la Tierra</h3>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0; color: #0d47a1;">
+        <li style="margin-bottom: 0.5rem;">
+          <strong>Sin Tierra, no hay Voltaje:</strong> El voltaje es una diferencia entre dos puntos. Si no tenemos un punto de referencia (la Tierra), no podemos decir que algo tiene 5V. Solo podemos decir que está "más o menos cargado".
+        </li>
+        <li style="margin-bottom: 0.5rem;">
+          <strong>La Tierra es un "desagüe" de seguridad:</strong> En un Pull-Down, la resistencia desvía el ruido hacia la Tierra para que el pin de entrada no se vuelva loco. Es un lugar seguro donde la energía no deseada se disipa sin afectar al circuito.
+        </li>
+        <li>
+          <strong>La Tierra común:</strong> Todas las tierras de un circuito deben estar unidas. Si una parte del circuito tiene una tierra y otra parte tiene otra, los voltajes no son comparables y el circuito falla.
+        </li>
+      </ul>
+    </div>
+
+    <p>
+      En una placa PCB, la capa de tierra es una de las más importantes: ofrece referencia común y estabilidad a todos los componentes del circuito.
+    </p>
+  </section>
+
+  <section class="card" aria-label="Resumen de las seis miradas por grado">
+    <h2>🎭 Las seis miradas: ¿por qué se llaman así?</h2>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th scope="col">Mirada</th><th scope="col">Se pregunta…</th><th scope="col">Pensada para</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--c-g6);">🔌 Curiosa</strong></td>
+            <td>¿Por qué los botones se vuelven locos?</td>
+            <td>Grado 6° — el estado flotante como antena de fantasmas y el ancla Pull-Down</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g7);">🚰 Comparativa</strong></td>
+            <td>¿A qué se parece "anclar" una señal?</td>
+            <td>Grado 7° — analogía del ancla al piso (Pull-Down) o al techo (Pull-Up), diodo 1N4007 y leyes de identidad e involución</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g8);">🧱 Estructural</strong></td>
+            <td>¿Cómo se monta físicamente y por qué 10kΩ?</td>
+            <td>Grado 8° — regla de las tres filas, cálculo de corriente, chips 74xx y leyes de idempotencia y dominación</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g9);">🌐 Sistémica</strong></td>
+            <td>¿Cómo garantizar señales estables ante alta impedancia y ruido?</td>
+            <td>Grado 9° — análisis de Hi-Z, interferencia electromagnética, anclajes integrados, ley del inverso y principio GIGO</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g10);">🧠 Analítica</strong></td>
+            <td>¿Cómo afecta esto a la confiabilidad de la IA?</td>
+            <td>Grado 10° — alta impedancia (Hi-Z), ley de absorción, GIGO y responsabilidad en sistemas críticos</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g11);">🔴 Experta</strong></td>
+            <td>¿Cómo se formaliza la lógica matemáticamente?</td>
+            <td>Grado 11° — trabajo con el Principio de Dualidad</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-portal" aria-label="Acceso a las lecciones por grado">
+    <!-- Mirada Curiosa -->
+    <article class="card orange">
+      <span class="badge-grado" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+      <h3 style="margin-bottom: 0.4rem;">🟠 El fantasma eléctrico</h3>
+      <p style="font-size: 0.9rem;">¿Qué pasa si dejas un cable suelto? Descubre por qué actúa como una antena y cómo una resistencia puede ahuyentar a los fantasmas.</p>
+      <a href="grado6.html" class="btn-ingresar" style="background: var(--c-g6);">🚀 Explorar mirada curiosa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Mirada Comparativa -->
+    <article class="card blue">
+      <span class="badge-grado" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+      <h3 style="margin-bottom: 0.4rem;">🔵 El ancla al piso y al techo</h3>
+      <p style="font-size: 0.9rem;">Pull-Down (ancla al piso, 0V) y Pull-Up (ancla al techo). Aprende a usar la lógica positiva y negativa, el diodo 1N4007 y las leyes de identidad e involución.</p>
+      <a href="grado7.html" class="btn-ingresar" style="background: var(--c-g7);">🚀 Explorar mirada comparativa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Mirada Estructural -->
+    <article class="card purple">
+      <span class="badge-grado" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+      <h3 style="margin-bottom: 0.4rem;">🟣 El nodo y el ancla</h3>
+      <p style="font-size: 0.9rem;">Montaje paso a paso en la protoboard con la regla de las tres filas, por qué 10kΩ, chips 74xx y leyes de idempotencia y dominación.</p>
+      <a href="grado8.html" class="btn-ingresar" style="background: var(--c-g8);">🚀 Explorar mirada estructural</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Mirada Sistémica -->
+    <article class="card" style="border-left-color: var(--c-g9);">
+      <span class="badge-grado" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+      <h3 style="margin-bottom: 0.4rem;">🌐 Estabilidad de señal y ruido (Hi-Z)</h3>
+      <p style="font-size: 0.9rem;">Analiza la alta impedancia (Hi-Z), el ruido electromagnético, los anclajes Pull-Up/Pull-Down, la propiedad del inverso y el principio GIGO.</p>
+      <a href="grado9.html" class="btn-ingresar" style="background: var(--c-g9);">🚀 Explorar mirada sistémica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado9.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado9.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado9.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Mirada Analítica -->
+    <article class="card green">
+      <span class="badge-grado" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+      <h3 style="margin-bottom: 0.4rem;">🟢 El escudo contra la alucinación</h3>
+      <p style="font-size: 0.9rem;">Alta impedancia (Hi-Z), ley de absorción, ruido electromagnético y la relación entre la integridad de la señal y la confiabilidad de la IA.</p>
+      <a href="grado10.html" class="btn-ingresar" style="background: var(--c-g10);">🚀 Explorar mirada analítica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Mirada Experta (Grado 11° en Lección 3) -->
+    <article class="card" style="border-left-color: var(--c-g11);">
+      <span class="badge-grado" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+      <h3 style="margin-bottom: 0.4rem;">🔴 El Principio de Dualidad</h3>
+      <p style="font-size: 0.9rem;">La lógica se formaliza con el Principio de Dualidad y el análisis de expresiones booleanas.</p>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-ingresar" style="background: var(--c-g11);">🚀 Ir a la lección de Grado 11°</a>
+      <div class="recursos-descarga">
+        <a href="../periodo2_leccion3/pdf/grado11.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="../periodo2_leccion3/audio/grado11.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="../periodo2_leccion3/img/infografia_grado11.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="info-familia" aria-label="Orientación para padres y cuidadores">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>Esta lección enseña por qué los circuitos necesitan "anclas" para no volverse locos con el ruido eléctrico y las interferencias del ambiente (como la estática o los campos electromagnéticos de la red eléctrica casera). Como experimento en casa, se puede tocar el extremo de un cable para comprobar cómo el cuerpo actúa como antena captando interferencias, simulando un fantasma. <strong>No se requiere firma.</strong></p>
+  </section>
+
+  <p style="text-align: center; margin: 2.5rem 0 0.5rem;">
+    <a href="#top" style="display: inline-block; padding: 0.6rem 1.2rem; background: #fff; color: var(--text-dark); border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none;">↑ Volver arriba</a>
+  </p>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

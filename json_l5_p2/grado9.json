@@ -1,0 +1,18 @@
+{
+  "DocentePlanAula": "José Vicente Concha Escobar",
+  "GradoPlanAula": "Noveno (9°)",
+  "AreaPlanAula": "Tecnología e Informática",
+  "PeriodoPlanAula": "Segundo Periodo — Año escolar 2027 (Semanas 9 a 10)",
+  "EjeGeneradorPlanAula": "El control lógico de la corriente y su materialización en una PCB.",
+  "PreguntaProblematizadoraPlanAula": "¿Cómo podemos garantizar que una señal digital sea estable y no se vea afectada por el ruido?",
+  "MacroCompetenciaPlanAula": "Desarrollar en los estudiantes las competencias tecnológicas, informáticas y de pensamiento computacional necesarias para comprender la lógica digital, el control de la corriente y la materialización en hardware (PCB), y su proyección hacia la Inteligencia Artificial.",
+  "DBA1PlanAula": "Identifica interruptores, pulsadores y compuertas lógicas básicas (NOT, AND, OR, XOR), y reconoce cómo las resistencias Pull-Up y Pull-Down mantienen estable la señal digital.",
+  "EvidenciaAprendizaje1PlanAula": "• Explica qué es la alta impedancia (Hi-Z).\n• Analiza el impacto del ruido electromagnético.\n• Propone soluciones con resistencias Pull-Up/Pull-Down.",
+  "DBA2PlanAula": "Reconoce las diferencias entre una protoboard y una PCB, y los procesos de diseño, fabricación y ensamblaje de componentes SMD.",
+  "EvidenciaAprendizaje2PlanAula": "• Diseña un sistema con anclajes para evitar el GIGO.\n• Explica cómo los Pull-Up integrados simplifican el diseño.",
+  "DBA3PlanAula": "Analiza la relación entre el diseño de hardware (PCBs, chips, GPU y TPU) y el funcionamiento de la inteligencia artificial.",
+  "EvidenciaAprendizaje3PlanAula": "• Explica el principio GIGO.\n• Analiza casos de fallos en sistemas críticos.\n• Reflexiona sobre la responsabilidad del ingeniero.",
+  "ExploracionSaberesPreviosPlanAula": "1. SABERES PREVIOS (10 min): Conversatorio «¿Qué es la alta impedancia?» y «¿Cómo puede un cable suelto causar una catástrofe?». Introducir el concepto de GIGO en la IA.\n2. DESARROLLO (30 min): Taller «Análisis de estabilidad y ruido». Analizar el caso del vehículo autónomo (cable de 2m sin Pull-Down) y el sensor de temperatura (termistor) del centro de datos. Proponer soluciones de diseño.\n3. CIERRE (15 min): Reflexionar sobre cómo el hardware defectuoso puede causar \"alucinaciones\" en la IA. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?\n⚠️ LISTA DE SEGURIDAD: Usar solo 3V o 5V. No tocar cables con corriente.",
+  "RecursosPlanAula": "• Materiales impresos: bitácora, guía PDF, casos de estudio, hojas de datos de los componentes analizados.\n• Recursos digitales: computadora, navegador, portal web, audio-guías.\n• Audio-guías: diseñadas para escucharse en familia o con amigos.\n• Materiales de taller (opcional): protoboard, resistencias, cables, pila de 9V o portapilas de 3 pilas AA (4.5V) o cargador USB de 5V.",
+  "EvaluacionPlanAula": "• FORMATIVA (continua): observación del análisis crítico de los casos de estudio. Revisión de la bitácora (con las preguntas de cierre: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?).\n• ACOMPAÑAMIENTO FAMILIAR (formativo, sin certificación): los audio-guías se ofrecen para escuchar en familia. NO es tarea, NO requiere firma (ver Anexo Pedagógico, secciones 2 y 5).\n• METACOGNITIVA: preguntas de cierre («¿Qué es la alta impedancia?», «¿Cómo se relaciona el Pull-Down con el GIGO?»).\n• SUMATIVA: reporte de análisis de estabilidad y ruido, propuesta de diseño, prueba escrita final.\n• COEVALUACIÓN: trabajo en equipo durante el taller, con rúbrica de colaboración.\n\nNota: Ver Anexo Pedagógico «El acompañamiento familiar como conversación, no como verificación», adjunto al Plan de Área."
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El aprendizaje por ensayo y error — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🔵 El aprendizaje por ensayo y error</h1>
+    <div class="sub">La analogía del aprendizaje humano aplicada a la IA</div>
+  </header>
+
+  <section class="card blue">
+    <h2>🚲 ¿Cómo aprendiste a montar en bicicleta?</h2>
+    <p>
+      Seguramente no fue con un manual de instrucciones. Te subiste, te caíste, te volviste a subir, y después de muchos intentos, tu cuerpo aprendió a mantener el equilibrio. Nadie te programó con reglas fijas: <strong>aprendiste de la experiencia</strong>.
+    </p>
+    <p>
+      Las máquinas también pueden aprender así. En lugar de que un programador escriba todas las reglas ("si el pedal está arriba, entonces..."), la máquina recibe muchos ejemplos y <strong>descubre los patrones por sí sola</strong>. A ese proceso se le llama <strong>Machine Learning</strong> (aprendizaje automático).
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p>
+        <strong>💡 Idea clave:</strong> El aprendizaje humano y el aprendizaje de una máquina comparten un mismo principio: <strong>la experiencia</strong>. Cuantos más ejemplos, mejor se aprende.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔍 Aprender por ejemplos, no por reglas</h2>
+    <p>
+      Imagina que quieres enseñarle a una máquina a distinguir entre un gato y un perro. Podrías intentar escribir reglas: "si tiene orejas puntiagudas, es un gato; si tiene orejas caídas, es un perro". Pero eso no funciona: hay gatos con orejas caídas y perros con orejas puntiagudas.
+    </p>
+    <p>
+      La solución del Machine Learning es otra: le muestras a la máquina miles de fotos de gatos y miles de fotos de perros, cada una con su etiqueta. La máquina analiza los patrones (colores, formas, texturas) y aprende a distinguirlos. <strong>No sigue reglas que nosotros escribimos: las descubre por sí misma.</strong>
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/entrenamiento_maquina.png" target="_blank" rel="noopener">
+        <img src="img/entrenamiento_maquina.png" alt="Proceso de entrenamiento de un modelo de Machine Learning con ejemplos etiquetados" />
+      </a>
+      <figcaption>
+        Fig. 1: El aprendizaje por ejemplos. La máquina recibe muchos ejemplos etiquetados y descubre los patrones.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>📉 El error como parte del aprendizaje</h2>
+    <p>
+      Cuando aprendiste a montar en bicicleta, te caíste muchas veces. Cada caída te enseñó algo: que ibas muy rápido, que no habías girado a tiempo, que necesitabas pedalear más. El error fue parte del aprendizaje.
+    </p>
+    <p>
+      Con las máquinas pasa lo mismo. Durante el entrenamiento, el modelo comete errores y los corrige. Cada error le ayuda a mejorar. Por eso, el <strong>error no es un fracaso, sino una oportunidad para aprender</strong>.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #d97706; background: #fff8e1;">
+      <p>
+        <strong>⚠️ Cuidado con los ejemplos:</strong> Si solo le muestras a la máquina fotos de gatos blancos, aprenderá que todos los gatos son blancos y fallará con los negros. La calidad y la diversidad de los ejemplos determinan la calidad del aprendizaje.
+      </p>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Enseñándole a la máquina</h2>
+    <p>Vas a entrenar un modelo que reconozca dos gestos o expresiones, y observarás cómo mejora con más ejemplos.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador y cámara (o celular).</li>
+      <li>Acceso a internet (para Teachable Machine).</li>
+      <li>Cuaderno de bitácora.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre Teachable Machine (teachablemachine.withgoogle.com).</li>
+      <li>Elige la opción "Proyecto de imagen".</li>
+      <li>Crea dos categorías: "pulgar arriba" y "pulgar abajo".</li>
+      <li>Graba 10 ejemplos de cada categoría.</li>
+      <li>Entrena el modelo y pruébalo. ¿Acierta siempre?</li>
+      <li>Ahora agrega 20 ejemplos más de cada categoría (variando la posición, la luz y el fondo).</li>
+      <li>Vuelve a entrenar el modelo y pruébalo de nuevo. ¿Mejoró?</li>
+      <li>Anota en tu bitácora qué pasó y por qué crees que mejoró (o no).</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de comprobar que el aprendizaje de una máquina depende de la cantidad y la calidad de los ejemplos. Ese es el principio del Machine Learning. Los modelos gigantes como ChatGPT también aprenden así: con millones de ejemplos.</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la cámara, asegúrate de tener el permiso de tus padres o cuidadores.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 El programa que aprendió a jugar solo</h2>
+    <p>
+      En 1959, un investigador de IBM llamado <strong>Arthur Samuel</strong> creó un programa que jugaba a las damas. Pero lo revolucionario no fue que jugara, sino que <strong>aprendía de sus propias partidas</strong>. Cada vez que jugaba, el programa analizaba sus errores y mejoraba su estrategia. Cuanto más jugaba, mejor jugador era.
+    </p>
+    <p>
+      En su época, la mayoría de los programas seguían reglas fijas: si el oponente hacía esto, entonces yo hago aquello. El programa de Samuel, en cambio, <strong>no seguía reglas que el programador escribía</strong>: las descubría por sí mismo a partir de la experiencia. A ese proceso lo llamó <strong>"Machine Learning"</strong> (aprendizaje automático).
+    </p>
+    <p>
+      Hoy en día, cuando entrenas un modelo en Teachable Machine con muchos ejemplos, estás haciendo lo mismo que Samuel: le das experiencia a la máquina para que descubra los patrones por sí sola. La diferencia es que Samuel usaba tarjetas perforadas y tú usas una cámara web. Pero el principio es exactamente el mismo.
+    </p>
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¿No te parece increíble que una idea de hace más de 60 años siga siendo la base de la IA moderna?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de IBM y biografías de Arthur Samuel.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g7); background: #eaf4f8; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del aprendizaje por ensayo y error. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El aprendizaje por ensayo y error</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🚲</span><span><strong>La bicicleta:</strong> cómo el aprendizaje humano se parece al Machine Learning.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📉</span><span><strong>El error:</strong> por qué equivocarse es parte del aprendizaje de la máquina.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🐱</span><span><strong>El gato de Google:</strong> el experimento de 2012 que cambió la IA.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado7.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: comparando aprendizajes</h3>
+    <ul>
+      <li>¿En qué se parece el aprendizaje de una máquina al aprendizaje humano?</li>
+      <li>¿Por qué el error es una parte importante del proceso?</li>
+      <li>¿Qué pasó cuando agregaste más ejemplos a tu modelo?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #eaf4f8; border-left: 4px solid var(--c-g7); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🔵 Aprendiste cómo aprende una máquina.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html" class="btn-estacion">🧱 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🧠 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "DocentePlanAula": "José Vicente Concha Escobar",
+  "GradoPlanAula": "Séptimo (7°)",
+  "AreaPlanAula": "Tecnología e Informática",
+  "PeriodoPlanAula": "Segundo Periodo — Año escolar 2027 (Semanas 24 a 25)",
+  "EjeGeneradorPlanAula": "El control lógico de la corriente y su materialización en una PCB.",
+  "PreguntaProblematizadoraPlanAula": "¿Cómo podemos materializar un diseño lógico en una placa de circuito impreso (PCB) funcional y duradera?",
+  "MacroCompetenciaPlanAula": "Desarrollar en los estudiantes las competencias tecnológicas, informáticas y de pensamiento computacional necesarias para comprender la lógica digital, el control de la corriente y la materialización en hardware (PCB), y su proyección hacia la Inteligencia Artificial.",
+  "DBA1PlanAula": "Identifica interruptores, pulsadores y compuertas lógicas básicas (NOT, AND, OR, XOR), y reconoce cómo las resistencias Pull-Up y Pull-Down mantienen estable la señal digital.",
+  "EvidenciaAprendizaje1PlanAula": "• Reconoce las pistas de cobre y su función.\n• Explica la analogía de la ciudad impresa.\n• Identifica componentes SMD.",
+  "DBA2PlanAula": "Reconoce las diferencias entre una protoboard y una PCB, y los procesos de diseño, fabricación y ensamblaje de componentes SMD.",
+  "EvidenciaAprendizaje2PlanAula": "• Explica cómo se diseña una PCB.\n• Realiza un diseño básico de PCB en EasyEDA.\n• Explica el proceso de fabricación.",
+  "DBA3PlanAula": "Analiza la relación entre el diseño de hardware (PCBs, chips, GPU y TPU) y el funcionamiento de la inteligencia artificial.",
+  "EvidenciaAprendizaje3PlanAula": "• Reconoce que las GPU y TPU son hardware para IA.\n• Explica por qué el ruido afecta las señales.\n• Propone el uso de un condensador como filtro.",
+  "ExploracionSaberesPreviosPlanAula": "1. SABERES PREVIOS (10 min): Conversatorio «¿Cómo se conectan los componentes en una placa?» y «¿Por qué las pistas son de cobre?». Introducir la analogía de la ciudad impresa.\n2. DESARROLLO (30 min): Taller «La ciudad impresa». Explicar las pistas de cobre, los componentes SMD y el proceso de fabricación. Realizar un diseño básico de PCB en EasyEDA.\n3. CIERRE (15 min): Explicar el proceso de fabricación y la función de las pistas. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?\n⚠️ LISTA DE SEGURIDAD: No manipular placas conectadas a la corriente. Usar solo 3V o 5V.",
+  "RecursosPlanAula": "• Materiales impresos: bitácora, guía PDF.\n• Recursos digitales: computadora, navegador, portal web, simulador EasyEDA, audio-guías.\n• Audio-guías: diseñadas para escucharse en familia o con amigos.\n• Materiales de taller: PCB real (opcional), componentes SMD (para observar), lupa.",
+  "EvaluacionPlanAula": "• FORMATIVA (continua): observación de la comprensión del diseño de PCB y el proceso de fabricación. Revisión de la bitácora.\n• ACOMPAÑAMIENTO FAMILIAR (formativo, sin certificación): los audio-guías se ofrecen para escuchar en familia. NO es tarea, NO requiere firma (ver Anexo Pedagógico, secciones 2 y 5).\n• METACOGNITIVA: preguntas de cierre («¿Qué es una pista de cobre?», «¿Cómo se fabrica una PCB?»).\n• SUMATIVA: diseño básico de PCB en EasyEDA, explicación del proceso de fabricación, prueba escrita final.\n• COEVALUACIÓN: trabajo en equipo durante el taller, con rúbrica de colaboración.\n\nNota: Ver Anexo Pedagógico «El acompañamiento familiar como conversación, no como verificación», adjunto al Plan de Área."
+}

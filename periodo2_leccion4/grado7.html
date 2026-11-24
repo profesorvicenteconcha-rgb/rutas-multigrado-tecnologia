@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los caminos del agua — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🔵 Los caminos del agua</h1>
+    <div class="sub">Comparando condiciones con tuberías y decisiones diarias</div>
+  </header>
+
+  <section class="card blue">
+    <h2>💧 La lógica del agua: comparar cómo se controla el cauce</h2>
+    <p>
+      Si pensamos la electricidad como agua que circula por tuberías, las
+      compuertas lógicas son las distintas formas de abrir, cerrar o desviar
+      ese paso para que llegue al final (encender un LED). No todas las
+      conexiones piden lo mismo para dejar pasar la corriente.
+    </p>
+    <p>
+      En esta lección vamos a <strong>comparar</strong> tres maneras de
+      controlar un mismo circuito: <strong>desviar</strong> el paso
+      (<code>NOT</code>), exigir <strong>dos interruptores en fila</strong>
+      (<code>AND</code>) o abrir <strong>dos caminos paralelos</strong>
+      (<code>OR</code>). Todo lo que necesitas lo construimos y lo probamos aquí
+      mismo.
+    </p>
+
+    <div class="highlight-box box-g7" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> "Si tengo dinero <strong>Y</strong> tiempo, voy
+        al cine" no pide lo mismo que "Voy en bus <strong>O</strong> caminando". Una IA también
+        compara condiciones: evalúa qué reglas son obligatorias y cuáles son alternativas antes de responder.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🙃 NOT: La válvula de desvío</h2>
+    <p>
+      Imagina una tubería principal que lleva agua hacia un molino. Si abres una válvula de desvío (un atajo), el agua toma el camino más fácil hacia el desvío y deja de pasar por el molino.
+    </p>
+    <p>
+      En este circuito, un interruptor conectado en paralelo con el LED cumple ese papel: cuando lo presionas, desvía la corriente y el LED se apaga.
+    </p>
+
+    <div class="highlight-box box-g11" style="margin-top: 1rem;">
+      <p>
+        <strong>🚗 La analogía del freno del auto:</strong> Piensa en el pedal del freno. Mientras el carro avanza (LED encendido), pisar el freno <strong>anula</strong> el movimiento. La compuerta NOT hace exactamente eso: invierte el estado.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_not_inversor.png" target="_blank" rel="noopener">
+        <img src="img/circuito_not_inversor.png" alt="Esquema del circuito NOT" />
+      </a>
+      <figcaption>Fig. 1: El atajo del agua (circuito NOT). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>⚖️ Comparando AND vs. OR: ¿en qué cambia la regla?</h2>
+    <p>
+      Tanto <strong>AND</strong> como <strong>OR</strong> trabajan con dos interruptores (A y B), pero el modo de conectarlos cambia por completo cuándo se enciende el LED:
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>🤝 AND (Dos interruptores en serie)</th>
+            <th>🛣️ OR (Tuberías en paralelo)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conexión física</strong></td>
+            <td>Un interruptor detrás del otro (uno tras otro).</td>
+            <td>Dos caminos separados que se vuelven a unir.</td>
+          </tr>
+          <tr>
+            <td><strong>Analogía del agua</strong></td>
+            <td>El agua solo pasa si <strong>ambas</strong> compuertas están abiertas.</td>
+            <td>El agua pasa si <strong>al menos una</strong> tubería está abierta.</td>
+          </tr>
+          <tr>
+            <td><strong>Decisión cotidiana</strong></td>
+            <td>"Salgo si termina la lluvia <strong>Y</strong> hice la tarea".</td>
+            <td>"Llego al colegio si tomo bus <strong>O</strong> voy en bicicleta".</td>
+          </tr>
+          <tr>
+            <td><strong>¿Importa el orden de A y B?</strong></td>
+            <td>No: presionar A y luego B da el mismo resultado que B y luego A.</td>
+            <td>No: abrir el camino A o el camino B enciende el mismo LED.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figura-doble">
+      <figure>
+        <a href="img/circuito_and_serie.png" target="_blank" rel="noopener">
+          <img src="img/circuito_and_serie.png" alt="Esquema del circuito AND en serie" />
+        </a>
+        <figcaption>Fig. 2: Dos interruptores en serie (circuito AND). <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+      <figure>
+        <a href="img/circuito_or_paralelo.png" target="_blank" rel="noopener">
+          <img src="img/circuito_or_paralelo.png" alt="Esquema del circuito OR en paralelo" />
+        </a>
+        <figcaption>Fig. 3: Tuberías en paralelo (circuito OR). <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Comparando caminos en la protoboard</h2>
+    <p>En esta actividad vas a <strong>predecir</strong> qué ocurrirá y luego vas a <strong>comparar</strong> las conexiones en la protoboard. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>Dos pulsadores (A y B).</li>
+      <li>Un LED y una resistencia de 330Ω (más una resistencia para el montaje NOT).</li>
+      <li>Fuente de 5V y cables.</li>
+    </ul>
+
+    <div class="nota-seguridad" style="margin-top: 1.5rem;">
+      <p><strong>⚠️ Seguridad:</strong></p>
+      <ul>
+        <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas del LED o de la resistencia, debes usar gafas de seguridad. Las esquirlas de metal pueden saltar a tus ojos.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> pilas de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V).</li>
+        <li><strong>Supervisión:</strong> El uso de herramientas de corte y el manejo de la energía se realizarán siempre bajo la supervisión directa del docente.</li>
+      </ul>
+      <p class="version-footer">
+        <em>Estas normas se alinean con la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia) y la Resolución 0312 de 2019 (Estándares Mínimos de Seguridad y Salud en el Trabajo).</em>
+      </p>
+    </div>
+
+    <h3>📅 Semana 1: predicción y contraste entre desvío (NOT) y serie (AND)</h3>
+    <ol>
+      <li><strong>Predice antes de conectar:</strong> anota en tu cuaderno cuándo encenderá el LED al desviar la corriente con un pulsador (NOT) y cuándo encenderá con dos pulsadores en serie (AND).</li>
+      <li><strong>Monta y comprueba NOT:</strong> arma el circuito de la Fig. 1 y observa qué ocurre al no presionar y al presionar el pulsador.</li>
+      <li><strong>Monta y comprueba AND:</strong> arma el circuito de la Fig. 2 y prueba: ninguno presionado, solo A, solo B y ambos presionados.</li>
+      <li><strong>Prueba del intercambio:</strong> cambia de lugar los pulsadores A y B dentro de la serie y repite las pruebas. Anota si cambia o se mantiene el resultado.</li>
+    </ol>
+
+    <h3>📅 Semana 2: contraste entre serie (AND) y paralelo (OR)</h3>
+    <ol>
+      <li><strong>Transforma el circuito:</strong> reorganiza los cables de los dos pulsadores para pasar de serie (Fig. 2) a paralelo (Fig. 3).</li>
+      <li><strong>Compara las cuatro combinaciones:</strong> prueba las cuatro combinaciones (ninguno, solo A, solo B, ambos) y compara en cuáles enciende el LED en OR frente a AND.</li>
+      <li><strong>Caso aplicado:</strong> escribe en tu cuaderno un ejemplo cotidiano de decisión con AND y otro con OR, y explica qué cambia entre pedir ambas condiciones o aceptar cualquiera de las dos.</li>
+    </ol>
+
+    <div class="highlight-box box-g7" style="margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> al comprobar que intercambiar A y B no altera la salida, ves por qué el orden de las entradas no modifica la regla del circuito cuando comparas condiciones.</p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 La lógica en el mundo real</h2>
+    <p>
+      La lógica no es solo de los circuitos. En tu vida diaria tomas decisiones como: "Iré al cine SI tengo dinero Y tengo tiempo" (AND), o "Puedo ir en bus O caminando" (OR).
+    </p>
+    <p>
+      Los ingenieros usan estas mismas reglas para diseñar sistemas de seguridad. Por ejemplo, una alarma suena SI la puerta está abierta Y el sistema está armado. Es el mismo principio que acabas de comparar con el agua y los cables.
+    </p>
+    <span class="fuente">Fuentes: textos de lógica aplicada a la ingeniería.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box box-g7" style="margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El agua que se convierte en luz.</strong>
+      ¿Sabías que las represas hidroeléctricas usan la misma lógica del agua para generar electricidad? El agua que cae hace girar una turbina, que produce electricidad. Esa electricidad viaja por cables hasta tu casa, donde se convierte en luz (LED). La física (energía cinética), la ingeniería (turbinas) y la lógica (compuertas) se unen para que puedas leer esto en una pantalla. ¡El agua y la electricidad son dos caras de la misma moneda!
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box box-g7" style="text-align: center; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de los Caminos del Agua. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>Los caminos del agua</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💧</span><span><strong>Desvío (NOT):</strong> cómo crear un atajo para quitarle el agua al molino.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤝</span><span><strong>Serie (AND):</strong> dos compuertas que deben estar abiertas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛣️</span><span><strong>Paralelo (OR):</strong> dos caminos donde basta con uno.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado7.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box box-g7">
+    <p>
+      <strong>🧠 Conexión con la IA: las condiciones del pensamiento.</strong>
+      Como viste en esta misma lección, la lógica del agua nos enseña que las
+      compuertas son <strong>condiciones</strong>: para que el agua llegue al
+      molino, debe cumplirse que la válvula A esté abierta Y la válvula B esté
+      abierta. Una inteligencia artificial funciona con estas mismas
+      condiciones. Cuando le pides algo a una IA, ella evalúa reglas internas:
+      <em>"si la palabra es esta Y el contexto es este, entonces la respuesta
+      es esta otra"</em>. Es el mismo principio de la compuerta AND y OR, pero
+      aplicado a la información.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si una IA está tomando una decisión, ¿qué
+      pasa si se cumple la primera condición pero <strong>no</strong> la
+      segunda? ¿Cómo actuaría una compuerta AND en ese caso frente a una OR?
+    </p>
+  </div>
+  
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: los caminos del agua y la lógica</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>La válvula de desvío (NOT):</strong> ¿Cómo se compara la válvula de desvío con el circuito NOT?</li>
+      <li><strong>Serie vs. Paralelo (AND vs. OR):</strong> ¿Cuál es la diferencia principal entre conectar dos condiciones en serie o en paralelo?</li>
+      <li><strong>El orden de las entradas:</strong> ¿Qué comprobaste al intercambiar los pulsadores A y B en la protoboard?</li>
+      <li><strong>El agua que se convierte en luz (Dato STEAM):</strong> ¿Cómo se relaciona la energía del agua con la electricidad que usas a diario?</li>
+      <li><strong>La conexión con la IA:</strong> Si se cumple la primera condición pero no la segunda, ¿en qué se diferencia la respuesta de una regla AND frente a una OR?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. La idea no es controlar, sino compartir. Pídale a su hijo/a que le explique la diferencia entre una decisión tipo "Y" (serie) y una tipo "O" (paralelo) usando la analogía del agua. No se necesita firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g7"><strong>📈 Comparaste los caminos del agua.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

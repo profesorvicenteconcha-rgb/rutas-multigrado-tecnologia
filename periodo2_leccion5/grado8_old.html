@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El nodo y el ancla — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 El nodo y el ancla</h1>
+    <div class="sub">Montaje físico y cálculo de la resistencia</div>
+  </header>
+
+  <section class="card purple">
+    <h2>🔌 El arte del montaje: evitando el caos</h2>
+    <p>
+      El error número uno de los principiantes al montar un circuito con botón
+      es conectar todo en la misma fila. Si pones el positivo, el botón y la
+      resistencia en la misma línea, la corriente se irá directo al negativo sin
+      pasar por el resto del circuito. <strong>¡Es un cortocircuito y el LED
+      nunca encenderá!</strong>
+    </p>
+    <p>
+      Para evitarlo, usamos <strong>La Regla de las Tres Filas</strong>:
+    </p>
+    <ul>
+      <li><strong>Fila A (La Fuente):</strong> Aquí conectas solo los 5V y una pata del botón.</li>
+      <li><strong>Fila B (El Nodo Sagrado):</strong> Aquí se unen la otra pata del botón, una pata de la resistencia de 10kΩ y el cable que lleva la señal al LED (o al chip).</li>
+      <li><strong>Fila C (El Desagüe):</strong> Aquí va la segunda pata de la resistencia y un cable directo a Tierra (GND).</li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/protoboard_pull_down.png" target="_blank" rel="noopener">
+        <img src="img/protoboard_pull_down.png" alt="Diagrama físico de la conexión Pull-Down en protoboard" />
+      </a>
+      <figcaption>
+        Fig. 1: Montaje físico en la protoboard. Observa cómo el "Nodo Sagrado" distribuye la señal, y la resistencia la "drena" a tierra cuando el botón no se presiona.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>🤓 ¿Por qué 10kΩ y no 330Ω?</h2>
+    <p>
+      Para proteger un LED usamos una resistencia de 330Ω, pero para el
+      Pull-Down (o Pull-Up) usamos una de 10,000Ω (10kΩ). La razón es pura
+      <strong>eficiencia energética</strong>.
+    </p>
+    <p>
+      Aplicando la Ley de Ohm (<em>I = V / R</em>), veamos qué pasa cuando el botón está presionado y la corriente se va directo a tierra:
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p>
+        <strong>❌ Con 330Ω:</strong> El cálculo sería <em>I = 5V / 330Ω &approx; 15mA</em>.
+        ¡Estarías desperdiciando 15 miliamperios! La pila se agotaría muy rápido.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #16a34a; background: #f0fdf4;">
+      <p>
+        <strong>✅ Con 10kΩ:</strong> El cálculo sería <em>I = 5V / 10.000Ω = 0.5mA</em>
+        (medio miliamperio). Es 30 veces menos desperdicio.
+      </p>
+    </div>
+
+    <p>
+      <strong>Conclusión:</strong> La resistencia de 10kΩ es lo suficientemente
+      alta para no desperdiciar energía, pero lo suficientemente baja para
+      "ganarle" al ruido eléctrico y mantener la señal estable en 0.
+    </p>
+  </section>
+
+  <section class="card slate">
+    <h2>🔬 Los chips reales: la familia 7400</h2>
+    <p>
+      En la industria no usamos interruptores sueltos para todo; usamos
+      <strong>Circuitos Integrados (Chips)</strong>. Aquí están los tres
+      clásicos que implementan las compuertas lógicas que ya conoces:
+    </p>
+    <ul>
+      <li><strong>7404:</strong> Chip NOT (Inversor).</li>
+      <li><strong>7408:</strong> Chip AND (Conjunción).</li>
+      <li><strong>7432:</strong> Chip OR (Disyunción).</li>
+    </ul>
+    <p>
+    <p>
+      <strong>⚠️ Regla de Oro:</strong> Observa que en los montajes de estos
+      chips, cada pin de entrada debe tener su propia resistencia Pull-Down.
+      Esto evita que cualquier entrada quede "flotando" y capte ruido cuando no
+      se está usando.
+    </p>
+
+    <!-- ADVERTENCIA DE ESTÁTICA (ESD) -->
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
+      <p>
+        <strong>⚡ ¡Cuidado con la electricidad estática!</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Tu cuerpo acumula electricidad estática (por la ropa, el calzado o el ambiente seco). Si tocas los pines metálicos de un chip 74xx o de un componente SMD, esa carga se descarga de golpe y puede quemar sus pistas internas en un instante. A esto se le llama <strong>Descarga Electrostática (ESD)</strong>.
+      </p>
+      <p style="margin-top: 0.4rem;">
+        <strong>Regla de oro del taller:</strong> nunca toques las "patitas" metálicas del chip. Sujétalo siempre por el cuerpo de plástico negro. Y antes de manipularlo, descarga tu estática tocando un objeto metálico grande (como el marco de una ventana o un mueble metálico).
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_7404.png" target="_blank" rel="noopener">
+        <img src="img/circuito_7404.png" alt="Montaje del circuito NOT con chip 7404 y Pull-Down" />
+      </a>
+      <figcaption>Fig. 2: Circuito con chip 7404 (NOT) y resistencia Pull-Down. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_7408.png" target="_blank" rel="noopener">
+        <img src="img/circuito_7408.png" alt="Montaje del circuito AND con chip 7408 y Pull-Down" />
+      </a>
+      <figcaption>Fig. 3: Circuito con chip 7408 (AND) y resistencia Pull-Down. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_7432.png" target="_blank" rel="noopener">
+        <img src="img/circuito_7432.png" alt="Montaje del circuito OR con chip 7432 y Pull-Down" />
+      </a>
+      <figcaption>Fig. 4: Circuito con chip 7432 (OR) y resistencia Pull-Down. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card purple">
+    <h2>🛡️ El Diodo Guardián (1N4007)</h2>
+    <p>
+      En las imágenes de los circuitos anteriores (Fig. 2, 3 y 4), es posible que hayas notado un pequeño cilindro negro con una franja plateada cerca de la fuente de energía. Ese es un <strong>diodo 1N4007</strong>.
+    </p>
+    <p>
+      Su función es actuar como una <strong>válvula de un solo sentido</strong>:
+      deja pasar la corriente en una dirección, pero la bloquea en la opuesta.
+    </p>
+    <p>
+      <strong>¿Por qué es tan importante?</strong> Porque si por accidente
+      conectas la pila o la fuente de poder al revés, el diodo bloqueará el paso
+      de la electricidad y evitará que los chips (que son muy sensibles y
+      costosos) se destruyan.
+    </p>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p>
+        <strong>💡 Lección de diseño estructural:</strong> un buen circuito no
+        solo debe funcionar bien, sino <strong>protegerse contra los errores
+        humanos</strong>. El diodo es el "seguro de vida" que asume que, en
+        algún momento, alguien conectará mal la batería.
+      </p>
+    </div>
+  </section>  
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El montaje físico</h2>
+    <p>Vas a construir el circuito aplicando la regla de las tres filas, asegurándote de que el nodo central distribuya la señal correctamente antes de conectarla al LED.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard y cables de conexión.</li>
+      <li>Fuente de 5V (pila, módulo USB o fuente de laboratorio).</li>
+      <li>Un pulsador.</li>
+      <li>Una resistencia de 10kΩ (la del ancla Pull-Down).</li>
+      <li>Una resistencia de 330Ω (para proteger el LED).</li>
+      <li>Un LED.</li>
+      <li><strong>Un chip lógico:</strong> elige uno de los tres (7404, 7408 o 7432) según la compuerta que quieras probar.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Conecta la pata 1 del pulsador a la fila 5 (A).</li>
+      <li>Conecta la pata 2 del pulsador a la fila 10 (B).</li>
+      <li>Conecta un cable del riel (+) a la fila 5 (A).</li>
+      <li>Conecta una pata de la resistencia de 10kΩ a la fila 10 (B).</li>
+      <li>Conecta la otra pata de la resistencia de 10kΩ a la fila 15 (C).</li>
+      <li>Une la fila 15 (C) al riel (-).</li>
+      <li>Conecta el chip lógico en el centro de la protoboard, con sus patas de alimentación (VCC y GND) en los rieles correspondientes.</li>
+      <li>Conecta el cable de "Señal" (desde la fila 10) a la pata de entrada del chip.</li>
+      <li>Conecta el LED (con su resistencia de 330Ω) desde la pata de salida del chip hacia el riel (-).</li>
+      <li>Presiona el botón: el LED enciende o se apaga según la lógica del chip (inversor, AND u OR). ¡Prueba las combinaciones!</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
+      <p>
+        <strong>💡 El LED como testigo:</strong> En este taller, el LED no es el objetivo final. Es un <strong>testigo visual</strong> que te permite ver si la señal está en 1 o en 0. En un circuito real, el nodo donde conectas el LED se conectaría directamente a la entrada de un chip o microcontrolador (como el pin 1 del 7404). El LED solo está ahí para que puedas ver lo que la señal está haciendo.
+      </p>
+    </div>    
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> en una PCB, el "nodo" será una pista de cobre y el "desagüe" será la capa de tierra del circuito. Aprender a separar estos caminos es fundamental para que tu diseño no falle por cortocircuitos ni por ruido.</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Verifica dos veces las conexiones. Nunca uses voltajes de pared.</p>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 La resistencia que salvó las computadoras</h2>
+    <p>
+      Cuando se empezaron a fabricar los primeros chips lógicos en los años 60, los ingenieros notaron que las entradas "al aire" se volvían extremadamente sensibles al ruido y causaban fallos aleatorios en los cálculos. Las resistencias de anclaje (Pull-Up/Down) se volvieron un estándar obligatorio para garantizar la estabilidad de los primeros computadores.
+    </p>
+    <span class="fuente">Fuentes: manuales de diseño lógico de los años 60.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Nodo y el Ancla. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El nodo y el ancla</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔌</span><span><strong>La regla de las tres filas:</strong> cómo conectar el nodo sin hacer cortocircuitos.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤓</span><span><strong>El porqué del 10k:</strong> la diferencia entre 330Ω (para un LED) y 10kΩ (para anclar).</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>El ahorro de energía:</strong> cómo el Pull-Down evita que la pila se agote.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+    <p>
+      <strong>🧠 Conexión con la IA: el nodo de datos.</strong> Como viste en
+      esta misma lección, el <strong>nodo</strong> es el punto de la
+      protoboard donde se unen la señal, la resistencia y el chip. Si el nodo
+      está mal montado, la señal se pierde. En la IA, el nodo es el
+      <strong>punto donde se unen los datos</strong> (las fotos, las palabras,
+      los números) que alimentan el modelo. Si ese "nodo de datos" tiene ruido
+      (fotos borrosas, etiquetas incorrectas, valores atípicos), el modelo
+      aprende patrones erróneos. Un buen ingeniero de IA no solo se preocupa
+      por el algoritmo, sino por la calidad del nodo de datos que lo alimenta.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si el nodo de la protoboard necesita estar
+      bien montado para que la señal llegue limpia, ¿qué crees que le pasa a
+      una IA si su "nodo de datos" tiene mucha "basura" o ruido?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero estructural</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Por qué es un error conectar el botón y la resistencia en la misma columna?</li>
+      <li>¿Cómo se calcula la corriente que se desperdicia en el Pull-Down?</li>
+      <li>¿Qué pasa si usas una resistencia de 1kΩ en lugar de 10kΩ para el Pull-Down?</li>
+      <li>¿Qué función cumple el diodo 1N4007 y por qué se le llama el "seguro de vida" del circuito?</li>
+      <li><strong>¿Por qué es peligroso tocar los pines metálicos de un chip con las manos desnudas y qué debes hacer antes de manipularlo?</strong></li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #f5f3ff; border-left: 4px solid var(--c-g8); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🟣 Montaste el ancla.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

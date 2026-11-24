@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El juego de las decisiones — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 El juego de las decisiones</h1>
+    <div class="sub">Circuitos que piensan por sí solos</div>
+  </header>
+
+  <section class="card orange">
+    <h2>🎮 ¿Puede un circuito tomar decisiones?</h2>
+    <p>
+      Si un interruptor solo supiera hacer una cosa —prender o apagar la luz—,
+      ¡sería muy aburrido!
+    </p>
+    <p>
+      Pero, ¿qué pasa si ponemos dos interruptores juntos y les damos algunas
+      reglas? ¡El circuito deja de ser un simple cable y empieza a "pensar" y a
+      tomar decisiones!
+    </p>
+    <p>
+      A estas reglas de decisión se les llama <strong>Compuertas Lógicas</strong>.
+      Aquí vamos a descubrir las cuatro principales a través de cuatro misiones,
+      paso a paso y desde cero.
+    </p>
+
+    <div class="highlight-box box-g6">
+      <p>
+        <strong>📖 El idioma de las decisiones: Binario</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Para que un circuito pueda "pensar", necesita un idioma. Ese idioma es
+        súper simple y solo tiene dos palabras:
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li><strong>0 (CERO):</strong> Apagado, sin energía, "No".</li>
+        <li><strong>1 (UNO):</strong> Encendido, con energía, "Sí".</li>
+      </ul>
+      <p style="margin-top: 0.8rem; margin-bottom: 0;">
+        Todo lo que verás a continuación, y gran parte de lo que hace tu celular
+        o tu consola de videojuegos, se basa en combinar estos dos estados.
+      </p>
+    </div>
+
+    <div class="highlight-box box-g6" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> en la vida real, tomas decisiones
+        combinando reglas (si tengo hambre Y hay comida, como). La IA también
+        combina reglas simples (como estas compuertas) para "pensar" y ganar
+        partidas de ajedrez o videojuegos.
+      </p>
+    </div>
+  </section>
+  
+  <section class="card">
+    <h2>🙃 Misión 1: El rebelde (NOT)</h2>
+    <p>
+      ¿Qué pasaría si pones un pulsador en paralelo con el LED? Cuando el botón está suelto, el LED está encendido. Pero cuando lo presionas... ¡el LED se apaga!
+    </p>
+    <p>
+      Este circuito hace lo <strong>contrario</strong> de lo que esperas. Por eso se llama inversor o <strong>NOT</strong> (que significa "No" en inglés).
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito-not-inversor.png" target="_blank" rel="noopener">
+        <img src="img/circuito-not-inversor.png" alt="Esquema del circuito NOT: un interruptor en paralelo con el LED" />
+      </a>
+      <figcaption>Fig. 1: El circuito NOT. El pulsador crea un "atajo" que apaga el LED. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>🤝 Misión 2: El acuerdo de dos (AND)</h2>
+    <p>
+      Ahora ponemos dos interruptores en fila india (serie). Para que la corriente llegue al LED, <strong>los dos interruptores deben estar cerrados</strong>. Si uno falta, la corriente no pasa.
+    </p>
+    <p>
+      Este es el circuito <strong>AND</strong> (que significa "Y" en inglés). Es un acuerdo estricto: se necesitan ambos.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito-and-serie.png" target="_blank" rel="noopener">
+        <img src="img/circuito-and-serie.png" alt="Esquema del circuito AND: dos interruptores en serie" />
+      </a>
+      <figcaption>Fig. 2: El circuito AND. Ambos interruptores deben estar cerrados para que el LED encienda. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>🛣️ Misión 3: La opción flexible (OR)</h2>
+    <p>
+      Por último, ponemos dos interruptores en caminos separados (paralelo). Para que el LED encienda, basta con que <strong>al menos uno</strong> de los dos esté cerrado. ¡No importa si falta uno!
+    </p>
+    <p>
+      Este es el circuito <strong>OR</strong> (que significa "O" en inglés). Es flexible: con una opción basta.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_or_paralelo.png" target="_blank" rel="noopener">
+        <img src="img/circuito_or_paralelo.png" alt="Esquema del circuito OR: dos interruptores en paralelo" />
+      </a>
+      <figcaption>Fig. 3: El circuito OR. Con uno de los dos interruptores cerrados, el LED enciende. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card green">
+    <h2>🤨 Misión 4: El celoso (XOR)</h2>
+    <p>
+      Ahora imagina que pones dos interruptores, pero con una regla especial: <strong>el LED solo enciende si presionas uno de los dos, pero no ambos</strong>. Si presionas los dos, el LED se apaga. ¡Este circuito es muy celoso!
+    </p>
+    <p>
+      Este es el circuito <strong>XOR</strong> (que significa "O Exclusiva" en inglés). Funciona para comparar señales y tomar decisiones cuando dos condiciones son distintas. Es la compuerta que completa las cuatro misiones.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_xor.png" target="_blank" rel="noopener">
+        <img src="img/circuito_xor.png" alt="Símbolo de la compuerta XOR con sus entradas A y B y su salida" />
+      </a>
+      <figcaption>Fig. 4: El símbolo estándar de la compuerta XOR. La línea curva extra en la entrada la distingue del OR. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="highlight-box box-g10" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Dónde lo ves en tu colegio y en tu casa?</strong> La compuerta XOR es más común de lo que parece. Aquí tienes tres ejemplos:
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li style="margin-bottom: 0.5rem;">
+          <strong>Las luces de las gradas:</strong> En los estadios o en las gradas del colegio, a veces las luces se encienden de forma intercalada: una sí, una no. Ese efecto se logra con compuertas XOR, porque cada vez que la señal cambia, la XOR alterna su respuesta y crea el patrón.
+        </li>
+        <li style="margin-bottom: 0.5rem;">
+          <strong>El interruptor de la escalera:</strong> ¿Has visto que en una casa puedes prender la luz desde abajo y apagarla desde arriba? Ese "circuito de escalera" usa la lógica XOR: si los dos interruptores están en posiciones diferentes, la luz se enciende; si están en la misma posición, se apaga.
+        </li>
+        <li>
+          <strong>La alarma de la puerta:</strong> En los sistemas de seguridad, la XOR detecta si una puerta cambió de estado (un sensor dice 1 y el otro dice 0). Si ambos sensores dicen lo mismo, no hay alerta.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: El juego de la lógica</h2>
+    <p>Vas a construir los tres primeros circuitos y comprobar cómo cambia el comportamiento del LED.</p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Protoboard.</li>
+      <li>Dos pulsadores.</li>
+      <li>Un LED y una resistencia de 330Ω.</li>
+      <li>Fuente de 5V y cables.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li><strong>Arma el circuito NOT:</strong> Conecta el LED con su resistencia. Pon un pulsador en paralelo con el LED. Juega a presionar y soltar. ¿Notaste que hace lo contrario?</li>
+      <li><strong>Arma el circuito AND:</strong> Conecta dos pulsadores uno tras otro (serie) antes del LED. Comprueba que necesitas presionar los dos para que encienda.</li>
+      <li><strong>Arma el circuito OR:</strong> Conecta dos pulsadores en caminos paralelos. Comprueba que con uno que presiones, el LED ya enciende.</li>
+      <li><strong>Reto XOR:</strong> La compuerta XOR no se puede hacer con dos interruptores simples. Necesita un circuito más complejo. Por eso, en los esquemas se usa su símbolo específico (Fig. 4). ¡Pero ya sabes cómo funciona!</li>
+    </ol>
+
+    <div class="highlight-box box-g6" style="margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la práctica:</strong> probar estas conexiones con pulsadores y LEDs en la protoboard te permite ver con tus propios ojos cómo una regla lógica cambia el comportamiento del circuito según cómo ubiques los interruptores.</p>
+    </div>
+
+    <div class="nota-seguridad" style="margin-top: 1.5rem;">
+      <p><strong>⚠️ Seguridad:</strong></p>
+      <ul>
+        <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas del LED o de la resistencia, debes usar gafas de seguridad. Las esquirlas de metal pueden saltar a tus ojos.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> pilas de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V).</li>
+        <li><strong>Supervisión:</strong> El uso de herramientas de corte y el manejo de la energía se realizarán siempre bajo la supervisión directa del docente.</li>
+      </ul>
+      <p class="version-footer">
+        <em>Estas normas se alinean con la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia) y la Resolución 0312 de 2019 (Estándares Mínimos de Seguridad y Salud en el Trabajo).</em>
+      </p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 El señor que convirtió la lógica en matemáticas</h2>
+    <p>
+      En 1854, un matemático inglés llamado <strong>George Boole</strong> escribió un libro llamado "Las leyes del pensamiento". Allí propuso algo extraño: usar matemáticas para representar las decisiones humanas (Verdadero o Falso).
+    </p>
+    <p>
+      En su época nadie le hizo mucho caso. Pero años después, cuando se desarrollaron los circuitos eléctricos (Encendido o Apagado), se vio que las ideas de Boole encajaban muy bien con ellos. ¡Por eso el sistema se llama Álgebra de Boole!
+    </p>
+    <span class="fuente">Fuentes: biografías de George Boole y la historia de la lógica matemática.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box box-g6" style="margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El chip que cabe en tu uña.</strong> 
+      ¿Sabías que un solo chip lógico (como el 74HC00) contiene <strong>4 compuertas NAND</strong> en un espacio de menos de 5 milímetros? Si abrieras ese chip, verías conexiones microscópicas de silicio. La física (semiconductores) y la ingeniería (diseño de circuitos) se unen para que quepan muchas compuertas en un espacio muy reducido.
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box box-g6" style="text-align: center; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Juego de las Decisiones. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El juego de las decisiones</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🙃</span><span><strong>El rebelde (NOT):</strong> por qué presionar el botón apaga la luz.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤝</span><span><strong>El acuerdo (AND):</strong> dos botones que deben estar de acuerdo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛣️</span><span><strong>La opción (OR):</strong> basta con que uno diga que sí.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤨</span><span><strong>El celoso (XOR):</strong> la regla que se activa cuando las entradas son distintas.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box box-g6">
+    <p>
+      <strong>🧠 Conexión con la IA: las decisiones simples que construyen la inteligencia.</strong> Una IA también combina reglas simples (como las compuertas AND y OR) para tomar decisiones. La diferencia es que la IA tiene muchas de estas reglas trabajando en conjunto. Entender cómo funciona una compuerta te ayuda a entender cómo "piensa" una inteligencia artificial.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si una IA solo tiene reglas simples (como AND y OR), ¿cómo crees que logra hacer cosas complejas como jugar ajedrez o reconocer una imagen?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: las cuatro misiones de la lógica</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El rebelde (NOT):</strong> ¿En qué se diferencia el circuito NOT de un interruptor normal?</li>
+      <li><strong>El acuerdo (AND):</strong> ¿Cómo debes poner los interruptores para que sea un AND?</li>
+      <li><strong>La opción (OR):</strong> ¿Cómo debes poner los interruptores para que sea un OR?</li>
+      <li><strong>El celoso (XOR):</strong> ¿Cómo funciona el XOR y por qué se llama "el celoso"?</li>
+      <li><strong>El chip que cabe en tu uña (Dato STEAM):</strong> ¿Por qué crees que los chips modernos pueden contener muchas compuertas en poco espacio?</li>
+      <li><strong>La conexión con la IA:</strong> Si una IA usa reglas simples como AND y OR, ¿cómo crees que logra hacer cosas complejas?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. La idea no es controlar, sino compartir. Pídale a su hijo/a que le explique cómo funciona una compuerta lógica usando el ejemplo del juego de las tarjetas o de los interruptores. No se requiere su firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g6"><strong>🧠 Jugaste a la lógica.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

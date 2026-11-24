@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enseñándole a la máquina — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 Enseñándole a la máquina</h1>
+    <div class="sub">Tu primer modelo de Machine Learning</div>
+  </header>
+
+  <section class="card orange">
+    <h2>🎓 ¿Cómo aprende una máquina?</h2>
+    <p>
+      Cuando eras pequeño, aprendiste a reconocer un perro. No te dieron una lista de reglas ("tiene cuatro patas, pelo, hocico..."). Simplemente viste muchos perros y tu cerebro aprendió a reconocerlos. Lo mismo pasa con las máquinas: pueden aprender a reconocer patrones si les mostramos muchos ejemplos.
+    </p>
+    <p>
+      Ese proceso se llama <strong>Machine Learning</strong> (aprendizaje automático). Y no necesitas ser un experto para hacerlo: con una herramienta llamada <strong>Teachable Machine</strong>, puedes entrenar tu primer modelo de IA.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Una máquina no "nace" sabiendo. Aprende de los ejemplos que le damos. Si le muestras muchos gatos, aprenderá a reconocer gatos. Si le muestras muchos perros, aprenderá a reconocer perros.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🤖 ¿Qué es Teachable Machine?</h2>
+    <p>
+      <strong>Teachable Machine</strong> es una herramienta gratuita de Google que permite entrenar un modelo de IA sin escribir una sola línea de código. Solo necesitas una cámara (o el micrófono) y muchos ejemplos.
+    </p>
+    <p>
+      El proceso es sencillo:
+    </p>
+    <ol>
+      <li>Eliges qué quieres que la máquina reconozca (por ejemplo, "cara feliz" y "cara triste").</li>
+      <li>Le muestras muchos ejemplos de cada categoría.</li>
+      <li>Haces clic en "Entrenar" y la máquina aprende.</li>
+      <li>Pruebas el modelo con ejemplos nuevos y ves qué tan bien funciona.</li>
+    </ol>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/teachable_machine.png" target="_blank" rel="noopener">
+        <img src="img/teachable_machine.png" alt="Interfaz de Teachable Machine con ejemplos de entrenamiento" />
+      </a>
+      <figcaption>
+        Fig. 1: Teachable Machine. Arriba se ven las categorías; abajo, los ejemplos que le damos a la máquina.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>🧪 El experimento: ¿cara feliz o cara triste?</h2>
+    <p>
+      Vamos a entrenar un modelo que reconozca dos expresiones: cara feliz y cara triste. Para eso, necesitas mostrarle muchos ejemplos de cada una.
+    </p>
+    <p>
+      El algoritmo sería:
+    </p>
+    <ol>
+      <li>Inicio.</li>
+      <li>Elegir dos categorías: "feliz" y "triste".</li>
+      <li>Grabar 20 ejemplos de cara feliz.</li>
+      <li>Grabar 20 ejemplos de cara triste.</li>
+      <li>Entrenar el modelo.</li>
+      <li>Probar con caras nuevas y ver qué tan bien funciona.</li>
+      <li>Fin.</li>
+    </ol>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Tu primer modelo de IA</h2>
+    <p>Vas a entrenar un modelo que reconozca gestos o expresiones.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador y cámara (o celular).</li>
+      <li>Acceso a internet (para Teachable Machine).</li>
+      <li>Cuaderno de bitácora.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre Teachable Machine (teachablemachine.withgoogle.com).</li>
+      <li>Elige la opción "Proyecto de imagen".</li>
+      <li>Crea dos categorías: "feliz" y "triste".</li>
+      <li>Graba al menos 20 ejemplos de cada categoría, variando la posición y la luz.</li>
+      <li>Haz clic en "Entrenar modelo".</li>
+      <li>Prueba el modelo con tu cara y observa cómo clasifica.</li>
+      <li>Anota en tu bitácora: ¿acertó siempre? ¿En qué casos falló? ¿Por qué crees que falló?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de entrenar tu primer modelo de Inteligencia Artificial. Es simple, pero el principio es el mismo que usan los modelos gigantes como ChatGPT: datos, entrenamiento, predicción. ¡Estás tocando la base de la IA!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la cámara, asegúrate de tener el permiso de tus padres o cuidadores.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 Cuando las máquinas aprendieron a mirar por sí mismas</h2>
+    <p>
+      En 2012, un equipo de Google liderado por <strong>Jeff Dean</strong> (conocido como el proyecto Google Brain) marcó un antes y un después en la historia de la Inteligencia Artificial. Demostró el potencial revolucionario de las <strong>redes neuronales profundas</strong> (<em>Deep Learning</em>).
+    </p>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      🔍 El poder del aprendizaje sin supervisión
+    </h3>
+    <p>
+      Hasta ese momento, los programadores tenían que escribir instrucciones rígidas describiendo cómo era un objeto (por ejemplo, las características físicas de un gato). En este hito, la red neuronal analizó <strong>millones de fotogramas de videos de YouTube</strong> sin intervención humana y descubrió por sí sola el concepto abstracto de "gato" a través de la repetición y los patrones de los datos.
+    </p>
+    <p>
+      Lo que hace una década requirió una supercomputadora masiva con miles de procesadores trabajando en paralelo, hoy se ha vuelto accesible para cualquier estudiante gracias a herramientas interactivas como <strong>Teachable Machine</strong>. Es la democratización de la IA.
+    </p>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      🎓 Del laboratorio de Google a tu aula
+    </h3>
+    <p>
+      Hoy en día, usar la cámara web para entrenar un modelo que reconozca objetos, gestos o posturas imita exactamente ese mismo principio de aprendizaje basado en datos. Es la prueba de que la inteligencia artificial ya no vive únicamente en grandes centros de datos, <strong>¡sino que está al alcance de tu creatividad!</strong>
+    </p>
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¿Qué te ha parecido este recorrido histórico que conecta el aprendizaje de una máquina con la programación y la IA moderna?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de Google Brain y del Deep Learning.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de la máquina que aprende. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>Enseñándole a la máquina</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🎓</span><span><strong>El aprendizaje:</strong> cómo una máquina aprende de los ejemplos, igual que un niño.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤖</span><span><strong>Teachable Machine:</strong> cómo entrenar tu primer modelo de IA sin código.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>El gato de Google:</strong> la historia del modelo que aprendió a reconocer gatos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: ¿Qué descubriste hoy?</h3>
+    <ul>
+      <li>¿Qué es el Machine Learning?</li>
+      <li>¿Cómo entrenaste tu modelo en Teachable Machine?</li>
+      <li>¿Qué pasó cuando el modelo falló? ¿Por qué crees que falló?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #fff8e1; border-left: 4px solid var(--c-g6); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🤖 Entrenaste tu primer modelo de IA.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html" class="btn-estacion">🚰 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🧱 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🧠 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

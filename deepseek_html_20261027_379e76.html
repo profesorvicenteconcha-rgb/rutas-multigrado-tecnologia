@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Energía y la Corriente — Cuatro Miradas + Mirada Sistémica</title>
+  <style>
+    /* Variables de color para simular tu entorno */
+    :root {
+      --c-g6: #f59e0b;   /* Naranja */
+      --c-g7: #3b82f6;   /* Azul */
+      --c-g8: #8b5cf6;   /* Púrpura */
+      --c-g9: #06b6d4;   /* Cian/Turquesa (Nuevo para 9°) */
+      --c-g10: #10b981;  /* Verde */
+      --c-portal: #1e293b;
+      --text-dark: #1f2937;
+      --text-soft: #6b7280;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .header h1 { margin: 0 0 10px 0; font-size: 2.5rem; color: var(--c-portal); }
+    .header .sub { font-size: 1.1rem; color: var(--text-soft); }
+
+    /* Panel de Bienvenida */
+    .panel-bienvenida {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .panel-bienvenida h2 { margin-top: 0; color: #38bdf8; }
+    .panel-bienvenida p { margin-bottom: 15px; }
+
+    /* Sección de Tarjetas */
+    .grid-portal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    /* Ajuste específico para las 5 tarjetas (3 arriba, 2 abajo) */
+    .card-wrap {
+      flex: 0 1 calc(33.333% - 20px); /* Base para 3 columnas */
+      min-width: 280px;
+      display: flex;
+    }
+    /* Las últimas dos tarjetas deben centrarse */
+    .card-wrap:nth-child(4), .card-wrap:nth-child(5) {
+      flex: 0 1 calc(33.333% - 20px);
+    }
+
+    @media (max-width: 900px) {
+      .card-wrap { flex: 0 1 calc(50% - 20px); } /* 2 columnas en tablet */
+    }
+    @media (max-width: 600px) {
+      .card-wrap { flex: 0 1 100%; } /* 1 columna en móvil */
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      border-top: 6px solid var(--c-portal);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .card.orange { border-top-color: var(--c-g6); }
+    .card.blue { border-top-color: var(--c-g7); }
+    .card.purple { border-top-color: var(--c-g8); }
+    .card.cyan { border-top-color: var(--c-g9); }
+    .card.green { border-top-color: var(--c-g10); }
+
+    .card .badge-grado {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 15px;
+      align-self: flex-start;
+    }
+    .card.orange .badge-grado { background: var(--c-g6); }
+    .card.blue .badge-grado { background: var(--c-g7); }
+    .card.purple .badge-grado { background: var(--c-g8); }
+    .card.cyan .badge-grado { background: var(--c-g9); }
+    .card.green .badge-grado { background: var(--c-g10); }
+
+    .card h3 { margin: 0 0 10px 0; font-size: 1.25rem; }
+    .card p { font-size: 0.95rem; color: var(--text-soft); flex-grow: 1; }
+    .card .btn-ingresar {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: opacity 0.2s;
+    }
+    .card .btn-ingresar:hover { opacity: 0.9; }
+    .card.orange .btn-ingresar { background: var(--c-g6); }
+    .card.blue .btn-ingresar { background: var(--c-g7); }
+    .card.purple .btn-ingresar { background: var(--c-g8); }
+    .card.cyan .btn-ingresar { background: var(--c-g9); }
+    .card.green .btn-ingresar { background: var(--c-g10); }
+
+    .card .recursos-descarga {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--border);
+      gap: 5px;
+    }
+    .card .btn-res-mini {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 4px 6px;
+      background: var(--bg-light);
+      border-radius: 4px;
+      flex: 1;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">⚡ La Energía y la Corriente</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <div class="panel-bienvenida">
+    <h2>🌉 Cinco miradas, un mismo fenómeno</h2>
+    <p>
+      La corriente eléctrica es invisible, pero se puede entender. Esta ruta ofrece
+      <strong>cinco aproximaciones al mismo fenómeno</strong>: desde la curiosidad inicial de 6° hasta el análisis cuántico de 10°, pasando por el puente sistémico de 9°.
+    </p>
+    <p>
+      <strong>🧠 ¿Y qué tiene que ver esto con la IA?</strong> Los chips que entrenan modelos de IA funcionan con el mismo flujo eléctrico que estás a punto de descubrir.
+    </p>
+  </div>
+
+  <div class="grid-portal">
+
+    <!-- Grado 6° -->
+    <div class="card-wrap">
+      <div class="card orange">
+        <span class="badge-grado">Grado 6° • Mirada Curiosa</span>
+        <h3>🟠 El camino de la energía</h3>
+        <p>El tubo de balines, el circuito abierto y cerrado. Un primer acercamiento sin fórmulas.</p>
+        <a href="grado6.html" class="btn-ingresar">🚀 Explorar</a>
+        <div class="recursos-descarga">
+          <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 PDF</a>
+          <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Audio</a>
+          <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grado 7° -->
+    <div class="card-wrap">
+      <div class="card blue">
+        <span class="badge-grado">Grado 7° • Mirada Comparativa</span>
+        <h3>🔵 La electricidad como un río</h3>
+        <p>Bombas, tuberías, válvulas y ruedas de molino. La analogía hidráulica de la corriente.</p>
+        <a href="grado7.html" class="btn-ingresar">🚀 Explorar</a>
+        <div class="recursos-descarga">
+          <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 PDF</a>
+          <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Audio</a>
+          <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grado 8° -->
+    <div class="card-wrap">
+      <div class="card purple">
+        <span class="badge-grado">Grado 8° • Mirada Estructural</span>
+        <h3>🟣 Fricción atómica y amperios</h3>
+        <p>La red cristalina del cobre, los choques entre electrones y átomos, y la definición del amperio.</p>
+        <a href="grado8.html" class="btn-ingresar">🚀 Explorar</a>
+        <div class="recursos-descarga">
+          <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 PDF</a>
+          <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Audio</a>
+          <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grado 9° (NUEVA MIRADA SISTÉMICA) -->
+    <div class="card-wrap">
+      <div class="card cyan">
+        <span class="badge-grado">Grado 9° • Mirada Sistémica</span>
+        <h3>🔗 El análisis de circuitos mixtos</h3>
+        <p>Diagnóstico con multímetro, cálculo de resistencias equivalentes y diseño de sistemas de iluminación.</p>
+        <a href="grado9.html" class="btn-ingresar">🚀 Explorar</a>
+        <div class="recursos-descarga">
+          <a href="pdf/grado9.pdf" download class="btn-res-mini">📄 PDF</a>
+          <a href="audio/grado9.mp3" download class="btn-res-mini">🎧 Audio</a>
+          <a href="img/infografia_grado9.png" download class="btn-res-mini">🗺️ Infografía</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grado 10° -->
+    <div class="card-wrap">
+      <div class="card green">
+        <span class="badge-grado">Grado 10° • Mirada Analítica</span>
+        <h3>🟢 Campo eléctrico y chips de IA</h3>
+        <p>La velocidad de deriva, la cuantización de la carga y la conexión con el reto térmico de la IA.</p>
+        <a href="grado10.html" class="btn-ingresar">🚀 Explorar</a>
+        <div class="recursos-descarga">
+          <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 PDF</a>
+          <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Audio</a>
+          <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

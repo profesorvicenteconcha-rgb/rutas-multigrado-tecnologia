@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Principio de Dualidad — Grado 11°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+    <h1 style="margin-top: 0.6rem;">🔴 El Principio de Dualidad</h1>
+    <div class="sub">El cierre matemático del periodo</div>
+  </header>
+
+  <!-- CARD 1: INTRODUCCIÓN AL PRINCIPIO DE DUALIDAD -->
+  <section class="card" style="border-left-color: var(--c-g11);">
+    <h2>🧮 El Principio de Dualidad</h2>
+    <p>El Principio de Dualidad es una herramienta matemática que permite obtener nuevos teoremas a partir de otros ya conocidos, simplemente intercambiando operaciones y valores. Es la base para simplificar circuitos y ahorrar chips.</p>
+    <p>Los circuitos que encienden un LED pueden ser muy simples o muy complejos. Un ingeniero experto no se conforma con que el circuito funcione: busca que funcione con el <strong>menor número de componentes posible</strong>. Para lograrlo, usa las matemáticas. En esta lección, explorarás cómo la dualidad se aplica a las Leyes de DeMorgan y cómo puedes usarla para traducir reglas humanas a ecuaciones lógicas, optimizando así el hardware que controla la luz.</p>
+    
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+      <p>
+        <strong>📐 Nota de notación lógica:</strong> Al traducir reglas cotidianas a expresiones booleanas, define claramente cada variable proposicional (por ejemplo, <em>A</em>, <em>E</em>, <em>M</em>) y los operadores <strong>Y</strong> (conjunción: <code>·</code> o <code>∧</code>), <strong>O</strong> (disyunción: <code>+</code> o <code>∨</code>) y <strong>NO</strong> (negación: <code>¬</code> o barra superior <span style="text-decoration: overline;">A</span>), usando paréntesis para respetar la prioridad de las operaciones antes de aplicar leyes como DeMorgan o dualidad.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+      <p><strong>💡 Idea clave:</strong> Si tienes una ecuación lógica válida, puedes obtener su "dual" intercambiando AND por OR, y 0 por 1. El resultado también es válido.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: LAS REGLAS DE LA DUALIDAD -->
+  <section class="card">
+    <h2>🔁 Las 3 reglas de la dualidad</h2>
+    <p>Para obtener la forma dual de una expresión lógica, debes seguir estas tres reglas:</p>
+    <ol>
+      <li>Cambiar la operación <strong>SUM (OR, +)</strong> por <strong>PRODUCTO (AND, ·)</strong>, y viceversa.</li>
+      <li>Cambiar el valor <strong>0</strong> por <strong>1</strong>, y viceversa.</li>
+      <li>Mantener las variables y los complementos tal cual están. El complemento de A se escribe \(\bar{A}\).</li>
+    </ol>
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p><strong>📌 Ejemplo:</strong> La forma dual de <strong>A + 0 = A</strong> es <strong>A · 1 = A</strong>. Ambas son válidas en el álgebra de Boole.</p>
+    </div>
+  </section>
+
+  <!-- CARD 3: APLICANDO LA DUALIDAD A DEMORGAN -->
+  <section class="card slate">
+    <h2>📐 Aplicando la dualidad a DeMorgan</h2>
+    <p>Las Leyes de DeMorgan son un ejemplo clásico de dualidad. Observa cómo se escriben usando la barra superior para el complemento:</p>
+    <div class="formula">
+      \(\overline{A + B} = \bar{A} \cdot \bar{B}\)  <span style="font-size: 0.9em; color: var(--text-mid);">(Primera Ley)</span>
+    </div>
+    <div class="formula">
+      \(\overline{A \cdot B} = \bar{A} + \bar{B}\)  <span style="font-size: 0.9em; color: var(--text-mid);">(Segunda Ley)</span>
+    </div>
+    <p>Observa que si tomas la primera ley y aplicas las reglas de la dualidad (cambias + por ·, y · por +), obtienes la segunda ley. ¡Son duales entre sí!</p>
+  </section>
+
+  <!-- TALLER DISTRIBUIDO EN TRES SEMANAS -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Traducción y Optimización</h2>
+    <p>En este taller, vas a aplicar la dualidad para simplificar expresiones y construir un circuito en Tinkercad o Falstad. <strong>Este taller se desarrolla en tres semanas.</strong></p>
+    
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Bitácora.</li>
+      <li>Acceso a un simulador online (Tinkercad o Falstad).</li>
+      <li>Tabla de los axiomas y leyes de DeMorgan.</li>
+    </ul>
+
+    <h3>📅 Semana 1: Fundamentación y traducción</h3>
+    <p><strong>Objetivo:</strong> Comprender el Principio de Dualidad y traducir una regla del lenguaje natural a una ecuación lógica.</p>
+    <ol>
+      <li><strong>Traduce una regla:</strong> Toma una regla de tu colegio (por ejemplo, "aprueba si asiste al 80% Y pasa el examen, O si tiene excusa médica") y conviértela a una ecuación lógica.</li>
+      <li><strong>Verifica la dualidad:</strong> Obtén la forma dual de tu ecuación aplicando las 3 reglas.</li>
+      <li><strong>Registra en tu bitácora:</strong> ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
+      <p>
+        <strong>🧮 Pista extra — Cómo traducir una regla a una ecuación lógica:</strong>
+      </p>
+      <p>
+        Cuando una actividad te pida pasar una frase con condiciones a una ecuación lógica, primero ponle una letra a cada condición (por ejemplo: <strong>A</strong> = asiste al 80%, <strong>E</strong> = pasa el examen, <strong>M</strong> = tiene excusa médica, y <strong>P</strong> = aprueba).
+      </p>
+      <ul>
+        <li><strong>Y</strong> significa que se deben cumplir las dos condiciones a la vez (se suele escribir con <strong>·</strong>, <strong>AND</strong> o <strong>∧</strong>).</li>
+        <li><strong>O</strong> significa que basta con que se cumpla al menos una (se suele escribir con <strong>+</strong>, <strong>OR</strong> o <strong>∨</strong>).</li>
+        <li><strong>NO</strong> niega o invierte una condición (se suele escribir con una barra encima como <span style="text-decoration: overline;">A</span>, <strong>NOT</strong> o <strong>¬</strong>).</li>
+      </ul>
+      <p>
+        <strong>Ejemplo:</strong> <em>"Aprueba si asiste al 80% <strong>Y</strong> pasa el examen, <strong>O</strong> si tiene excusa médica"</em> se puede escribir como:<br />
+        <strong>P = (A · E) + M</strong> <em>(o también <strong>P = (A ∧ E) ∨ M</strong>)</em>.
+      </p>
+    </div>
+
+    <h3>📅 Semana 2: Simplificación y ahorro</h3>
+    <p><strong>Objetivo:</strong> Usar la dualidad y los axiomas para simplificar una ecuación y reducir el número de compuertas.</p>
+    <p>Partimos de la siguiente ecuación lógica (puedes usar esta misma o proponer una similar):</p>
+    <div class="formula">
+      \(F = A \cdot B + A \cdot \bar{B}\)
+    </div>
+    
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
+      <p>
+        <strong>📐 Recordatorio — Las propiedades que usarás en esta simplificación:</strong>
+      </p>
+      <ul>
+        <li>
+          <strong>Propiedad distributiva:</strong> \(A \cdot (B + C) = A \cdot B + A \cdot C\). En este caso, la usamos al revés: \(A \cdot B + A \cdot \bar{B} = A \cdot (B + \bar{B})\).
+        </li>
+        <li>
+          <strong>Axioma del complemento:</strong> \(B + \bar{B} = 1\). Cualquier variable sumada con su complemento da 1 (o 0, si se multiplica).
+        </li>
+        <li>
+          <strong>Axioma de identidad:</strong> \(A \cdot 1 = A\). Cualquier variable multiplicada por 1 queda igual.
+        </li>
+      </ul>
+      <p style="margin-top: 0.6rem; font-style: italic;">
+        Con estas tres propiedades, puedes simplificar cualquier expresión lógica. ¡Tenlas a mano!
+      </p>
+    </div>
+    <ol>
+      <li><strong>Simplifica paso a paso:</strong>
+        <ul>
+          <li>Primero, aplica la propiedad distributiva: \(F = A \cdot (B + \bar{B})\).</li>
+          <li>Luego, recuerda que \(B + \bar{B} = 1\) (axioma del complemento).</li>
+          <li>Finalmente, aplica la identidad: \(A \cdot 1 = A\).</li>
+          <li><strong>¡Acabas de reducir 4 compuertas a 0!</strong> (El LED se conecta directamente a A).</li>
+        </ul>
+      </li>
+      <li><strong>Simula:</strong> Construye el circuito simplificado en Tinkercad. Compara el número de compuertas con el circuito original.</li>
+      <li><strong>Registra en tu bitácora:</strong> ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+    </ol>
+
+    <h3>📅 Semana 3: Síntesis y evaluación</h3>
+    <p><strong>Objetivo:</strong> Consolidar los conceptos y reflexionar sobre la verificación formal en sistemas críticos.</p>
+    <ol>
+      <li><strong>Repaso general:</strong> resolución de dudas y síntesis de la dualidad.</li>
+      <li><strong>Evaluación formativa:</strong> quiz o taller escrito sobre la dualidad y la traducción de reglas.</li>
+      <li><strong>Reflexión:</strong> «¿Cómo le explicarías a un estudiante de primaria que la dualidad simplifica circuitos?».</li>
+      <li><strong>Conexión con la IA:</strong> la Verificación Formal de Modelos (VFM) en sistemas críticos. Ejemplo: los frenos de un vehículo autónomo.</li>
+      <li><strong>Metacognición final:</strong> «¿Qué descubrí hoy?», «¿Qué me costó más?», «¿Para qué me sirve?».</li>
+    </ol>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9V sin regulador: los chips 74xx operan a 5V.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 Augustus DeMorgan: el matemático de las leyes duales</h2>
+    <p>Augustus DeMorgan (1806-1871) fue un matemático británico que formuló las leyes que llevan su nombre. Su trabajo complementó el álgebra de Boole y demostró que la lógica podía expresarse de forma dual: toda proposición tiene una proposición opuesta que también es válida.</p>
+    <p>Las Leyes de DeMorgan son la base de la simplificación de circuitos digitales y se siguen enseñando en todas las carreras de ingeniería del mundo.</p>
+    <span class="fuente">Fuentes: archivos históricos de la Royal Society y la historia del álgebra de Boole.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El LED que diagnostica.</strong> 
+      Cuando una computadora moderna no enciende, la placa base no te muestra un mensaje: enciende un pequeño LED rojo al lado del componente que falló (CPU, RAM o disco). Ese LED es la aplicación más pura de la dualidad: encendido (1) o apagado (0). La lógica binaria que estás estudiando está presente incluso en el diagnóstico de tu propio computador.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g11); background: #fef2f2; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Principio de Dualidad.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El Principio de Dualidad</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo simplificar circuitos con la dualidad:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔁</span><span><strong>Las 3 reglas:</strong> cómo obtener la forma dual de cualquier ecuación.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>DeMorgan:</strong> las leyes duales que simplifican circuitos.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Ahorro de chips:</strong> por qué la optimización es clave en la industria.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado11.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+    <p style="text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-top: 0.85rem; font-style: italic;">💡 Ten tu cuaderno a mano: hay conceptos que querrás anotar.</p>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+    <p>
+      <strong>🧠 Conexión con la IA: la dualidad como base de la verificación.</strong> La dualidad es la base de la Verificación Formal (VFM) en sistemas críticos. Entender que un circuito se comporta de la misma manera en su forma "dual" es lo que permite a los ingenieros demostrar que un sistema de IA (como los frenos de un auto) nunca fallará en ciertas condiciones.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si un ingeniero demuestra que un circuito es seguro en su forma original, ¿qué le dice la dualidad sobre su forma opuesta? ¿Por qué eso es valioso para la IA?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: la dualidad como herramienta</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El Principio de Dualidad:</strong> ¿Qué es y cómo se aplica?</li>
+      <li><strong>Las Leyes de DeMorgan:</strong> ¿Cómo se relacionan con la dualidad?</li>
+      <li><strong>La optimización:</strong> ¿Por qué es importante simplificar circuitos en la industria?</li>
+      <li><strong>El LED de diagnóstico (Dato STEAM):</strong> Si un LED encendido significa 'fallo' y uno apagado significa 'todo bien', ¿cómo se aplica la dualidad a esa lectura?</li>
+      <li><strong>La conexión con la IA:</strong> ¿En qué situaciones de tu vida diaria podrías aplicar la idea de que 'toda regla tiene una regla opuesta' para simplificar un problema?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      En este grado, los estudiantes se preparan para cerrar su ciclo de Educación Media. El podcast que acompaña esta lección es un recurso valioso para escucharlo en casa o compartirlo con compañeros y amigos, generando conversaciones enriquecedoras sobre la simplificación de circuitos y la lógica digital.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      Algunas preguntas para guiar el diálogo: <em>"¿Por qué es importante que los sistemas críticos (como un marcapasos o un freno) tengan energía estable?"</em> o <em>"¿Cómo se relaciona la dualidad con la simplificación de circuitos y el ahorro de chips?"</em>. No se requiere firma.
+    </p>
+  </section>
+
+  <!-- ============================================================
+       LÍNEA DE TIEMPO DE REPASO (Reemplaza la navegación habitual)
+       ============================================================ -->
+  <section class="cierre-metacognitivo" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); border-left-color: var(--c-g11); margin-top: 3rem;">
+    <h3 style="color: #991b1b;">📅 Tu recorrido en este periodo</h3>
+    <p style="color: #7f1d1d;">
+      Has llegado al final de un viaje de 9 semanas. Este es el mapa de todo lo que construiste en el Grado 11°:
+    </p>
+    
+    <div style="position: relative; margin-top: 1.5rem; padding-left: 20px; border-left: 3px solid #dc2626;">
+      
+      <!-- Lección 1 -->
+      <div style="margin-bottom: 1.5rem; position: relative;">
+        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #dc2626; border: 3px solid #fff;"></div>
+        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 1: El límite de la fuerza bruta ✅</h4>
+        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Aprendiste por qué la tabla de verdad no es suficiente y conociste los 5 axiomas de Huntington.</p>
+        <a href="../periodo2_leccion1/grado11.html" style="font-size: 0.85rem; color: #dc2626; text-decoration: underline;">🔄 Repasar Lección 1 →</a>
+      </div>
+
+      <!-- Lección 2 -->
+      <div style="margin-bottom: 1.5rem; position: relative;">
+        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #dc2626; border: 3px solid #fff;"></div>
+        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 2: La unicidad del complemento ✅</h4>
+        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Comprendiste la Ley de Involución y cómo el buffer (7407) estabiliza las señales en hardware.</p>
+        <a href="../periodo2_leccion2/grado11.html" style="font-size: 0.85rem; color: #dc2626; text-decoration: underline;">🔄 Repasar Lección 2 →</a>
+      </div>
+
+      <!-- Lección 3 -->
+      <div style="position: relative;">
+        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #991b1b; border: 3px solid #fff;"></div>
+        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 3: El Principio de Dualidad (Estás aquí) ✅</h4>
+        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Descubriste cómo obtener teoremas gratis, simplificar circuitos y ahorrar chips.</p>
+      </div>
+    </div>
+
+    <!-- ... dentro de la sección de línea de tiempo, después del ítem de L3 ... -->
+
+    <!-- NUEVO BLOQUE: Lecciones siguientes (para grados sin contenido propio) -->
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed #fca5a5;">
+      <h4 style="color: #991b1b; font-size: 1rem; margin-bottom: 0.8rem;">📚 Lecciones siguientes del periodo</h4>
+      <p style="font-size: 0.9rem; color: #7f1d1d; margin-bottom: 1rem;">
+        Tu grado no tiene una lección propia en las próximas lecciones, pero puedes volver a los portales para explorar las miradas de otros grados o repasar los conceptos.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+        <a href="../periodo2_leccion4/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 4</a>
+        <a href="../periodo2_leccion5/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 5</a>
+        <a href="../periodo2_leccion6/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 6</a>
+      </div>
+    </div>
+    
+
+    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px dashed #fca5a5; text-align: center;">
+      <p style="font-size: 0.9rem; color: #991b1b; margin-bottom: 0.5rem;">
+        <strong>🏁 ¡Felicidades! Has completado el Periodo 2.</strong>
+      </p>
+      <a href="../index.html" class="btn-ingresar" style="background: var(--c-g11); display: inline-block; padding: 0.6rem 1.2rem; font-size: 0.9rem;">Volver al Portal Principal</a>
+    </div>
+  </section>
+
+  <!-- Script y Footer -->
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

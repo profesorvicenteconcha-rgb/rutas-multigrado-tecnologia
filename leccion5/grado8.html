@@ -445,20 +445,21 @@
       <li>¿Los valores medidos coinciden con los cálculos?</li>
     </ul>
       <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
-      <p>
-        <strong>💡 ¿Por qué el valor medido no coincide exactamente con el calculado?</strong>
-      </p>
-      <p style="margin-top: 0.6rem;">
-        Cuando calculas una resistencia teóricamente, obtienes un número exacto.
-        Pero cuando la mides con el multímetro, obtienes un número ligeramente
-        diferente. Eso <strong>no es un error tuyo ni del instrumento</strong>: es
-        la <strong>tolerancia</strong>.
-      </p>
-      <p>
-        Cada resistencia que sale de fábrica tiene un valor real que se desvía
-        ligeramente del valor ideal. La banda dorada (o plateada) en el cuerpo del
-        componente indica cuánto puede desviarse:
-      </p>
+        <p>
+          <strong>💡 ¿Por qué el valor medido no coincide exactamente con el calculado?</strong>
+        </p>
+        <p style="margin-top: 0.6rem;">
+          Cuando calculas una resistencia teóricamente, obtienes un número exacto.
+          Pero cuando la mides con el multímetro, obtienes un número ligeramente
+          diferente. Eso <strong>no es un error tuyo ni del instrumento</strong>: es
+          la <strong>tolerancia</strong>.
+        </p>
+        <p>
+          Cada resistencia que sale de fábrica tiene un valor real que se desvía
+          ligeramente del valor ideal. La banda dorada (o plateada) en el cuerpo del
+          componente indica cuánto puede desviarse:
+        </p>
+      </div>
 
       <ul style="margin-top: 0.6rem;">
         <li>Una resistencia de <strong>330 Ω ±5%</strong> puede valer entre 313,5 Ω y 346,5 Ω.</li>
@@ -600,6 +601,16 @@
     </p>
 
     <span class="fuente">Fuentes: biografías de la Universidad de Heidelberg y archivos históricos de la física del siglo XIX.</span>
+      
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> la ley de corriente de
+        Kirchhoff dice que la corriente que entra a un nodo es igual a la que
+        sale. El trabajo de una IA también se reparte entre varios caminos, y
+        la suma de lo procesado por cada uno es igual al total. Pero no todo
+        se puede repartir: siempre hay una parte que debe hacerse en serie.
+      </p>
+    </div>
   </section>
 
   <!-- Repaso visual: infografía -->
@@ -668,8 +679,35 @@
     <p style="text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-top: 0.85rem; font-style: italic;">
       💡 Ten tu calculadora o tu cuaderno a mano: hay cálculos que querrás hacer tú mismo.
     </p>
-
   </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+    <p>
+      <strong>🧠 Conexión con la IA: el trabajo también se reparte como la
+      corriente.</strong> La <strong>ley de corriente de Kirchhoff</strong>
+      dice que la corriente que entra a un nodo es igual a la suma de las
+      corrientes que salen por sus ramas. Una computadora que entrena IA usa
+      la misma idea: el trabajo total se reparte entre sus
+      <strong>núcleos</strong>, y la suma de lo procesado por cada núcleo es
+      igual al total. Añadir núcleos es como añadir ramas: más capacidad,
+      menos "resistencia" total al trabajo (es una analogía, no una
+      identidad).
+    </p>
+    <p>
+      Pero no todo se puede repartir. La <strong>ley de Amdahl</strong> dice
+      que siempre hay una parte del trabajo que debe hacerse en serie. Por
+      ejemplo, si el 10 % del trabajo es en serie, aunque tengas mil
+      procesadores, solo podrás acelerar hasta 10 veces. El resto del tiempo
+      depende de esa parte que no se puede paralelizar.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si el 10 % del trabajo de una IA debe hacerse
+      en serie, ¿qué fracción del tiempo total se puede ahorrar aunque tengas
+      100 procesadores?
+    </p>
+  </div>
+  <!-- Advertencia para el docente: la analogía eléctrica se rompe cuando hay
+       dependencias entre tareas. No todo se puede paralelizar. -->
 
   <!-- Cierre metacognitivo -->
   <section class="cierre-metacognitivo">

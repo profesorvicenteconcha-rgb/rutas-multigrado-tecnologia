@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El jurado de las compuertas — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 El jurado de las compuertas</h1>
+    <div class="sub">El inicio de la mirada sistémica</div>
+  </header>
+
+  <!-- CARD 1: EL SISTEMA QUE DECIDE -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🏆 Un jurado que decide por mayoría</h2>
+    <p>
+      Imagina un concurso de talentos con tres jurados. Al final de cada
+      presentación, cada jurado levanta una tarjeta: <strong>verde</strong>
+      (aprueba) o <strong>roja</strong> (rechaza). El concursante pasa si
+      <strong>al menos dos de los tres</strong> levantan la tarjeta verde.
+    </p>
+    <p>
+      Es una regla sencilla, pero poderosa: no importa si uno de los jurados
+      rechaza; si los otros dos aprueban, el concursante pasa. Esa es la
+      <strong>regla de la mayoría</strong>.
+    </p>
+    <p>
+      Ahora la pregunta clave: ¿cómo haría una <strong>máquina</strong> lo
+      mismo? ¿Cómo se traduce "mayoría de tres" a un circuito que enciende una
+      luz? La respuesta es un <strong>sistema</strong>: un conjunto de piezas
+      que, articuladas, toman una decisión.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p>
+        <strong>💡 Idea clave:</strong> un sistema no es una pieza. Es la
+        <strong>articulación</strong> de varias piezas que, juntas, producen un
+        resultado que ninguna podría producir sola. Un jurado no es una persona:
+        es la regla que combina las tres voces.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+        <a href="img/jurado_sistema.png" target="_blank" rel="noopener">
+            <div style="background: #f0fdfa; border: 2px dashed var(--c-g9); border-radius: 10px; padding: 2rem; text-align: center;">
+            <p style="color: var(--c-g9); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
+            <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la ilustración del jurado y su equivalente electrónico.</p>
+            </div>
+        </a>
+        <figcaption>
+            Fig. 1: Del jurado humano al sistema electrónico. Tres entradas, una regla, una salida.
+            <em>(Toca la imagen para ampliarla)</em>
+    </figcaption>
+</figure>
+  </section>
+
+  <!-- CARD 2: LAS PIEZAS DEL SISTEMA -->
+  <section class="card">
+    <h2>⚙️ Las piezas del sistema</h2>
+    <p>
+      Para que una máquina "decida por mayoría", necesita tres tipos de
+      <strong>compuertas lógicas</strong>. Una compuerta es un componente que
+      recibe una o dos señales (0 o 1) y produce una salida según una regla
+      fija.
+    </p>
+
+    <h3>🔵 Compuerta AND (Y)</h3>
+    <p>
+      Solo enciende si <strong>todas</strong> sus entradas están encendidas.
+      Si una falla, la salida se apaga. Es la compuerta del "todos de acuerdo".
+    </p>
+
+    <h3>🟢 Compuerta OR (O)</h3>
+    <p>
+      Enciende si <strong>al menos una</strong> de sus entradas está encendida.
+      Es la compuerta del "basta con uno".
+    </p>
+
+    <h3>🔴 Compuerta NOT (NO)</h3>
+    <p>
+      Invierte la señal: si recibe 1, devuelve 0; si recibe 0, devuelve 1. Es la
+      compuerta del "al revés".
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p>
+        <strong>💡 Idea clave:</strong> cada compuerta es una
+        <strong>decisión simple</strong>. Combinadas, producen una
+        <strong>decisión compleja</strong>. El sistema de votación por mayoría
+        combina AND y OR para lograr lo que ninguna podría sola.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
+            <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
+            <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irán los símbolos de AND, OR y NOT en ambos estilos.</p>
+        </div>
+        <figcaption>
+            Fig. 2: Las compuertas básicas. En electrónica se usan dos convenciones para dibujarlas: <strong>ANSI</strong> (americana) e <strong>IEC</strong> (europea). Ambas representan lo mismo.
+            <em>(Toca la imagen para ampliarla)</em>
+        </figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 3: EL SISTEMA DE VOTACIÓN -->
+  <section class="card">
+    <h2>🗳️ El sistema de votación</h2>
+    <p>
+      La regla es "mayoría de tres": el concursante pasa si <strong>A y B</strong>
+      votan verde, o si <strong>A y C</strong> votan verde, o si
+      <strong>B y C</strong> votan verde. En lenguaje lógico:
+    </p>
+
+    <div class="formula">
+      LED = (A Y B) O (A Y C) O (B Y C)
+    </div>
+
+    <div class="nota-seguridad">
+        <p>
+            <strong>⚠️ Seguridad — Elementos de protección personal:</strong> usa
+            solo 3 V o 5 V. Verifica las conexiones antes de encender. No uses pilas
+            de 9 V sin regulador: los chips 7408 y 7432 operan a 5 V. Si hay que
+            cortar cables, hazlo sobre la mesa y usa gafas de seguridad para
+            proteger tus ojos.
+        </p>
+        <p style="margin-top: 0.6rem;">
+            <strong>⚠️ Protección de los chips (ESD):</strong> antes de tocar los
+            chips 7408 y 7432, descarga la estática de tu cuerpo tocando un objeto
+            metálico grande (un escritorio metálico, una tubería). Los chips son
+            sensibles a la electricidad estática y una chispa invisible puede
+            dañarlos. No toques las patitas del chip con los dedos.
+        </p>
+    </div>
+
+    <h3>📊 La tabla de verdad del sistema</h3>
+    <p>
+      La tabla muestra las <strong>ocho combinaciones posibles</strong> de los
+      tres jurados (A, B, C) y el resultado del LED. Solo cuatro combinaciones
+      encienden el LED: las que tienen dos o tres votos verdes.
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Jurado A</th>
+            <th>Jurado B</th>
+            <th>Jurado C</th>
+            <th>Resultado (LED)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>Apagado</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>Apagado</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>Apagado</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td><strong>Encendido</strong></td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>Apagado</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td><strong>Encendido</strong></td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td><strong>Encendido</strong></td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td><strong>Encendido</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p>
+        <strong>💡 ¿Dónde se usa esto en la vida real?</strong> En sistemas de
+        seguridad con varios sensores (si al menos dos detectan movimiento, se
+        activa la alarma), en votaciones electrónicas, y en cualquier sistema
+        que necesite confirmar una decisión con varias señales.
+      </p>
+    </div>
+  </section>
+
+  <!-- TALLER DISTRIBUIDO EN DOS SEMANAS -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Construye un jurado de 3 voces</h2>
+    <p>
+      Vas a montar el sistema de votación por mayoría. El LED encenderá cuando al menos dos de los tres pulsadores estén presionados. <strong>Este taller se desarrolla en dos semanas.</strong>
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo en el aula (con el kit del colegio y un multímetro) o resolverlo teóricamente con cálculos. Si no tienes los chips, puedes usar Tinkercad para simularlo.
+      </p>
+    </div>
+
+    <h3>📅 Semana 1: Diseño y montaje de la primera AND</h3>
+    <p><strong>Objetivo:</strong> Comprender la lógica de la compuerta AND y montar la primera parte del sistema.</p>
+    <h4>Materiales</h4>
+    <ul>
+      <li>Protoboard (opcional, si no tienes, usa cinta pegante y cables).</li>
+      <li>3 pulsadores (los jurados A, B y C).</li>
+      <li>1 LED.</li>
+      <li>Resistencia de 330 Ω (para el LED) y tres de 10 kΩ (para los pulsadores).</li>
+      <li>Chip 7408 (compuertas AND).</li>
+      <li>Chip 7432 (compuertas OR).</li>
+      <li>Cables puente.</li>
+      <li>Portapilas de 3 pilas AA (4,5 V) o cargador USB de 5 V.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p>
+        <strong>⚠️ Seguridad — Elementos de protección personal:</strong> usa
+        solo 3 V o 5 V. Verifica las conexiones antes de encender. No uses pilas
+        de 9 V sin regulador: los chips 7408 y 7432 operan a 5 V. Si hay que
+        cortar cables, hazlo sobre la mesa y usa gafas de seguridad para
+        proteger tus ojos.
+      </p>
+    </div>
+
+    <h4>Procedimiento</h4>
+    <ol>
+      <li>
+        <strong>Diseño en papel:</strong> dibuja el circuito del sistema de
+        votación. Identifica dónde va cada compuerta AND y dónde la OR.
+      </li>
+      <li>
+        <strong>Montaje de una AND:</strong> coloca el chip 7408 en la
+        protoboard (o conéctalo con cinta). Conecta dos pulsadores a
+        una compuerta AND y verifica su tabla de verdad.
+      </li>
+      <li>
+        <strong>Verificación:</strong> antes de encender, usa el multímetro en modo continuidad para verificar que el nodo (b2-b6) está conectado y que el LED no está en corto. <em>(Pista: en el multímetro, busca el símbolo que parece ondas de sonido 🔊 o el símbolo de un diodo ➡️|).</em>
+      </li>
+      <li>
+        <strong>Verificación:</strong> solo cuando <strong>ambos</strong>
+        pulsadores están presionados, el LED debe encender. Si no, revisa las
+        conexiones con el multímetro en modo continuidad.
+      </li>
+    </ol>
+
+    <h3>📅 Semana 2: Montaje de la OR y verificación final</h3>
+    <p><strong>Objetivo:</strong> Completar el sistema de votación y comprobar su funcionamiento.</p>
+    <h4>Procedimiento</h4>
+    <ol>
+      <li>
+        <strong>Montaje de la OR:</strong> coloca el chip 7432 y conéctalo con
+        las salidas de las compuertas AND.
+      </li>
+      <li>
+        <strong>Los tres jurados:</strong> conecta los tres pulsadores (A, B,
+        C). Cada uno debe llegar a dos compuertas AND diferentes, para que
+        cualquier pareja pueda activar la salida.
+      </li>
+      <li>
+        <strong>Tabla de verdad completa:</strong> prueba las ocho
+        combinaciones y anota cuáles encienden el LED. Compara con la tabla de
+        la Card 3.
+      </li>
+      <li>
+        <strong>Cierre en la bitácora:</strong> responde: ¿Qué descubrí hoy?
+        ¿Qué me costó más? ¿Para qué me sirve?
+      </li>
+    </ol>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;">
+      <strong>⚠️ Recuerda:</strong> nunca conectes la alimentación hasta haber
+      verificado con el multímetro que no hay cortocircuitos entre pines
+      vecinos. Si un chip se calienta, desconecta inmediatamente.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1.5rem;">
+        <p>
+            <strong>💡 Si no consigues los chips:</strong> puedes montar el mismo
+            circuito en <strong>Tinkercad Circuits</strong> (gratuito, en línea).
+            Tinkercad incluye modelos de compuertas lógicas y chips 74xx. El
+            principio es el mismo: diseñar el sistema, probar la tabla de verdad
+            y verificar que funciona. La simulación no reemplaza la práctica
+            física, pero permite entender el sistema antes de montarlo.
+        </p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El hombre que unió la lógica y los circuitos</h2>
+    <p>
+      En 1937, un joven estudiante del MIT llamado <strong>Claude
+      Shannon</strong> presentó su tesis de maestría. Tenía 21 años. El título
+      era modesto: <em>"Un análisis simbólico de los circuitos de conmutación y
+      relés"</em>. Pero lo que contenía cambió el mundo.
+    </p>
+    <p>
+      Shannon demostró que el <strong>Álgebra de Boole</strong> (un sistema
+      matemático inventado 80 años antes por George Boole) describía
+      exactamente el comportamiento de los <strong>circuitos de relés</strong>.
+      Es decir: la lógica y la electricidad eran lo mismo, expresadas en dos
+      lenguajes distintos.
+    </p>
+    <p>
+      Ese descubrimiento es la base de toda la electrónica digital moderna. Sin
+      Shannon, no habría compuertas, ni chips, ni computadoras, ni inteligencia
+      artificial. Su tesis es considerada una de las más importantes del siglo
+      XX.
+    </p>
+    <span class="fuente">Fuente: archivos históricos del MIT y de la historia de la computación.</span>
+  </section>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Jurado de las Compuertas. Mientras tanto, repasa los conceptos con la tabla de verdad y los esquemas del taller.</p>
+  </div>
+  
+  <!-- DATO CURIOSO STEAM (Grado 9°) -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El jurado que aprende de nuestros sesgos.</strong> 
+      El sistema de votación que acabas de construir (mayoría de tres) es una versión simplificada de cómo funcionan algunos sistemas de decisión en la Inteligencia Artificial. Pero aquí hay un detalle crucial: si los tres jurados son humanos, sus decisiones pueden estar influenciadas por <strong>sesgos</strong> (prejuicios, experiencias, ideologías). Si ese sistema se automatiza con compuertas lógicas, los sesgos no desaparecen: se <strong>ocultan en el código</strong>. Por eso, los ingenieros y los filósofos trabajan juntos para diseñar sistemas de IA que sean justos y transparentes. La tecnología no es neutral: refleja las decisiones (y los sesgos) de quienes la construyen. Esa es una cuestión ética que nos concierne a todos.
+    </p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El jurado de las compuertas</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo tres compuertas pueden decidir por mayoría:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏆</span><span><strong>El jurado:</strong> por qué la mayoría de tres es una regla poderosa.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚙️</span><span><strong>Las piezas:</strong> AND, OR y NOT, las compuertas que combinan señales.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Shannon:</strong> el hombre que unió la lógica y los circuitos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: el sistema que decide.</strong> Como viste
+      en esta misma lección, el sistema de votación <strong>articula</strong>
+      tres piezas: las <strong>entradas</strong> (los pulsadores), la
+      <strong>lógica</strong> (las compuertas) y la <strong>regla</strong> (la
+      mayoría). Ninguna de las tres, por separado, decide. La decisión emerge de
+      la articulación. Una inteligencia artificial funciona igual: articula
+      datos de entrada, millones de operaciones lógicas y una regla de decisión.
+      Lo que cambia es la escala, no el principio.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿cómo se articula la lógica de las compuertas
+      con la regla de decisión para que el sistema "vote"? ¿En qué se parece esa
+      articulación a cómo una IA combina millones de operaciones simples para
+      "decidir"?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero de sistemas</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El sistema de votación:</strong> ¿Cuál es la diferencia entre una compuerta y un sistema? ¿Cómo se combinan las compuertas AND y OR para lograr una mayoría de tres?</li>
+      <li><strong>La tabla de verdad:</strong> ¿Por qué el sistema de votación necesita dos chips diferentes (7408 y 7432)? ¿Qué papel cumple la tabla de verdad en el diseño de un sistema?</li>
+      <li><strong>La articulación (Conexión con la IA):</strong> ¿Cómo se articula la lógica de las compuertas con la regla de decisión para que el sistema "vote"? ¿En qué se parece esa articulación a cómo una IA combina millones de operaciones simples para "decidir"?</li>
+      <li><strong>El sesgo (Dato STEAM):</strong> Si un sistema de votación automatizado hereda los sesgos de los humanos que lo programaron, ¿qué responsabilidad tienen los ingenieros y los ciudadanos? ¿Cómo podemos asegurarnos de que la IA sea justa?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (Sin negrillas en "No se requiere firma") -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta lección trabaja la lógica de las compuertas y el diseño de un sistema
+      de votación. En casa pueden conversar sobre situaciones donde "la mayoría
+      decide": votaciones familiares, decisiones de grupo, reglas de juegos. No
+      hay tarea, no se requiere firma. Si el estudiante quiere contar lo que
+      aprendió, escúchelo con interés. Esa conversación es la evidencia.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN (Con texto de transición dinámico y omitiendo el botón actual) -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9">
+      <strong>🌐 Integraste hardware y lógica en un sistema.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

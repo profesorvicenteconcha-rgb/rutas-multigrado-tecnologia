@@ -329,8 +329,11 @@
       neurona a otra.
     </p>
     <p>
-      ¿Te suena familiar? <strong>Un peso hace exactamente lo mismo que una
-      resistencia</strong>: controla cuánto flujo pasa. Un peso alto deja pasar
+      ¿Te suena familiar? <strong>Un peso hace algo parecido a lo que hace una
+      resistencia</strong>: controla cuánto flujo pasa. Pero hay una diferencia
+      clave: una resistencia solo <em>atenúa</em>; un peso también puede
+      <em>amplificar</em> (hacer que pase más señal de la que entra) o
+      <em>invertir</em> (cambiar el signo de la señal). Un peso alto deja pasar
       mucha señal; un peso bajo la bloquea casi por completo.
     </p>
 
@@ -412,9 +415,18 @@
 
     <p>
       Cuando un ingeniero de IA "entrena" un modelo, está ajustando millones
-      de pesos hasta que la red responde correctamente. Es como si
-      ajustara millones de resistencias virtuales al mismo tiempo.
+      de pesos hasta que la red responde correctamente. Es como si ajustara
+      millones de resistencias virtuales al mismo tiempo, con una diferencia:
+      cada ajuste cuesta memoria y cómputo, y cada cómputo cuesta energía.
     </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> los pesos de una red neuronal
+        controlan cuánta señal pasa, como una resistencia controla cuánta
+        corriente pasa. Se parecen, pero no son iguales.
+      </p>
+    </div>
   </section>
 
   <!-- Card 5 -->
@@ -422,7 +434,7 @@
     <h2>🔥 El costo energético de la inteligencia</h2>
     <p>
       Toda esta información viaja dentro de chips que consumen energía. Cuando
-      se entrena un modelo de IA grande, Las unidades de procesamiento gráfico (GPU) trabajan a
+      se entrena un modelo de IA grande, las unidades de procesamiento gráfico (GPU) trabajan a
       máxima capacidad durante semanas o meses. La potencia disipada es enorme,
       y la mayor parte se convierte en calor.
     </p>
@@ -961,7 +973,36 @@
       💡 Ten tu cuaderno a mano: hay fórmulas y reflexiones que querrás anotar.
     </p>
 
-  </section>
+    </section>   <!-- fin del podcast -->
+
+  <!-- ============================================================
+       CONEXIÓN CON LA IA — Grado 10° (L2)
+       Ubicación: último bloque de contenido, entre el podcast y el
+       cierre metacognitivo. Sintetiza el control (pesos) y el costo
+       (chips) sin repetir lo que ya está en el cuerpo de la lección.
+       Nota: L2 10° SÍ carga MathJax.
+       ============================================================ -->
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: el compromiso del entrenamiento.</strong>
+      Una red neuronal tiene <strong>millones de conexiones</strong> llamadas
+      <strong>pesos</strong>. Cada peso decide cuánta señal pasa de una
+      neurona a otra: si está muy abierto, pasa mucha; si está casi cerrado,
+      pasa poca. <strong>Entrenar</strong> un modelo es ajustar esos pesos
+      hasta que la red acierte. Pero cada ajuste cuesta memoria, cómputo y
+      energía: por eso los ingenieros enfrentan un <strong>compromiso</strong>.
+      Más precisión exige más recursos, y más recursos exigen más
+      refrigeración.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un modelo con más pesos es más preciso
+      pero consume más energía, ¿cómo decidirías cuántos pesos necesita un
+      modelo para una tarea concreta? ¿Qué criterios usarías?
+    </p>
+  </div>
+  <!-- Advertencia para el docente: un peso NO es una resistencia. Puede
+       amplificar e invertir, no solo atenuar. Decir "se parece", no "es
+       exactamente lo mismo". -->
 
   <!-- Cierre metacognitivo -->
   <section class="cierre-metacognitivo">

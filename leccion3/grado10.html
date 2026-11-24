@@ -568,12 +568,10 @@
     </p>
 
     <div class="puente-corriente">
-      <strong>Puente hacia la IA:</strong> los LEDs son la <strong>voz
-      visual</strong> de las máquinas. Las pantallas, los indicadores, los
-      sensores, las cámaras, todo depende de ellos. Y los datos que entrenan
-      a las inteligencias artificiales viajan como pulsos de luz por cables de
-      fibra óptica. Entender el LED es entender el canal por el que fluye la
-      inteligencia del mundo moderno.
+      <strong>Puente hacia la IA:</strong> la optoelectrónica —convertir
+      electricidad en luz y luz en electricidad— es la base de la fibra
+      óptica que conecta los centros de datos de IA. Al final de la lección
+      veremos por qué.
     </div>
 
     <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;">
@@ -734,9 +732,193 @@
       💡 Ten tu cuaderno a mano: hay cálculos y conceptos que querrás anotar.
     </p>
 
+    </section>   <!-- fin del podcast -->
+
+  <!-- ============================================================
+       VOCABULARIO VISUAL DE INGENIERÍA — Grado 10° (L3)
+       Ubicación: bloque independiente, antes de la conexión con IA
+       y del cierre metacognitivo. Antes estaba dentro del cierre,
+       lo cual rompía su función (el cierre debe ser reflexión, no
+       referencia técnica).
+       ============================================================ -->
+  <section class="card slate">
+    <h2>📖 Tu vocabulario visual de ingeniería</h2>
+    <p>
+      Los ingenieros no dibujan componentes: dibujan <strong>símbolos</strong>.
+      Cada símbolo es una convención que resume el comportamiento de un
+      componente, y todos los planos del mundo se construyen con ellos.
+      Conocer estos cuatro símbolos es como aprender el alfabeto con el que
+      se escriben los circuitos.
+    </p>
+
+    <p>
+      Existen <strong>dos normas internacionales</strong> para dibujarlos:
+      la <strong>europea</strong> (IEC/ISO), que usa formas geométricas simples,
+      y la <strong>americana</strong> (ANSI), que usa trazos más detallados.
+      En este curso usamos la europea por ser el estándar internacional, pero
+      conviene reconocer ambas, porque aparecen mezcladas en manuales, planos y
+      tutoriales de todo el mundo.
+    </p>
+
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">Componente</th>
+            <th style="width: 26%;">Estilo europeo (IEC/ISO)</th>
+            <th style="width: 26%;">Estilo americano (ANSI)</th>
+            <th>¿Qué representa?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- PILA / BATERÍA -->
+          <tr>
+            <td><strong>Pila</strong></td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="8" y1="15" x2="34" y2="15" stroke="#374151" stroke-width="2"/>
+                <line x1="34" y1="6" x2="34" y2="24" stroke="#374151" stroke-width="1.5"/>
+                <line x1="42" y1="9" x2="42" y2="21" stroke="#374151" stroke-width="3"/>
+                <line x1="42" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
+              </svg>
+            </td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="8" y1="15" x2="26" y2="15" stroke="#374151" stroke-width="2"/>
+                <line x1="26" y1="6" x2="26" y2="24" stroke="#374151" stroke-width="1.5"/>
+                <line x1="33" y1="10" x2="33" y2="20" stroke="#374151" stroke-width="3"/>
+                <line x1="40" y1="6" x2="40" y2="24" stroke="#374151" stroke-width="1.5"/>
+                <line x1="47" y1="10" x2="47" y2="20" stroke="#374151" stroke-width="3"/>
+                <line x1="47" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
+              </svg>
+            </td>
+            <td>La fuente de energía que impulsa la corriente.</td>
+          </tr>
+
+          <!-- RESISTENCIA -->
+          <tr>
+            <td><strong>Resistencia</strong></td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="8" y1="15" x2="24" y2="15" stroke="#374151" stroke-width="2"/>
+                <rect x="24" y="8" width="32" height="14" fill="white" stroke="#374151" stroke-width="2"/>
+                <line x1="56" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
+              </svg>
+            </td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="8" y1="15" x2="20" y2="15" stroke="#374151" stroke-width="2"/>
+                <polyline points="20,15 24,7 28,23 32,7 36,23 40,7 44,23 48,7 52,23 56,15 60,15"
+                          fill="none" stroke="#374151" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                <line x1="60" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
+              </svg>
+            </td>
+            <td>El freno que controla cuánta corriente pasa.</td>
+          </tr>
+
+          <!-- TIERRA -->
+          <tr>
+            <td><strong>Tierra</strong></td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="40" y1="2" x2="40" y2="12" stroke="#374151" stroke-width="2"/>
+                <line x1="20" y1="12" x2="60" y2="12" stroke="#374151" stroke-width="2.5"/>
+                <line x1="28" y1="18" x2="52" y2="18" stroke="#374151" stroke-width="2"/>
+                <line x1="36" y1="24" x2="44" y2="24" stroke="#374151" stroke-width="2"/>
+              </svg>
+            </td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
+                <line x1="40" y1="2" x2="40" y2="14" stroke="#374151" stroke-width="2"/>
+                <polygon points="22,14 58,14 40,26" fill="none" stroke="#374151" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </td>
+            <td>El punto de referencia del circuito y el camino de descarga.</td>
+          </tr>
+
+          <!-- LED -->
+          <tr>
+            <td><strong>LED</strong></td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 34px; vertical-align: middle;">
+                <line x1="5" y1="25" x2="22" y2="25" stroke="#374151" stroke-width="2"/>
+                <polygon points="22,15 22,35 42,25" fill="white" stroke="#374151" stroke-width="2"/>
+                <line x1="42" y1="15" x2="42" y2="35" stroke="#374151" stroke-width="2.5"/>
+                <line x1="42" y1="25" x2="75" y2="25" stroke="#374151" stroke-width="2"/>
+                <line x1="32" y1="12" x2="38" y2="4" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="38,4 35,9 40,9" fill="#f59e0b"/>
+                <line x1="40" y1="14" x2="46" y2="6" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="46,6 43,11 48,11" fill="#f59e0b"/>
+              </svg>
+            </td>
+            <td style="text-align: center;">
+              <svg viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 34px; vertical-align: middle;">
+                <line x1="5" y1="25" x2="22" y2="25" stroke="#374151" stroke-width="2"/>
+                <polygon points="22,15 22,35 42,25" fill="white" stroke="#374151" stroke-width="2"/>
+                <line x1="42" y1="15" x2="42" y2="35" stroke="#374151" stroke-width="2.5"/>
+                <line x1="42" y1="25" x2="75" y2="25" stroke="#374151" stroke-width="2"/>
+                <line x1="32" y1="12" x2="38" y2="4" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="38,4 35,9 40,9" fill="#f59e0b"/>
+                <line x1="40" y1="14" x2="46" y2="6" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="46,6 43,11 48,11" fill="#f59e0b"/>
+              </svg>
+            </td>
+            <td>Un componente direccional que emite luz al paso de la corriente.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 Lo que cambia entre normas:</strong> en realidad, la
+        <strong>resistencia</strong> y la <strong>tierra</strong> son los
+        componentes donde más se nota la diferencia. La resistencia se dibuja
+        como un rectángulo en la norma europea y como un zigzag en la americana.
+        La tierra se dibuja con tres líneas decrecientes en la europea y como un
+        triángulo hueco en la americana. Los símbolos de la pila y el LED son
+        prácticamente idénticos en ambas normas. Por eso, cuando veas un
+        esquemático en un libro en inglés, ya sabrás qué buscar.
+      </p>
+    </div>
+
+    <p style="margin-top: 1.5rem; font-style: italic; text-align: center; color: var(--text-mid);">
+      Con estos cuatro símbolos puedes leer y dibujar cualquier circuito básico.
+      Es el alfabeto con el que los ingenieros escribimos.
+    </p>
   </section>
 
-  <!-- Cierre metacognitivo -->
+  <!-- ============================================================
+       CONEXIÓN CON LA IA — Grado 10° (L3)
+       Ubicación: último bloque de contenido, entre el vocabulario
+       visual y el cierre metacognitivo.
+       Anclaje: optoelectrónica (Card 1) y eficiencia (Card 2).
+       Pregunta: comparación (luz visible vs. luz infrarroja).
+       Nota: L3 10° NO carga MathJax. Texto plano con <sub>.
+       ============================================================ -->
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: optoelectrónica, el puente entre la luz y
+      los datos.</strong> La <strong>optoelectrónica</strong> —el campo que
+      estudia cómo convertir electricidad en luz y luz en electricidad— es la
+      base de la fibra óptica que conecta los centros de datos de IA. Un LED
+      convierte electricidad en luz con una eficiencia del ~40 %; un sensor de
+      fibra óptica hace lo contrario: convierte luz en electricidad. Entre los
+      dos, transportan datos a distancias enormes. Pero cada conversión cuesta
+      energía: por eso los centros de datos necesitan refrigeración.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿en qué se parece la luz que emite un LED
+      rojo a la luz que viaja por una fibra óptica? ¿En qué <strong>no</strong>
+      se parece?
+    </p>
+  </div>
+  <!-- Advertencia para el docente: la luz de la fibra es infrarroja, no
+       visible. Y la fibra no es más rápida que el cobre para distancias
+       cortas: la ventaja es ancho de banda y distancia. Decir "más
+       eficiente", no "más rápida". -->
+
+  <!-- Cierre metacognitivo (solo preguntas de reflexión, sin vocabulario visual) -->
   <section class="cierre-metacognitivo">
     <h3>🧠 Cierre: pensar en luz y energía</h3>
     <ul>
@@ -775,154 +957,9 @@
       <li>
         ¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?
       </li>
-    </ul>    
-    <h4 style="margin-top: 2rem; color: #075985;">📖 Tu vocabulario visual de ingeniería</h4>
-    <p>
-      Los ingenieros no dibujan componentes: dibujan <strong>símbolos</strong>.
-      Cada símbolo es una convención que resume el comportamiento de un componente,
-      y todos los planos del mundo se construyen con ellos. Conocer estos cuatro
-      símbolos es como aprender el alfabeto con el que se escriben los circuitos.
-    </p>
-    
-    <p>
-      Existen <strong>dos normas internacionales</strong> para dibujarlos:
-      la <strong>europea</strong> (IEC/ISO), que usa formas geométricas simples,
-      y la <strong>americana</strong> (ANSI), que usa trazos más detallados.
-      En este curso usamos la europea por ser el estándar internacional, pero
-      conviene reconocer ambas, porque aparecen mezcladas en manuales, planos y
-      tutoriales de todo el mundo.
-    </p>
-
-    <div class="tabla-scroll" style="margin-top: 1rem;">
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 22%;">Componente</th>
-            <th style="width: 26%;">Estilo europeo (IEC/ISO)</th>
-            <th style="width: 26%;">Estilo americano (ANSI)</th>
-            <th>¿Qué representa?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- PILA / BATERÍA -->
-          <tr>
-            <td><strong>Pila</strong></td>
-            <td style="text-align: center;">
-              <!-- IEC: Monocelda (Línea larga +, corta fina/gruesa -) -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="8" y1="15" x2="34" y2="15" stroke="#374151" stroke-width="2"/>
-                <line x1="34" y1="6" x2="34" y2="24" stroke="#374151" stroke-width="1.5"/>
-                <line x1="42" y1="9" x2="42" y2="21" stroke="#374151" stroke-width="3"/>
-                <line x1="42" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
-              </svg>
-            </td>
-            <td style="text-align: center;">
-              <!-- ANSI: Batería multicelda (2 pares de líneas) -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="8" y1="15" x2="26" y2="15" stroke="#374151" stroke-width="2"/>
-                <line x1="26" y1="6" x2="26" y2="24" stroke="#374151" stroke-width="1.5"/>
-                <line x1="33" y1="10" x2="33" y2="20" stroke="#374151" stroke-width="3"/>
-                <line x1="40" y1="6" x2="40" y2="24" stroke="#374151" stroke-width="1.5"/>
-                <line x1="47" y1="10" x2="47" y2="20" stroke="#374151" stroke-width="3"/>
-                <line x1="47" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
-              </svg>
-            </td>
-            <td>La fuente de energía que impulsa la corriente.</td>
-          </tr>
-
-          <!-- RESISTENCIA -->
-          <tr>
-            <td><strong>Resistencia</strong></td>
-            <td style="text-align: center;">
-              <!-- IEC: Rectángulo -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="8" y1="15" x2="24" y2="15" stroke="#374151" stroke-width="2"/>
-                <rect x="24" y="8" width="32" height="14" fill="white" stroke="#374151" stroke-width="2"/>
-                <line x1="56" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
-              </svg>
-            </td>
-            <td style="text-align: center;">
-              <!-- ANSI: Zigzag -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="8" y1="15" x2="20" y2="15" stroke="#374151" stroke-width="2"/>
-                <polyline points="20,15 24,7 28,23 32,7 36,23 40,7 44,23 48,7 52,23 56,15 60,15"
-                          fill="none" stroke="#374151" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-                <line x1="60" y1="15" x2="72" y2="15" stroke="#374151" stroke-width="2"/>
-              </svg>
-            </td>
-            <td>El freno que controla cuánta corriente pasa.</td>
-          </tr>
-
-          <!-- TIERRA -->
-          <tr>
-            <td><strong>Tierra</strong></td>
-            <td style="text-align: center;">
-              <!-- IEC: Tierra física / de protección (Earth Ground) -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="40" y1="2" x2="40" y2="12" stroke="#374151" stroke-width="2"/>
-                <line x1="20" y1="12" x2="60" y2="12" stroke="#374151" stroke-width="2.5"/>
-                <line x1="28" y1="18" x2="52" y2="18" stroke="#374151" stroke-width="2"/>
-                <line x1="36" y1="24" x2="44" y2="24" stroke="#374151" stroke-width="2"/>
-              </svg>
-            </td>
-            <td style="text-align: center;">
-              <!-- ANSI: Masa de chasis / referencia (Chassis Ground) -->
-              <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 26px; vertical-align: middle;">
-                <line x1="40" y1="2" x2="40" y2="14" stroke="#374151" stroke-width="2"/>
-                <polygon points="22,14 58,14 40,26" fill="none" stroke="#374151" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-            </td>
-            <td>El punto de referencia del circuito y el camino de descarga.</td>
-          </tr>
-
-          <!-- LED -->
-          <tr>
-            <td><strong>LED</strong></td>
-            <td style="text-align: center;">
-              <!-- IEC: Diodo LED con flechas -->
-              <svg viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 34px; vertical-align: middle;">
-                <line x1="5" y1="25" x2="22" y2="25" stroke="#374151" stroke-width="2"/>
-                <polygon points="22,15 22,35 42,25" fill="white" stroke="#374151" stroke-width="2"/>
-                <line x1="42" y1="15" x2="42" y2="35" stroke="#374151" stroke-width="2.5"/>
-                <line x1="42" y1="25" x2="75" y2="25" stroke="#374151" stroke-width="2"/>
-                <line x1="32" y1="12" x2="38" y2="4" stroke="#f59e0b" stroke-width="2"/>
-                <polygon points="38,4 35,9 40,9" fill="#f59e0b"/>
-                <line x1="40" y1="14" x2="46" y2="6" stroke="#f59e0b" stroke-width="2"/>
-                <polygon points="46,6 43,11 48,11" fill="#f59e0b"/>
-              </svg>
-            </td>
-            <td style="text-align: center;">
-              <!-- ANSI: Diodo LED (Estándar unificado IEC/ANSI) -->
-              <svg viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" style="width: 70px; height: 34px; vertical-align: middle;">
-                <line x1="5" y1="25" x2="22" y2="25" stroke="#374151" stroke-width="2"/>
-                <polygon points="22,15 22,35 42,25" fill="white" stroke="#374151" stroke-width="2"/>
-                <line x1="42" y1="15" x2="42" y2="35" stroke="#374151" stroke-width="2.5"/>
-                <line x1="42" y1="25" x2="75" y2="25" stroke="#374151" stroke-width="2"/>
-                <line x1="32" y1="12" x2="38" y2="4" stroke="#f59e0b" stroke-width="2"/>
-                <polygon points="38,4 35,9 40,9" fill="#f59e0b"/>
-                <line x1="40" y1="14" x2="46" y2="6" stroke="#f59e0b" stroke-width="2"/>
-                <polygon points="46,6 43,11 48,11" fill="#f59e0b"/>
-              </svg>
-            </td>
-            <td>Un componente direccional que emite luz al paso de la corriente.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="highlight-box" style="margin-top: 1rem;">
-      <p>
-        <strong>💡 Lo que cambia entre normas:</strong> en realidad, la
-        <strong>resistencia</strong> y la <strong>tierra</strong> son los componentes donde más se nota la diferencia. La resistencia se dibuja como un rectángulo en la norma europea y como un zigzag en la americana. La tierra se dibuja con tres líneas decrecientes en la europea y como un triángulo hueco en la americana. Los símbolos de la pila y el LED son prácticamente idénticos en ambas normas. Por eso, cuando veas un esquemático en un libro en inglés, ya sabrás qué buscar.
-      </p>
-    </div>
-
-    <p style="margin-top: 1.5rem; font-style: italic; text-align: center; color: var(--text-mid);">
-      Con estos cuatro símbolos puedes leer y dibujar cualquier circuito básico.
-      Es el alfabeto con el que los ingenieros escribimos.
-    </p>
+    </ul>
   </section>
-
+  
   <!-- Navegación entre miradas -->
   <nav class="nav-estaciones">
     <p><strong>🔗 Explora otras miradas del mismo fenómeno:</strong></p>

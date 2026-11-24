@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Semisumador (Half Adder) — Grado 11°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <!-- MathJax para fórmulas -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: #be123c;">Grado 11° • Mirada Experta</span>
+    <h1 style="margin-top: 0.6rem;">🔴 El Semisumador (Half Adder)</h1>
+    <div class="sub">Cómo la lógica se convierte en matemáticas</div>
+  </header>
+
+  <section class="card" style="border-left-color: #be123c;">
+    <h2>🔢 ¿Cómo suma una máquina?</h2>
+    <p>
+      Los humanos sumamos con los dedos o con una calculadora. Pero una computadora no tiene dedos: tiene <strong>compuertas lógicas</strong>. ¿Cómo puede una máquina sumar $1 + 1$ usando solo electricidad que pasa o no pasa?
+    </p>
+    <p>
+      La respuesta está en el <strong>Semisumador (Half Adder)</strong>: el circuito fundamental que permite sumar dos bits (0 o 1). Es el "ladrillo" más pequeño de un procesador.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #be123c; background: #fff1f2;">
+      <p>
+        <strong>💡 Idea clave:</strong> La suma binaria no es magia. Se construye con dos compuertas que ya conoces: <strong>XOR</strong> (para el resultado) y <strong>AND</strong> (para el acarreo o "llevo").
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🔬 La tabla de verdad de la suma</h2>
+    <p>
+      Sumemos dos bits, A y B. El resultado puede ser un número de dos bits: la <strong>Suma (S)</strong> y el <strong>Acarreo (C)</strong>.
+    </p>
+    
+    <div class="tabla-scroll">
+      <table style="max-width: 400px; margin: 20px auto;">
+        <thead><tr><th>A</th><th>B</th><th>Suma (S)</th><th>Acarreo (C)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1 (llevamos 1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Observa la columna de Suma (S). Es exactamente el comportamiento de una compuerta <strong>XOR</strong> (que da 1 solo cuando las entradas son diferentes).</p>
+    <p>Observa la columna de Acarreo (C). Es exactamente el comportamiento de una compuerta <strong>AND</strong> (que da 1 solo cuando ambas entradas son 1).</p>
+    
+    <div class="formula">
+      $$S = A \oplus B \qquad C = A \cdot B$$
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Construyendo el Semisumador</h2>
+    <p>Vas a simular y luego construir el circuito que suma dos bits usando compuertas lógicas.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con acceso a Tinkercad.</li>
+      <li>(Opcional físico) Protoboard, chip 7486 (XOR), chip 7408 (AND), LEDs y resistencias.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento (Simulación en Tinkercad)</h3>
+    <ol>
+      <li>Abre Tinkercad Circuits.</li>
+      <li>Coloca dos interruptores (como entradas A y B).</li>
+      <li>Coloca un chip XOR (7486) y conecta A y B a sus entradas. Conecta un LED a la salida (Esta es la suma S).</li>
+      <li>Coloca un chip AND (7408) y conecta A y B a sus entradas. Conecta otro LED a la salida (Este es el acarreo C).</li>
+      <li>Prueba las 4 combinaciones (00, 01, 10, 11) y compara con la tabla de verdad.</li>
+      <li>Captura la pantalla de tu circuito y anótala en la bitácora.</li>
+    </ol>
+
+    <!-- PUENTE HACIA LA IA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> los procesadores modernos contienen miles de millones de estos semisumadores. Al conectarlos en cascada, pueden sumar números gigantes. Las redes neuronales, en el fondo de su hardware, también se reducen a millones de operaciones lógicas como estas.
+      </p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 El primer semisumador de la historia</h2>
+    <p>
+      En 1953, el ingeniero Arthur D. Beard construyó uno de los primeros sumadores binarios electrónicos usando válvulas de vacío para la computadora UNIVAC. Aunque ocupaba una habitación entera, su lógica era exactamente la misma que estás viendo hoy en un chip de silicio diminuto.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la computación.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: #be123c; background: #fff1f2; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+  </div>
+
+  <section class="podcast-section" style="background: linear-gradient(135deg, #be123c, #881337);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El Semisumador (Half Adder)</h3>
+    </div>
+    <p style="color: #fff;">Descubre cómo la electricidad y la lógica se unen para crear matemáticas.</p>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado11.mp3" type="audio/mpeg" /></audio>
+    </div>
+  </section>
+
+  <!-- BLOQUE FORMAL DE IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: los cimientos del cómputo.</strong> Como viste en la Card 2, el Half Adder es el ladrillo más pequeño de la aritmética computacional. Una red neuronal no es más que una inmensa colección de operaciones matemáticas (sumas y multiplicaciones) ejecutadas a velocidades increíbles. Entender el Half Adder es entender cómo la máquina "cuenta" para poder "pensar".
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si una red neuronal necesita hacer millones de sumas para procesar una imagen, ¿qué compromiso existe entre construir sumadores más rápidos y construir chips que no se derritan por el calor?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero experto</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Por qué el Half Adder usa una compuerta XOR para la suma y una AND para el acarreo?</li>
+      <li>¿Cómo se relaciona el Álgebra de Boole con la suma binaria?</li>
+      <li>¿Qué diferencia hay entre un semisumador (1 bit) y la calculadora de 4 bits que construirás en el proyecto final?</li>
+      <li>¿Cómo se conecta el hardware de un sumador con el software de una red neuronal?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #fff1f2; border-left: 4px solid #be123c; border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🔴 Llegaste a la lógica de los procesadores.</strong> Los otros enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado9.html" class="btn-estacion">🎛️ Mirada sistémica (Grado 9°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Del dato al patrón — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 Del dato al patrón</h1>
+    <div class="sub">Análisis de datos y el primer paso hacia la IA</div>
+  </header>
+
+  <section class="card green">
+    <h2>📊 El dato no es información</h2>
+    <p>
+      Un sensor de temperatura puede decirte: <code>25°C</code>. Ese es un <strong>dato</strong>. Por sí solo, no significa mucho. Pero si registras la temperatura cada hora durante un día, obtienes una serie de datos: <code>20°C, 21°C, 25°C, 28°C, 30°C, 27°C...</code>. Al ordenarlos y graficarlos, aparece un <strong>patrón</strong>: la temperatura sube al mediodía y baja en la noche.
+    </p>
+    <p>
+      Ese tránsito —del dato aislado al patrón— es el corazón de la ciencia de datos y el primer paso hacia la Inteligencia Artificial.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/grafica_temperatura.png" target="_blank" rel="noopener">
+        <img src="img/grafica_temperatura.png" alt="Gráfica de la temperatura a lo largo del día, mostrando un patrón" />
+      </a>
+      <figcaption>
+        Fig. 1: Del dato al patrón. La gráfica muestra cómo la temperatura sube y baja a lo largo del día.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p>
+        <strong>💡 La conexión con la IA:</strong> Los modelos de IA no "ven" el mundo: ven números. Su trabajo es encontrar patrones en esos números para hacer predicciones. Un modelo que predice el clima, por ejemplo, aprende de miles de datos de temperatura y humedad. Tú estás haciendo lo mismo, pero a pequeña escala.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📈 Registrando y visualizando datos</h2>
+    <p>
+      Para identificar un patrón, necesitas registrar los datos y visualizarlos. En MakeCode, puedes usar la categoría "Datos" para guardar valores en una tabla o en una lista. También puedes usar la consola de datos (Data Logger) para registrar los valores de un sensor durante un tiempo.
+    </p>
+    <p>
+      Una vez que tienes los datos, puedes graficarlos. En MakeCode, la opción "Mostrar datos" (Show Data) dibuja una gráfica con los valores registrados. Ahí puedes ver si la temperatura sube, baja o se mantiene.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p>
+        <strong>📖 ¿Qué es un patrón?</strong> Un patrón es una regularidad en los datos. Por ejemplo: "la temperatura es más alta entre las 12 y las 3 de la tarde". Los patrones no son exactos, pero son tendencias que se repiten.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🧠 Del patrón a la predicción</h2>
+    <p>
+      Cuando has identificado un patrón, puedes usarlo para <strong>predecir</strong>. Si sabes que la temperatura sube al mediodía, puedes anticipar que a las 12 habrá calor. Esa predicción es la base de la IA.
+    </p>
+    <p>
+      En MakeCode, puedes crear un programa que use el patrón para tomar decisiones: "si la temperatura sube más de 5°C en una hora, enciende el ventilador". Ese es un sistema que aprende del pasado para actuar en el futuro.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Registrando datos y buscando patrones</h2>
+    <p>Vas a registrar los datos de temperatura de la micro:bit durante un tiempo y visualizarlos para identificar patrones.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador (para MakeCode).</li>
+      <li>Micro:bit (opcional; el simulador funciona igual).</li>
+      <li>Cable USB (si usas la micro:bit física).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Crea un programa que registre la temperatura cada 10 segundos.</li>
+      <li>Usa la opción "Mostrar datos" (Show Data) para visualizar la gráfica.</li>
+      <li>Deja el programa corriendo durante 5 minutos.</li>
+      <li>Observa la gráfica. ¿Hay algún patrón? ¿La temperatura sube, baja o se mantiene?</li>
+      <li>Anota en tu bitácora lo que observaste.</li>
+      <li>Reflexiona: ¿qué pasaría si tuvieras datos de todo un día? ¿Qué patrón podrías encontrar?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>🚀 Tu primer paso como científico de datos:</strong> Acabas de hacer lo que hace un científico de datos en su día a día: registrar, visualizar y buscar patrones. Ese es el primer paso de cualquier modelo de Machine Learning. Los modelos de IA no "ven" el mundo: ven números, y su trabajo es encontrar patrones en esos números. Tú ya sabes cómo se hace. ¡Estás construyendo la base de la IA!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la micro:bit física, manipúlala con cuidado.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 La visionaria que vio más allá de los números</h2>
+    <p>
+      El caso de <strong>Ada Lovelace</strong> es uno de los ejemplos más fascinantes de la historia de la tecnología. Mientras que los inventores de su época veían a las máquinas únicamente como herramientas mecánicas para acelerar cálculos aritméticos, Ada dio un salto conceptual gigantesco: la máquina podía <strong>manipular cualquier clase de símbolo</strong>.
+    </p>
+    <p>
+      En sus famosas notas sobre la Máquina Analítica de Charles Babbage (específicamente en la "Nota G"), describió un algoritmo diseñado para calcular los números de Bernoulli. Ese es ampliamente reconocido como el <strong>primer software de la historia</strong>. Pero su visión fue más allá: intuyó que si una máquina podía representar lógica y símbolos, en el futuro podría componer música, crear arte o procesar lenguaje complejo.
+    </p>
+    <p>
+      <strong>Del algoritmo de Ada a la Inteligencia Artificial:</strong> Hoy en día, cuando interactúas con modelos de IA, estás viendo la materialización exacta de esa idea. Los modelos de lenguaje y las redes neuronales no "piensan" como humanos ni hacen solo sumas; lo que hacen es analizar miles de millones de patrones en los datos, convirtiendo palabras, imágenes y sonidos en representaciones matemáticas que logran predecir cuál es el siguiente paso lógico.
+    </p>
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¡Es asombroso pensar que la semilla de la IA moderna se plantó en el siglo XIX a través de la imaginación y el rigor matemático! ¿Qué parte de este recorrido histórico te ha parecido más sorprendente?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la computación y biografías de Ada Lovelace.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g10); background: #f0fdf4; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del dato al patrón. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>Del dato al patrón</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 7 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📊</span><span><strong>Dato vs. información:</strong> por qué un número aislado no dice nada y una serie de datos lo dice todo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📈</span><span><strong>Los patrones:</strong> cómo encontrar regularidades en los datos y usarlas para predecir.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">👩‍💻</span><span><strong>Ada Lovelace:</strong> la primera persona que imaginó que una máquina podía encontrar patrones.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como científico de datos</h3>
+    <ul>
+      <li>¿Cuál es la diferencia entre un dato y un patrón?</li>
+      <li>¿Cómo se registran y visualizan los datos en MakeCode?</li>
+      <li>¿Cómo se relaciona un patrón con una predicción?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #f0fdf4; border-left: 4px solid var(--c-g10); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🟢 Encontraste tu primer patrón.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

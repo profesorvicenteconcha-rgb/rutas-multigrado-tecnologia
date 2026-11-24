@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mapa del interruptor — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 El mapa del interruptor</h1>
+    <div class="sub">Simbología, contactos y conexión de un pulsador</div>
+  </header>
+
+  <section class="card purple">
+    <h2>🌍 Dos estilos para dibujar el mismo componente</h2>
+    <p>Así como el idioma español tiene distintas variantes regionales, la electrónica también tiene <strong>dos grandes estilos</strong> para dibujar sus componentes en los esquemáticos.</p>
+    <ul>
+      <li><strong>Estilo europeo (norma IEC):</strong> usa formas geométricas simples (rectángulos, círculos). Es el estándar internacional más extendido.</li>
+      <li><strong>Estilo americano (norma ANSI):</strong> usa trazos más detallados, con resortes y líneas curvas.</li>
+    </ul>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p><strong>💡 ¿Cuál usar?</strong> En este curso usaremos preferentemente el <strong>estilo europeo (IEC)</strong>, porque es el estándar internacional y el que se encuentra en la mayoría de planos y manuales modernos.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔘 SPST, SPDT y DPDT: los tipos de interruptores</h2>
+    <p>Antes de definir los tipos, aclaremos qué significan los términos <strong>polo</strong> y <strong>tiro</strong>:</p>
+    <ul>
+      <li><strong>Polo:</strong> el número de circuitos independientes que el interruptor puede controlar a la vez.</li>
+      <li><strong>Tiro:</strong> el número de posiciones diferentes que puede tomar cada polo.</li>
+    </ul>
+
+    <h3>SPST — Single Pole, Single Throw</h3>
+    <p><strong>Un polo, un tiro.</strong> Es el interruptor más simple: tiene dos terminales y solo dos estados posibles. Es como el interruptor de la luz de un cuarto.</p>
+    
+    <h3>SPDT — Single Pole, Double Throw</h3>
+    <p><strong>Un polo, doble tiro.</strong> Tiene tres terminales. El terminal central se conecta con uno de los dos laterales, pero nunca con ambos al mismo tiempo. Es como un cambio de vías de tren.</p>
+
+    <h3>DPDT — Double Pole, Double Throw</h3>
+    <p><strong>Doble polo, doble tiro.</strong> Es como dos interruptores SPDT unidos por una misma palanca. Tiene 6 terminales y permite controlar dos circuitos a la vez o, lo más usado en robótica, <strong>invertir el giro de un motor</strong> cambiando la polaridad.</p>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block;">
+        <text x="100" y="30" font-size="14" fill="#000" text-anchor="middle" font-weight="bold">SPST (Un polo, un tiro)</text>
+        <line x1="50" y1="60" x2="80" y2="60" stroke="#000" stroke-width="2"/><circle cx="80" cy="60" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="120" y1="60" x2="150" y2="60" stroke="#000" stroke-width="2"/><circle cx="120" cy="60" r="5" fill="white" stroke="#000" stroke-width="2"/><text x="100" y="85" font-size="12" fill="#000" text-anchor="middle">Abierto = Apagado</text>
+        <line x1="50" y1="110" x2="80" y2="110" stroke="#000" stroke-width="2"/><circle cx="80" cy="110" r="5" fill="white" stroke="#000" stroke-width="2"/><circle cx="120" cy="110" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="80" y1="110" x2="120" y2="110" stroke="#000" stroke-width="2"/><line x1="125" y1="110" x2="150" y2="110" stroke="#000" stroke-width="2"/><text x="100" y="135" font-size="12" fill="#000" text-anchor="middle">Cerrado = Encendido</text>
+        <text x="350" y="30" font-size="14" fill="#000" text-anchor="middle" font-weight="bold">SPDT (Un polo, doble tiro)</text>
+        <line x1="300" y1="60" x2="330" y2="60" stroke="#000" stroke-width="2"/><circle cx="330" cy="60" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="370" y1="40" x2="400" y2="40" stroke="#000" stroke-width="2"/><circle cx="370" cy="40" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="370" y1="80" x2="400" y2="80" stroke="#000" stroke-width="2"/><circle cx="370" cy="80" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="330" y1="60" x2="370" y2="40" stroke="#000" stroke-width="2" stroke-dasharray="5,3"/><text x="350" y="105" font-size="12" fill="#000" text-anchor="middle">Conecta centro con izquierda O derecha</text>
+        <line x1="300" y1="140" x2="330" y2="140" stroke="#000" stroke-width="2"/><circle cx="330" cy="140" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="370" y1="120" x2="400" y2="120" stroke="#000" stroke-width="2"/><circle cx="370" cy="120" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="370" y1="160" x2="400" y2="160" stroke="#000" stroke-width="2"/><circle cx="370" cy="160" r="5" fill="white" stroke="#000" stroke-width="2"/><line x1="330" y1="140" x2="370" y2="160" stroke="#000" stroke-width="2"/><text x="350" y="185" font-size="12" fill="#000" text-anchor="middle">Posición alternativa</text>
+      </svg>
+      <figcaption><strong>Fig. 1:</strong> Los tipos básicos de interruptor. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>🔌 Los contactos: NO, NC y común</h2>
+    <p>Cuando miras un interruptor por dentro, no ves cables: ves <strong>contactos</strong>.</p>
+    <ul>
+      <li><strong>Contacto común:</strong> el punto que siempre está conectado, independientemente de la posición del interruptor.</li>
+      <li><strong>Contacto normalmente abierto (NO):</strong> en reposo no está conectado al común.</li>
+      <li><strong>Contacto normalmente cerrado (NC):</strong> en reposo sí está conectado al común.</li>
+    </ul>
+  </section>
+
+  <section class="card purple">
+    <h2>🔍 El secreto de las 4 patas del pulsador</h2>
+    <p>Los pulsadores que usarás en tu kit tienen <strong>cuatro patas</strong>. Pero no te dejes engañar: internamente solo hay <strong>dos cables conectados</strong>.</p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/anatomia_pulsador.png" target="_blank" rel="noopener">
+        <img src="img/anatomia_pulsador.png" alt="Pulsador de 4 patas con la numeración y su esquema interno: las patas 1-2 y 3-4 están unidas internamente" />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> La anatomía de un pulsador de 4 patas. Observa cómo las patas 1 y 2 están unidas por dentro, al igual que la 3 y la 4. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p><strong>⚠️ Error clásico:</strong> si conectas tus cables a las patas <strong>1 y 2</strong>, el circuito estará <em>siempre cerrado</em>, ¡incluso sin presionar el botón!</p>
+    </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p><strong>✅ Regla de oro:</strong> conecta siempre en <strong>diagonal</strong>.</p>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Conexión correcta del pulsador</h2>
+    <p>Vas a montar un circuito con un pulsador de 4 patas y verificar que solo funciona cuando lo presionas. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+    <div class="highlight-box">
+      <p><strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo en el aula o llevarlo a casa si tienes acceso a los materiales.</p>
+    </div>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard y cables puente.</li>
+      <li>Fuente de 5V (pila, módulo USB o fuente de laboratorio).</li>
+      <li>Un LED.</li>
+      <li>Una resistencia de 330Ω.</li>
+      <li>Un pulsador de 4 patas.</li>
+    </ul>
+
+    <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si vas a cortar cables, usa gafas de protección y hazlo sobre la mesa. Recoge el cabello largo y evita mangas sueltas o accesorios colgantes.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el LED y la resistencia. Un cortocircuito calienta la fuente y puede dañarla.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Voltaje seguro:</strong> trabaja siempre con 3 V o 5 V. No toques cables con corriente.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
+    </div>
+
+    <h3>📅 Semana 1: Identificación y montaje</h3>
+    <p><strong>Objetivo:</strong> Identificar las 4 patas del pulsador y montar el circuito con la conexión diagonal.</p>
+    <ol>
+      <li><strong>Identifica las 4 patas</strong> del pulsador.</li>
+      <li><strong>Monta el circuito con la conexión correcta:</strong> pila → resistencia → LED → <strong>pata 1 y pata 4</strong> (diagonal) → pila.</li>
+      <li><strong>Observa.</strong> ¿El LED está apagado cuando no presionas?</li>
+    </ol>
+
+    <h3>📅 Semana 2: Análisis y verificación</h3>
+    <p><strong>Objetivo:</strong> Comparar la conexión correcta con la incorrecta y verificar con el multímetro.</p>
+    <ol>
+      <li><strong>Prueba la conexión incorrecta.</strong> Cambia los cables a las patas <strong>1 y 2</strong>. ¿Qué pasa con el LED?</li>
+      <li><strong>Reflexiona.</strong> ¿Por qué la conexión diagonal es la correcta? ¿Qué pasaría si usaras un pulsador de 2 patas en lugar de uno de 4?</li>
+      <li><strong>Si tienes multímetro</strong>, verifica la continuidad entre las patas para comprobar cuáles están unidas internamente.</li>
+    </ol>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/simulacion_protoboard.png" target="_blank" rel="noopener">
+        <img src="img/simulacion_protoboard.png" alt="Simulación de un circuito en protoboard con una fuente de 5V, un pulsador, una resistencia y un LED" />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> Así se ve el montaje en una protoboard. Fíjate en cómo las patas del pulsador están en filas distintas para no hacer cortocircuito. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 Los que pusieron orden a los símbolos</h2>
+    <p>A finales del siglo XIX, cada país tenía su propia forma de dibujar los componentes eléctricos. Un ingeniero que viajaba de Francia a Inglaterra tenía que reaprender todo el vocabulario visual. Era un caos.</p>
+    <p>En 1906, se fundó en Londres la <strong>Comisión Electrotécnica Internacional (IEC)</strong>, con el objetivo de unificar todos los estándares. Uno de los primeros temas que abordó fue la <strong>simbología de los interruptores</strong>.</p>
+    <p>Estados Unidos mantuvo su propio estilo (ANSI). En 2019, ANSI adoptó voluntariamente el símbolo de la resistencia europea, dejando atrás el zigzag. Hoy la IEC sigue siendo el organismo de referencia.</p>
+    <span class="fuente">Fuentes: archivos históricos de la IEC y ANSI.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: Los mensajes secretos del USB.</strong>
+      Los cables USB que usamos a diario tienen 4 cables por dentro. Dos son para energía (rojo y negro) y dos para datos (verde y blanco). Pero los ingenieros, en lugar de usar cables redondos, usan cables trenzados para evitar las interferencias electromagnéticas. El arte del diseño de cables es tan importante como la electrónica. ¡La próxima vez que conectes un USB, piensa en el arte escondido dentro de él!
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Interruptor. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El mapa del interruptor</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🌍</span><span><strong>Dos estilos:</strong> europeo (IEC) y americano (ANSI).</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔘</span><span><strong>SPST, SPDT y DPDT:</strong> los tipos básicos.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>El secreto de las 4 patas:</strong> por qué hay que conectar en diagonal.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado8.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado8.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado8.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+    <p>
+      <strong>🧠 Conexión con la IA: contactos que se combinan.</strong> Como viste
+      en esta misma lección, un <strong>contacto</strong> es un punto metálico
+      que se abre o se cierra. Un interruptor <strong>SPST</strong> tiene dos
+      contactos; un <strong>SPDT</strong> tiene tres. Un solo contacto solo
+      puede decir "pasa" o "no pasa". Pero un SPDT puede elegir entre dos
+      caminos. Una IA también combina muchas señales simples para tomar una
+      decisión.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿por qué un solo contacto no puede elegir
+      entre dos caminos, y en cambio un SPDT sí puede?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero estructural</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>Los estilos de simbología:</strong> ¿Cuál es la diferencia entre el estilo europeo (IEC) y el americano (ANSI)? ¿Por qué usamos el IEC en este curso?</li>
+      <li><strong>Los tipos de interruptores:</strong> ¿Qué significa SPST, SPDT y DPDT? ¿En qué situación usarías un DPDT en lugar de un SPST?</li>
+      <li><strong>Los contactos:</strong> ¿Qué es un contacto común, un NO y un NC? ¿Cómo se relacionan con el estado de reposo del interruptor?</li>
+      <li><strong>El secreto de las 4 patas:</strong> ¿Por qué hay que conectar el pulsador en diagonal? ¿Qué pasa si conectas las patas 1 y 2?</li>
+      <li><strong>Los mensajes del USB (Dato STEAM):</strong> ¿Por qué los cables USB usan trenzados internos en lugar de cables rectos? ¿Cómo se relaciona esto con las interferencias electromagnéticas?</li>
+      <li><strong>La conexión con la IA:</strong> Si una IA puede combinar muchos contactos simples para tomar decisiones, ¿qué tipo de decisiones crees que podría tomar? ¿Crees que esas decisiones podrían ser más complejas que las de un solo interruptor?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (R-FAM-03) -->
+  <section class="info-familia">
+    <h3>🏡 El secreto de las cuatro patas</h3>
+    <p>
+      A veces lo más pequeño esconde lo más interesante. Los pulsadores que su
+      hija o hijo manipuló esta semana tienen cuatro patas, pero por dentro solo
+      dos conexiones: por eso hay que conectarlos en diagonal. Si en casa hay
+      algún aparato viejo que ya no funcione, puede ser una buena excusa para
+      abrirlo con cuidado y mirar qué interruptores tiene. La idea no es repararlo,
+      sino conversar sobre cómo está hecho. Sin firmas ni formatos: la curiosidad
+      compartida es suficiente.
+    </p>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g8">
+      <strong>🔘 Ya dibujaste el mapa del interruptor.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

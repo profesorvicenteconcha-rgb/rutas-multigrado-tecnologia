@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Síntesis de la PCB: de la protoboard a la placa real — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 Síntesis de la PCB: de la protoboard a la placa real</h1>
+    <div class="sub">Eje generador: El control lógico de la corriente y su materialización en una PCB funcional</div>
+  </header>
+
+  <!-- CARD 1: INTEGRACIÓN DE 6° A 8° -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🧩 Integrando lo aprendido entre 6° y 8°</h2>
+    <p>
+      En esta sexta y última lección del segundo periodo reunimos las miradas construidas entre grado 6° y grado 8° frente a la pregunta: <strong>¿Cómo podemos materializar un sistema lógico en una placa de circuito impreso (PCB) funcional?</strong>
+    </p>
+    <ul>
+      <li><strong>Desde la mirada curiosa (6°):</strong> la PCB pasa de ser un dibujo a una placa física con pistas grabadas, componentes <strong>SMD</strong> (dispositivos de montaje superficial) y archivos <strong>Gerber</strong> que comunican el diseño con la fabricación.</li>
+      <li><strong>Desde la mirada comparativa (7°):</strong> la placa funciona como una <strong>ciudad impresa</strong> donde las pistas de cobre son avenidas, los componentes tienen designadores (como R1 y C1) y las <strong>vías</strong> actúan como túneles entre capas sin provocar cortocircuitos.</li>
+      <li><strong>Desde la mirada estructural (8°):</strong> el diseño en aplicativos <strong>EDA</strong> (como EasyEDA), el respeto por el ancho de pista, las tolerancias y el cuidado en la soldadura consolidan un circuito más estable y duradero.</li>
+    </ul>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0;">
+      <div style="flex: 1; min-width: 260px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/pcb_vacia.png" target="_blank" rel="noopener">
+            <img src="img/pcb_vacia.png" alt="PCB verde vacía mostrando pistas de cobre doradas y orificios plateados" />
+          </a>
+          <figcaption>Fig. 1a: PCB base con pistas de cobre doradas. <em>(Toca para ampliar)</em></figcaption>
+        </figure>
+      </div>
+      <div style="flex: 1; min-width: 260px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/pcb_ciudad_vias.png" target="_blank" rel="noopener">
+            <img src="img/pcb_ciudad_vias.png" alt="Ilustración de la analogía entre ciudad y PCB con vías y componentes R1 y C1" />
+          </a>
+          <figcaption>Fig. 1b: Analogía de la ciudad, vías entre capas y designadores. <em>(Toca para ampliar)</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/pcb_escuela_normal.png" target="_blank" rel="noopener">
+        <img src="img/pcb_escuela_normal.png" alt="PCB verde con componentes SMD y grabado Escuela Normal Superior, Guacarí" />
+      </a>
+      <figcaption>Fig. 2: PCB ensamblada con componentes SMD y rotulación institucional. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 2: SEÑALES DIGITALES, PULL-UP / PULL-DOWN Y CAPAS DE TIERRA -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🔌 Estabilidad de señal digital y capas de tierra en la PCB</h2>
+    <p>
+      Para que un sistema lógico funcione sin lecturas falsas ni interferencias, no basta con unir compuertas (como <strong>NOT</strong>, <strong>AND</strong>, <strong>OR</strong> o <strong>XOR</strong>) y pulsadores o interruptores: hay que cuidar la estabilidad de la señal y el blindaje físico de la placa.
+    </p>
+    <ul>
+      <li><strong>Resistencias Pull-Up y Pull-Down:</strong> ayudan a mantener definida la señal digital en una entrada cuando un pulsador o interruptor está abierto, evitando estados flotantes o lecturas ambiguas.</li>
+      <li><strong>Capas de tierra (Ground Plane) y ruido:</strong> una capa o área de tierra en la PCB ayuda a estabilizar referencias y a reducir el efecto del ruido electromagnético en las señales, mejorando la confiabilidad del circuito.</li>
+      <li><strong>Tolerancias y precisión:</strong> los valores reales de los componentes varían dentro de un margen de tolerancia; prever su impacto evita errores en circuitos sensibles.</li>
+    </ul>
+  </section>
+
+  <!-- CARD 3: REGLAS LÓGICAS DE TAUTOLOGÍA, CONTRADICCIÓN Y DE MORGAN -->
+  <section class="card slate">
+    <h2>📐 Reglas lógicas en el diseño de circuitos: Tautología, Contradicción y De Morgan</h2>
+    <p>
+      Cuando analizamos cómo se comportan las señales en compuertas y redes lógicas al fijar niveles (0 o 1), negar variables o combinar operaciones, tres leyes del Álgebra de Boole ayudan a verificar y simplificar el diseño:
+    </p>
+
+    <h3>1. Tautología (Dominación con OR y Complemento con OR)</h3>
+    <p>
+      Una expresión es una <strong>tautología</strong> cuando su salida vale <strong>1</strong> de manera constante: al anclar una entrada de OR a VCC (<em>A + 1 = 1</em>, dominación) o al sumar una señal con su complemento (<em>A + Ā = 1</em>).
+    </p>
+    <p>
+      <strong>Ejemplo:</strong> si una luz de pasillo se enciende si hay movimiento (<strong>A</strong>) <strong>O</strong> si está activo el modo de luz continua (<strong>1</strong>), mientras el modo continuo esté en <strong>1</strong> la luz siempre estará en <strong>1</strong> (<em>A + 1 = 1</em>). Del mismo modo, una condición tipo <em>"encendido <strong>O</strong> apagado"</em> (<em>A + Ā = 1</em>) se mantiene en <strong>1</strong> en una señal normal.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/tautologia.png" target="_blank" rel="noopener">
+        <img src="img/tautologia.png" alt="Esquema de Tautología: (a) Dominación OR con A + 1 = 1 y (b) Complemento OR con A + A negada = 1" />
+      </a>
+      <figcaption>Fig. 3: Tautología — Dominación (OR) y Complemento (OR). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>2. Contradicción (Dominación con AND y Complemento con AND)</h3>
+    <p>
+      Una expresión es una <strong>contradicción</strong> cuando su salida permanece en <strong>0</strong>: al anclar una entrada de AND a Tierra (<em>A · 0 = 0</em>, dominación) o al operar una señal con su complemento (<em>A · Ā = 0</em>).
+    </p>
+    <p>
+      <strong>Ejemplo:</strong> si una alarma requiere que se abra una puerta (<strong>A</strong>) <strong>Y</strong> el sistema esté activado (<strong>1</strong>), pero el bloqueo está en <strong>0</strong>, la alarma nunca se dispara (<strong>0</strong>). Y exigir que una señal valga <strong>1</strong> y <strong>0</strong> al mismo tiempo (<em>A · Ā = 0</em>) es contradictorio y da <strong>0</strong>, lo cual sirve para detectar fallos o inconsistencias en el circuito.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/contradiccion_2.png" target="_blank" rel="noopener">
+        <img src="img/contradiccion_2.png" alt="Esquema de Contradicción: (a) Dominación AND con A · 0 = 0 y (b) Complemento AND con A · A negada = 0" />
+      </a>
+      <figcaption>Fig. 4: Contradicción — Dominación (AND) y Complemento (AND). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>3. Leyes de De Morgan</h3>
+    <p>
+      Permiten transformar la negación de una operación compuesta en una expresión equivalente con la operación dual y señales negadas. Por ejemplo, negar una conjunción equivale a la disyunción de las negaciones: <strong><span style="text-decoration: overline;">A · B</span> = <span style="text-decoration: overline;">A</span> + <span style="text-decoration: overline;">B</span></strong> (equivalencia entre compuerta NAND y estructura con inversores + OR).
+    </p>
+    <p>
+      <strong>Ejemplo:</strong> negar que <em>"se cumplan <strong><span style="text-decoration: overline;">A · B</span> = <span style="text-decoration: overline;">A</span> + <span style="text-decoration: overline;">B</span></strong> a la vez"</em> equivale a decir que <em>"no se cumple <strong>A</strong> o no se cumple <strong>B</strong>"</em>. En el circuito, esto significa que puedes lograr la misma salida negando primero cada señal (<strong>NOT</strong>) y uniéndolas con una <strong>OR</strong>, en lugar de usar una <strong>AND</strong> seguida de un <strong>NOT</strong>.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/leyes_de_de_morgan.png" target="_blank" rel="noopener">
+        <img src="img/leyes_de_de_morgan.png" alt="Leyes de De Morgan: negación de conjunción A · B equivale a A negada + B negada" />
+      </a>
+      <figcaption>Fig. 5: Leyes de De Morgan — equivalencia entre NAND y compuertas negadas con OR. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <!-- CIERRE / CONCLUSIÓN DE LA TARJETA -->
+    <div class="highlight-box" style="margin-top: 1.5rem;">
+      <p>
+        <strong>📌 Para concluir:</strong> fijar niveles constantes, operar señales con su complemento o aplicar De Morgan permite comprobar si una salida queda fija o responde a las entradas, y reescribir circuitos con distintas compuertas sin alterar su comportamiento.
+      </p>
+      <p>
+        <strong>❓ Pregunta para tu bitácora:</strong> si en un montaje necesitas evitar una compuerta OR pero tienes inversores y una compuerta NAND, ¿cómo puedes lograr la misma salida usando la equivalencia de De Morgan?
+      </p>
+    </div>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller de cierre: Del aplicativo y el archivo Gerber al análisis sistémico</h2>
+    <p>Vas a diseñar, revisar y proponer soluciones usando aplicativos para generar el archivo <strong>Gerber</strong>, integrando las perspectivas de 6° a 8°, la estabilidad de señal y las leyes lógicas estudiadas. Por dificultades logísticas no es necesario esperar envíos externos durante el periodo (solo de manera opcional quienes deseen podrán gestionar fabricación física aparte). <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Bitácora, guía PDF, datasheets y los diagramas de PCB y leyes lógicas de esta página.</li>
+      <li>Computadora, navegador, aplicativo EasyEDA y, si se dispone en el taller, lupa, PCB de muestra, componentes SMD o cautín bajo supervisión.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Lista de seguridad:</strong> No manipules placas conectadas a la corriente. Usa solo bajo voltaje (3V o 5V), descarga la estática antes de tocar componentes SMD o chips, usa gafas de seguridad al cortar terminales y, si se suelda, hazlo con cautín en lugar ventilado y bajo supervisión docente.</p>
+    </div>
+
+    <h3>📅 Semana 1: Saberes previos, diseño en EasyEDA y archivo Gerber</h3>
+    <ol>
+      <li><strong>Conversatorio y mapa de traducción:</strong> Responde en tu bitácora <em>«¿Cómo se convierte un diseño en una placa física?»</em> y <em>«¿Qué es un archivo Gerber?»</em>, y elabora una tabla que compare protoboard y PCB (pistas, SMD, designadores, vías y capas de tierra).</li>
+      <li><strong>Diseño en EasyEDA y lógica:</strong> Dibuja un esquema/PCB sencilla con pistas y capa de tierra en el aplicativo, genera el archivo <strong>Gerber</strong> y comprueba en tu bitácora las reglas lógicas (<em>A + 1</em>, <em>A + Ā</em>, <em>A · 0</em>, <em>A · Ā</em> y <em>(A · B)' = Ā + B̄</em>) junto con el papel de Pull-Up / Pull-Down.</li>
+    </ol>
+
+    <h3>📅 Semana 2: Ruido, tolerancias, soluciones de diseño y cierre</h3>
+    <ol>
+      <li><strong>Análisis de ruido y tolerancias:</strong> Explica cómo el ruido y las tolerancias de los componentes pueden afectar un circuito y propón una solución de diseño (por ejemplo, capa de tierra, estabilización de señal o elección adecuada de componentes).</li>
+      <li><strong>Síntesis de cierre (6° a 8°):</strong> Redacta en tu bitácora un párrafo integrando qué aprendiste sobre fabricación/SMD y Gerber (6°), ciudad de cobre y vías (7°) y diseño EDA, soldadura y tolerancias (8°).</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>💡 ¿Qué descubriste?</strong> Materializar un sistema lógico en un diseño listo para fabricación exige coherencia entre el esquema, el archivo Gerber, el control de ruido/tolerancias y la seguridad en el montaje.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 De las placas cableadas a la estandarización en PCB</h2>
+    <p>
+      En las primeras décadas de la electrónica digital, los circuitos se armaban cableando a mano decenas o cientos de conexiones entre zócalos y paneles. Cada conexión añadía peso, complejidad y riesgo de fallos por cables sueltos o interferencias.
+    </p>
+    <p>
+      La evolución hacia las placas de circuito impreso, los archivos Gerber estandarizados y los componentes SMD permitió miniaturizar los sistemas y reproducir diseños con mayor consistencia.
+    </p>
+    <span class="fuente">Fuente: Historia del diseño electrónico y fabricación de circuitos impresos.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: Geometría de pistas y control de interferencias.</strong>
+      En el trazado de pistas de una PCB, los ingenieros cuidan el ancho de las pistas, la separación entre conductores y las transiciones suaves o en 45° en líneas sensibles para mantener la integridad de la señal y reducir el acoplamiento no deseado.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de Síntesis de la PCB (Grado 9°). Mientras tanto, repasa los esquemas de la placa y las leyes lógicas de esta página.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Cierre del Periodo</span>
+      <h3>Síntesis de la PCB: de la protoboard a la placa real</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> (ideal para escuchar en familia o con compañeros) y repasa:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧩</span><span><strong>De 6° a 8°:</strong> fabricación SMD, archivo Gerber, ciudad de cobre, vías y diseño EDA.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>Lógica y señal:</strong> tautología, contradicción, De Morgan, Pull-Up/Pull-Down y capas de tierra.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>Criterio sistémico:</strong> tolerancias, ruido, soldadura SMD y seguridad en el taller.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: del hardware y las reglas lógicas a los sistemas inteligentes.</strong>
+      Los sistemas de Inteligencia Artificial se apoyan en hardware especializado, como las <strong>GPUs</strong> (por ejemplo, las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> (Unidades de Procesamiento Tensorial de Google), montado sobre placas y arquitecturas lógicas diseñadas con precisión. Comprender cómo se estructuran las señales, las capas de tierra, las tolerancias y las leyes lógicas ayuda a dimensionar la relación entre el hardware físico y el cómputo moderno.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿cómo influyen el ruido, las tolerancias y el diseño de las placas en la confiabilidad del hardware (GPUs y TPUs) que sostiene los sistemas de Inteligencia Artificial?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: balance de lo aprendido en el periodo</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>Capa de tierra y Gerber:</strong> ¿Qué es una capa de tierra en una PCB y cómo se genera un archivo Gerber en el aplicativo?</li>
+      <li><strong>Señal digital y lógica:</strong> ¿Cómo ayudan las resistencias Pull-Up/Pull-Down y las reglas de tautología, contradicción y De Morgan (<em>(A · B)' = Ā + B̄</em>) al analizar un circuito?</li>
+      <li><strong>Ruido, tolerancias y hardware de IA:</strong> ¿Qué impacto tienen el ruido y las tolerancias, y cómo se relacionan las PCBs, GPUs y TPUs con la Inteligencia Artificial?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubrí hoy?</li>
+      <li>¿Qué me costó más?</li>
+      <li>¿Para qué me sirve lo que aprendí hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades de cierre y audio-guías pensadas para escucharse en familia o con amigos de manera formativa, sin certificación ni tarea obligatoria. No se requiere firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN ENTRE MIRADAS / OTROS GRADOS -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9" style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🌐 Completaste la síntesis sistémica de grado 9°.</strong> Explora las lecciones de los otros grados en esta sexta entrega:</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <!-- LÍNEA DE TIEMPO DEL PERIODO (GRADO 9°) -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 9°</h2>
+    <p>Recorre todas las lecciones vistas en grado 9° durante este periodo para repasar o conectar conceptos:</p>
+    <ol style="line-height: 1.7;">
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado9.html">Fundamentos de electricidad y lectura de circuitos (Grado 9°)</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado9.html">Interruptores, pulsadores y control lógico inicial (Grado 9°)</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado9.html">Compuertas lógicas básicas: NOT, AND, OR y XOR (Grado 9°)</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado9.html">Estabilidad de señal: resistencias Pull-Up y Pull-Down (Grado 9°)</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado9.html">Propiedad del Inverso (Complemento): señales opuestas y consistencia (Grado 9°)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">Síntesis de la PCB: de la protoboard a la placa real (Grado 9°)</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

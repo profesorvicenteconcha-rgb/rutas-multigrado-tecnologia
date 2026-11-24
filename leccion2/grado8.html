@@ -168,7 +168,7 @@
     <p>
       El valor exacto de 150 Ω no siempre se encuentra en las tiendas. Los
       fabricantes producen resistencias en valores específicos. Como no queremos
-      exceder la corriente, <strong>elegimos el siguiente valor mayor</strong>:
+      exceder la corriente, <strong>Si el valor calculado no está disponible, elige el siguiente valor mayor. Para nuestro caso, 150 Ω es un valor comercial estándar, pero si no lo encuentras, 220 Ω o 330 Ω te servirán perfectamente</strong>:
     </p>
     <ul>
       <li><strong>150 Ω</strong> (ideal, si lo encuentras)</li>
@@ -299,12 +299,13 @@
     </ol>
 
     <div class="highlight-box" style="border-left-color: var(--c-g8); background: #e8f5e9;">
-      <p>
-        <strong>💡 ¿Sabías que…?</strong> Los chips que entrenan modelos de
-        inteligencia artificial contienen miles de millones de
-        <strong>transistores</strong> pequeños interruptores microscópicos que se encienden y apagan millones de veces por segundo. Cada uno disipa una cantidad minúscula de calor, pero sumados son millones los que trabajan a la vez. Controlar ese calor es uno de los mayores desafíos de la industria.
-      </p>
-    </div>
+    <p>
+      <strong>💡 Puente hacia la IA:</strong> así como el LED tiene una hoja de
+      datos con su corriente máxima, los chips que entrenan modelos de IA
+      tienen un límite de potencia. Controlar ese calor es uno de los mayores
+      desafíos de la industria.
+    </p>
+  </div>
   </section>
 
   <!-- Taller del lápiz -->
@@ -660,9 +661,38 @@
     <p style="text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-top: 0.85rem; font-style: italic;">
       💡 Ten tu calculadora o tu cuaderno a mano: hay cuentas que querrás hacer tú mismo.
     </p>
+  </section>   <!-- fin del podcast -->
 
-  </section>
-
+  <!-- ============================================================
+       CONEXIÓN CON LA IA — Grado 8° (L2)
+       Ubicación: último bloque de contenido, entre el podcast y el
+       cierre metacognitivo.
+       Nota: L2 8° NO carga MathJax. Usar texto plano para fórmulas
+       (P = V × I, no $P = V \times I$).
+       ============================================================ -->
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #e8f5e9;">
+    <p>
+      <strong>🧠 Conexión con la IA: la hoja de datos de un chip de IA.</strong>
+      Un LED tiene una <strong>hoja de datos</strong> (en inglés,
+      <em>datasheet</em>) con su corriente máxima y su potencia máxima. Los
+      chips que entrenan modelos de IA también tienen un límite: se llama
+      <strong>TDP</strong> (potencia máxima que debe evacuarse). Un chip de IA
+      puede disipar <strong>cientos de vatios</strong> de calor. Por eso los
+      centros de datos necesitan refrigeración industrial: no es un lujo, es
+      el mismo principio de la hoja de datos del LED, pero a escala gigante.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un chip de IA disipa 300 W y una
+      resistencia típica disipa 0,25 W, ¿cuántas resistencias harían falta
+      para igualar el calor de un solo chip? ¿Qué te dice eso sobre la
+      refrigeración de un centro de datos?
+    </p>
+  </div>
+  <!-- Advertencia para el docente: no decir "el chip es una resistencia
+       gigante". Decir "el chip tiene un límite de potencia, como la hoja de
+       datos del LED". El chip no es una resistencia; su calor viene de
+       millones de conmutaciones, no de una sola resistencia. -->
+  
   <!-- Cierre metacognitivo -->
   <section class="cierre-metacognitivo">
     <h3>🧠 Cierre: números concretos</h3>

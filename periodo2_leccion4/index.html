@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="El laboratorio de lógica — Seis miradas sobre compuertas lógicas, tablas de verdad, NAND universal, propiedades del Álgebra de Boole y conexión con la IA." />
+  <title>El laboratorio de lógica — Seis Miradas</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal" aria-label="Portal de la lección El laboratorio de lógica">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura en voz alta" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura en voz alta" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+    </div>
+  </nav>
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">🧠 El laboratorio de lógica</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <section class="panel-bienvenida" aria-label="Introducción a las compuertas lógicas y la inteligencia artificial">
+    <h2>🧠 Seis miradas, un mismo pensamiento</h2>
+    <p>
+      Hasta ahora, hemos usado interruptores para prender y apagar luces. Pero, ¿qué pasa si combinamos varios interruptores? De repente, el circuito puede tomar <strong>decisiones lógicas</strong>: "enciende solo si se cumplen dos condiciones" o "enciende si se cumple al menos una". Esta es la base de la electrónica digital.
+    </p>
+    <div class="highlight-box box-g6" style="color: #1e293b;">
+      <p style="color: #1e293b; margin: 0;">
+        <strong style="color: #0f172a;">💡 ¿Qué es una compuerta lógica?</strong> Es un circuito electrónico que toma una o varias señales de entrada (0 o 1) y produce una única salida (0 o 1) según una regla establecida.
+        Las cuatro compuertas básicas son: <strong style="color: #0f172a;">NOT</strong> (Negación), <strong style="color: #0f172a;">AND</strong> (Conjunción), <strong style="color: #0f172a;">OR</strong> (Disyunción) y <strong style="color: #0f172a;">XOR</strong> (O Exclusiva).
+      </p>
+    </div>
+    <p class="nav-intro" style="background: rgba(255,255,255,0.15); border-left-color: rgba(255,255,255,0.5); color: #fff; margin-top: 0.8rem;">
+      <strong>💡 Dato curioso:</strong> Los computadores modernos y la Inteligencia Artificial están construidos con millones de estas compuertas lógicas microscópicas ejecutándose millones de veces por segundo.
+    </p>
+    <p class="parrafo-destacado-panel">
+      <strong>🧠 ¿Y qué tiene que ver esto con la IA?</strong>
+      Antes de que existiera el "aprendizaje automático", la IA se construía con reglas lógicas (si pasa A Y pasa B, entonces haz C). Hoy en día, las redes neuronales siguen dependiendo de estas compuertas físicas para procesar los datos. ¡Estás tocando la base atómica del pensamiento artificial!
+    </p>
+  </section>
+
+  <!-- GLOSARIO DE ELECTRÓNICA -->
+  <section class="card slate" aria-label="Glosario de electrónica">
+    <h2>🔌 Glosario de electrónica: siglas y componentes</h2>
+    <p>
+      En esta ruta aparecerán algunas siglas y términos técnicos. No necesitas memorizarlos ahora, pero tenerlos a mano te ayudará a no detenerte cuando los encuentres.
+    </p>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th scope="col">Sigla / Término</th><th scope="col">Qué significa</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Compuerta lógica</strong></td>
+            <td>Circuito que toma una o varias entradas (0 o 1) y produce una salida según una regla fija.</td>
+          </tr>
+          <tr>
+            <td><strong>74xx</strong></td>
+            <td>Familia de chips lógicos que contienen compuertas (ej. 7400 o 74HC00 = NAND, 7408 = AND, 7432 = OR).</td>
+          </tr>
+          <tr>
+            <td><strong>NAND</strong></td>
+            <td>Compuerta universal (AND + NOT). Con ella se pueden construir otras funciones lógicas.</td>
+          </tr>
+          <tr>
+            <td><strong>XOR</strong></td>
+            <td>Compuerta "O Exclusiva". Su salida es 1 solo cuando las entradas son diferentes.</td>
+          </tr>
+          <tr>
+            <td><strong>Datasheet</strong></td>
+            <td>Hoja de datos de un chip. Muestra la distribución de pines y las compuertas que contiene.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TÉRMINOS DE IA -->
+  <section class="card slate" aria-label="Palabras clave de inteligencia artificial">
+    <h2>🤖 Palabras clave de la IA en esta lección</h2>
+    <p>
+      En las lecciones de esta ruta aparecerán algunas ideas del mundo de la Inteligencia Artificial. <strong>No son materia de examen</strong>, pero te ayudarán a entender mejor las conexiones entre la electrónica y la IA.
+    </p>
+    <ul>
+      <li>
+        <strong>Sistema Experto:</strong> Un programa de IA que toma decisiones usando reglas lógicas (si A Y B, entonces C). Fue la primera forma de IA.
+      </li>
+      <li>
+        <strong>Álgebra de Boole:</strong> El sistema matemático que describe las reglas de la lógica y que se aplica directamente en los circuitos digitales.
+      </li>
+      <li>
+        <strong>Deep Learning:</strong> El aprendizaje profundo. Una técnica de IA moderna que usa redes neuronales con muchas capas para aprender patrones complejos (como el problema de la XOR).
+      </li>
+    </ul>
+  </section>
+
+  <!-- LAS SEIS MIRADAS -->
+  <section class="card" aria-label="Resumen de las seis miradas por grado">
+    <h2>🎭 Las seis miradas: ¿por qué se llaman así?</h2>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th scope="col">Mirada</th><th scope="col">Se pregunta…</th><th scope="col">Enfoque de la lección</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--c-g6);">🔌 Curiosa</strong></td>
+            <td>¿Cómo puedo hacer que un circuito tome decisiones?</td>
+            <td>Grado 6° — lenguaje binario (0 y 1) y juego de misiones con pulsadores</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g7);">🚰 Comparativa</strong></td>
+            <td>¿En qué cambia exigir dos condiciones frente a tener dos opciones?</td>
+            <td>Grado 7° — analogías del agua, contraste serie vs. paralelo e intercambio de entradas</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g8);">🧱 Estructural</strong></td>
+            <td>¿Cómo puedo dibujar y formalizar estas reglas?</td>
+            <td>Grado 8° — tablas de verdad, simbología formal y montaje con chips 74xx</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g9);">🌐 Sistémica</strong></td>
+            <td>¿Cómo construir compuertas puenteando o combinando NAND?</td>
+            <td>Grado 9° — la NAND universal (NOT, AND, OR puenteando entradas), XOR y datasheet</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g10);">🧠 Analítica</strong></td>
+            <td>¿Cómo comprobar y comparar reglas matemáticas en un circuito?</td>
+            <td>Grado 10° — Álgebra de Boole, propiedades montadas en protoboard y sistemas expertos</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g11);">🔴 Experta</strong></td>
+            <td>¿Cómo se formaliza la lógica matemáticamente?</td>
+            <td>Grado 11° — trabajo con el Principio de Dualidad</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GRID DE TARJETAS -->
+  <section class="grid-portal" aria-label="Acceso a las lecciones por grado">
+
+    <!-- Grado 6° -->
+    <article class="card orange">
+      <span class="badge-grado" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+      <h3 class="titulo-tarjeta-ruta">🟠 El juego de las decisiones</h3>
+      <p class="descripcion-tarjeta-ruta">El interruptor rebelde (NOT), el acuerdo de dos (AND), el camino fácil (OR) y el celoso (XOR). ¡Convierte cables en un juego de lógica!</p>
+      <a href="grado6.html" class="btn-ingresar" style="background: var(--c-g6);">🚀 Explorar mirada curiosa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Grado 7° -->
+    <article class="card blue">
+      <span class="badge-grado" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+      <h3 class="titulo-tarjeta-ruta">🔵 Los caminos del agua</h3>
+      <p class="descripcion-tarjeta-ruta">Compara válvulas de desvío, compuertas en serie y tuberías paralelas prediciendo casos y probando qué pasa al intercambiar entradas.</p>
+      <a href="grado7.html" class="btn-ingresar" style="background: var(--c-g7);">🚀 Explorar mirada comparativa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Grado 8° -->
+    <article class="card purple">
+      <span class="badge-grado" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+      <h3 class="titulo-tarjeta-ruta">🟣 Las tablas de la verdad</h3>
+      <p class="descripcion-tarjeta-ruta">Descubre el patrón detrás de los circuitos. Aprende a leer las tablas de verdad para NOT, AND, OR y XOR y comprueba en protoboard.</p>
+      <a href="grado8.html" class="btn-ingresar" style="background: var(--c-g8);">🚀 Explorar mirada estructural</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Grado 9° -->
+    <article class="card" style="border-left-color: var(--c-g9);">
+      <span class="badge-grado" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+      <h3 class="titulo-tarjeta-ruta">🌐 El laboratorio de lógica</h3>
+      <p class="descripcion-tarjeta-ruta">La compuerta universal (NOT, AND y OR puenteando o combinando NAND) y el juez de coherencia (XOR) con lectura de hojas de datos.</p>
+      <a href="grado9.html" class="btn-ingresar" style="background: var(--c-g9);">🚀 Explorar mirada sistémica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado9.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado9.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado9.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Grado 10° -->
+    <article class="card green">
+      <span class="badge-grado" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+      <h3 class="titulo-tarjeta-ruta">🟢 El nacimiento del pensamiento digital</h3>
+      <p class="descripcion-tarjeta-ruta">Del Álgebra de Boole y el montaje de sus propiedades en protoboard a los sistemas expertos y la IA actual.</p>
+      <a href="grado10.html" class="btn-ingresar" style="background: var(--c-g10);">🚀 Explorar mirada analítica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+
+    <!-- Grado 11° -->
+    <article class="card" style="border-left-color: var(--c-g11);">
+      <span class="badge-grado" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+      <h3 class="titulo-tarjeta-ruta">🔴 El Principio de Dualidad</h3>
+      <p class="descripcion-tarjeta-ruta">La lógica se formaliza con el Principio de Dualidad y el análisis de expresiones booleanas.</p>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-ingresar" style="background: var(--c-g11);">🚀 Ir a la lección de Grado 11°</a>
+      <div class="recursos-descarga">
+        <a href="../periodo2_leccion3/pdf/grado11.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="../periodo2_leccion3/audio/grado11.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="../periodo2_leccion3/img/infografia_grado11.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- TALLER COMPARTIDO: EL JUEGO DE LAS DECISIONES EN PAPEL -->
+  <section class="taller-electroscopio" aria-label="Taller compartido en familia">
+    <h2>🎲 Taller Compartido: El juego de las decisiones (para hacer en familia)</h2>
+    <p>
+      Este taller está diseñado para que <strong>cualquier persona</strong> pueda acompañar a un estudiante. No necesitas chips, ni protoboard, ni conocimientos de electrónica. Solo necesitas papel, lápiz y ganas de jugar.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 ¿Qué necesitas?</strong> 4 tarjetas de papel (o cartulina). En dos de ellas escribe "SÍ" y en las otras dos escribe "NO". Si no tienes tarjetas, puedes usar dos monedas (cara = SÍ, sello = NO) o simplemente levantar los dedos (pulgar arriba = SÍ, pulgar abajo = NO).
+      </p>
+    </div>
+
+    <h3>🛠️ Procedimiento (paso a paso)</h3>
+    <ol>
+      <li>
+        <strong>Empieza con dos situaciones:</strong> Piensa en dos cosas que deben pasar para que puedas hacer algo. Por ejemplo: "Para ir al parque necesito que <strong>no llueva</strong> (situación A) Y que <strong>haya terminado la tarea</strong> (situación B)".
+        <br>Toma dos tarjetas: una para la situación A y otra para la situación B. Prueba los cuatro casos posibles:
+        <ul>
+          <li>Caso 1: A = SÍ, B = SÍ → ¿Puedo ir al parque?</li>
+          <li>Caso 2: A = SÍ, B = NO → ¿Puedo ir al parque?</li>
+          <li>Caso 3: A = NO, B = SÍ → ¿Puedo ir al parque?</li>
+          <li>Caso 4: A = NO, B = NO → ¿Puedo ir al parque?</li>
+        </ul>
+        La regla es <strong>AND (Y)</strong>: solo si ambas situaciones son SÍ, la respuesta es SÍ. Si una falla, no puedes ir.
+      </li>
+      <li>
+        <strong>Cambia la regla a OR (O):</strong> Ahora piensa en algo que puedas hacer si se cumple <strong>al menos una</strong> de las dos situaciones. Por ejemplo: "Puedo comer helado si <strong>tengo dinero</strong> (situación A) O si <strong>es mi cumpleaños</strong> (situación B)".
+        <br>Vuelve a probar los cuatro casos. ¿En cuáles puedes comer helado?
+      </li>
+      <li>
+        <strong>Prueba con tres situaciones:</strong> Agrega una tercera situación. Por ejemplo: "Puedo ver televisión si <strong>terminé la tarea</strong> (A) Y <strong>no hay visitas</strong> (B), O si <strong>es fin de semana</strong> (C)".
+        <br>Ahora los casos posibles son más: 8 en total. ¿Puedes probarlos todos? ¿Cuáles son?
+        <br>¿Qué pasa si agregas una cuarta situación? ¿Cuántos casos habrá?
+      </li>
+      <li>
+        <strong>Reflexión:</strong> ¿Qué regla (AND u OR) te resultó más fácil de entender? ¿Por qué? ¿Qué pasa cuando hay muchas situaciones (3, 4, 5...)? ¿Es fácil probar todos los casos a mano? ¿Cómo crees que una IA maneja millones de situaciones sin perder la cabeza?
+      </li>
+    </ol>
+
+    <div class="highlight-box box-g7" style="margin-top: 1.5rem;">
+      <p>
+        <strong>🧠 Conexión con la IA:</strong> Este juego es la base de cómo una IA toma decisiones. Combina datos de entrada (tarjetas) usando reglas lógicas (AND, OR, NOT) para producir una respuesta. Si una IA tiene millones de tarjetas, puede tomar decisiones muy complejas. ¡Acabas de jugar a ser una compuerta lógica!
+      </p>
+      <p style="margin-top: 0.6rem;">
+        <strong>Pregunta:</strong> ¿Qué pasaría si tuvieras que tomar una decisión con 10 situaciones diferentes? ¿Crees que podrías probarlas todas a mano? ¿Cómo crees que lo hace una IA?
+      </p>
+    </div>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> No necesitas electricidad para este taller. Si decides montar un circuito después, usa solo pilas de 3V o 5V.</p>
+    </div>
+  </section>
+
+  <!-- ORIENTACIÓN PARA PADRES -->
+  <section class="info-familia" aria-label="Orientación para padres y cuidadores">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. La idea no es controlar, sino compartir. Pídale a su hijo/a que le explique cómo funciona una compuerta lógica usando el ejemplo del juego de las tarjetas. No se requiere su firma.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

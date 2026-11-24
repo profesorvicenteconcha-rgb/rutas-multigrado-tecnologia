@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La receta del robot — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🔵 La receta del robot</h1>
+    <div class="sub">Algoritmos y programación con micro:bit</div>
+  </header>
+
+  <section class="card blue">
+    <h2>🍳 Un algoritmo es como una receta</h2>
+    <p>
+      Para hacer un sándwich, necesitas una receta: pasos ordenados que llevan a un resultado. Si cambias el orden (por ejemplo, untar la mantequilla antes de abrir el pan), el resultado no es el mismo.
+    </p>
+    <p>
+      Un <strong>algoritmo</strong> es exactamente eso: una secuencia de pasos ordenados para resolver un problema o realizar una tarea. En la micro:bit, los algoritmos se escriben como <strong>programas</strong>.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p>
+        <strong>💡 Idea clave:</strong> La micro:bit no "piensa" por sí sola. Solo sigue las instrucciones que tú le das, paso a paso.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧩 Los ingredientes del programa</h2>
+    <p>
+      Así como una receta tiene ingredientes (pan, queso, tomate), un programa tiene sus propios "ingredientes":
+    </p>
+    <ul>
+      <li><strong>Entradas:</strong> lo que la máquina recibe (presionar un botón, leer un sensor).</li>
+      <li><strong>Procesos:</strong> lo que la máquina hace con esas entradas (sumar, comparar, decidir).</li>
+      <li><strong>Salidas:</strong> lo que la máquina muestra o hace (encender un LED, mover un motor).</li>
+    </ul>
+    <p>
+      En MakeCode, cada uno de estos ingredientes tiene sus bloques. Por ejemplo, el bloque <code>al presionar el botón A</code> es una entrada; el bloque <code>mostrar ícono</code> es una salida.
+    </p>
+  </section>
+
+  <section class="card slate">
+    <h2>🔄 Tomando decisiones: el bloque "si... entonces..."</h2>
+    <p>
+      Una de las cosas más poderosas que puede hacer un programa es <strong>tomar decisiones</strong>. En MakeCode, eso se logra con el bloque <code>si... entonces...</code>.
+    </p>
+    <p>
+      Por ejemplo: "si el botón A está presionado, entonces muestra una cara feliz". Ese es un algoritmo con una decisión.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/makecode_condicional.png" target="_blank" rel="noopener">
+        <img src="img/makecode_condicional.png" alt="Bloque de condicional en MakeCode" />
+      </a>
+      <figcaption>
+        Fig. 1: El bloque condicional. Permite que el programa tome decisiones.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: La receta de la micro:bit</h2>
+    <p>Vas a crear un programa con una decisión: si presionas el botón A, la micro:bit muestra una cara feliz; si no, muestra una cara triste.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador (para MakeCode).</li>
+      <li>Micro:bit (opcional; el simulador funciona igual).</li>
+      <li>Cable USB (si usas la micro:bit física).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre MakeCode en el navegador.</li>
+      <li>Arrastra el bloque <code>si... entonces...</code> dentro del bloque <code>para siempre</code>.</li>
+      <li>En la condición, coloca el bloque <code>botón A presionado</code>.</li>
+      <li>Dentro del "entonces", coloca el bloque <code>mostrar ícono (cara feliz)</code>.</li>
+      <li>En el "sino", coloca el bloque <code>mostrar ícono (cara triste)</code>.</li>
+      <li>Ejecuta el programa y prueba presionando el botón A.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de escribir un programa que toma decisiones. En el futuro, esas decisiones podrán basarse en datos de sensores y modelos de IA. ¡Ese es el primer paso!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la micro:bit física, manipúlala con cuidado.</p>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 La receta que se volvió máquina</h2>
+    <p>
+      En 1843, Ada Lovelace escribió el primer algoritmo para una máquina (la máquina analítica de Charles Babbage). Aunque la máquina nunca se construyó, su idea fue revolucionaria: una máquina podía seguir instrucciones para resolver problemas. Hoy, ese mismo principio se usa en la micro:bit y en todos los computadores del mundo.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la computación.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g7); background: #eaf4f8; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de los algoritmos y la micro:bit. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>La receta del robot</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🍳</span><span><strong>La receta:</strong> cómo un algoritmo se parece a una receta de cocina.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔄</span><span><strong>Las decisiones:</strong> cómo el bloque "si... entonces..." permite que el programa elija.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">👩‍💻</span><span><strong>Ada Lovelace:</strong> la primera programadora de la historia.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado7.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: comparando algoritmos</h3>
+    <ul>
+      <li>¿En qué se parece un algoritmo a una receta de cocina?</li>
+      <li>¿Cómo se usa el bloque "si... entonces..." en MakeCode?</li>
+      <li>¿Qué pasaría si no usaras el bloque "para siempre"?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #eaf4f8; border-left: 4px solid var(--c-g7); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🔵 Escribiste tu primera receta para una máquina.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

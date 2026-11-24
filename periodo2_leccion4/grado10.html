@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El nacimiento del pensamiento digital — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 El nacimiento del pensamiento digital</h1>
+    <div class="sub">Álgebra de Boole, propiedades y sistemas expertos</div>
+  </header>
+  
+  <section class="card green">
+    <h2>📐 De los interruptores a las matemáticas: El Álgebra de Boole</h2>
+    <p>
+      En el siglo XIX, el matemático George Boole demostró algo revolucionario:
+      que el razonamiento humano y la lógica podían expresarse con solo dos
+      valores: Verdadero (1) y Falso (0).
+    </p>
+    <p>
+      Sin embargo, no fue hasta el siglo XX que los ingenieros tuvieron un
+      momento "¡Eureka!": se dieron cuenta de que los interruptores eléctricos
+      (encendido/apagado) encajaban perfectamente en esa lógica matemática.
+    </p>
+    <p>
+      A estas combinaciones de interruptores se les conoce como <strong>Compuertas
+      Lógicas</strong>, y son los ladrillos fundamentales del Álgebra de Boole:
+    </p>
+
+    <ul>
+      <li>
+        <strong>NOT (Inversión):</strong> Representa la negación. Invierte el
+        valor de entrada.<br>
+        Fórmula: <strong>Y = <span style="text-decoration: overline;">A</span></strong>
+      </li>
+      <li>
+        <strong>AND (Conjunción):</strong> Representa la multiplicación lógica.
+        La salida es 1 solo si todas las entradas son 1.<br>
+        Fórmula: <strong>Y = A &middot; B</strong>
+      </li>
+      <li>
+        <strong>OR (Disyunción):</strong> Representa la suma lógica. La salida es
+        1 si al menos una entrada es 1.<br>
+        Fórmula: <strong>Y = A + B</strong>
+      </li>
+      <li>
+        <strong>XOR (O Exclusiva):</strong> Representa la diferencia lógica. La
+        salida es 1 solo si las entradas son diferentes entre sí (una es 1 y la
+        otra es 0).<br>
+        Fórmula: <strong>Y = A &oplus; B</strong>
+      </li>
+    </ul>
+
+    <h3>⚖️ Propiedades del Álgebra de Boole en los circuitos</h3>
+    <p>
+      En el Álgebra de Boole, cada igualdad representa dos formas distintas de conectar compuertas que producen el mismo resultado. Conocer y probar estas cuatro propiedades te permite verificar equivalencias y ahorrar compuertas cuando diseñas un circuito:
+    </p>
+    <ul>
+      <li>
+        <strong>1. Propiedad del Neutro (Ley de Identidad):</strong> conectar una entrada fija a Tierra (0) en una OR o a V<sub>cc</sub> (1) en una AND conserva intacta la señal original (<em>A + 0 = A</em> y <em>A · 1 = A</em>). <em>Ejemplo:</em> dejar una entrada de habilitación fija en 1 en una AND permite que la señal <em>A</em> controle el paso libremente sin alterarse.
+      </li>
+      <li>
+        <strong>2. Propiedad Conmutativa:</strong> el orden en que conectas las entradas A y B no cambia la salida (<em>A + B = B + A</em> y <em>A · B = B · A</em>). <em>Ejemplo:</em> intercambiar los cables de dos sensores <em>A</em> y <em>B</em> en una AND u OR no altera la condición de activación.
+      </li>
+      <li>
+        <strong>3. Propiedad Asociativa:</strong> cuando tienes tres entradas (A, B y C) con compuertas del mismo tipo, puedes agrupar primero B y C o primero A y B sin alterar el resultado (<em>A + (B + C) = (A + B) + C</em> y <em>A · (B · C) = (A · B) · C</em>). <em>Ejemplo:</em> evaluar primero dos sensores y luego el tercero en cascada produce la misma salida final sin importar el agrupamiento.
+      </li>
+      <li>
+        <strong>4. Propiedad Distributiva:</strong> permite distribuir o factorizar combinaciones entre compuertas AND y OR, logrando el mismo comportamiento con menos compuertas (<em>A · (B + C) = (A · B) + (A · C)</em> y <em>A + (B · C) = (A + B) · (A + C)</em>). <em>Ejemplo:</em> factorizar <em>A · B + A · C</em> como <em>A · (B + C)</em> reduce la cantidad de compuertas necesarias para implementar la misma regla lógica.
+      </li>
+    </ul>
+
+    <div class="figura-doble">
+      <figure>
+        <a href="img/propiedad_neutro.png" target="_blank" rel="noopener">
+          <img src="img/propiedad_neutro.png" alt="Diagramas de la Propiedad del Neutro: A + 0 = A y A · 1 = A" />
+        </a>
+        <figcaption>Fig. 1: Propiedad del Neutro (Identidad). <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+      <figure>
+        <a href="img/propiedad_conmutativa.png" target="_blank" rel="noopener">
+          <img src="img/propiedad_conmutativa.png" alt="Diagramas de la Propiedad Conmutativa para OR y AND" />
+        </a>
+        <figcaption>Fig. 2: Propiedad Conmutativa. <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/propiedad_asociativa.png" target="_blank" rel="noopener">
+        <img src="img/propiedad_asociativa.png" alt="Diagramas de la Propiedad Asociativa con compuertas OR y AND de tres entradas" />
+      </a>
+      <figcaption>Fig. 3: Propiedad Asociativa en cascadas de compuertas OR y AND. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <p>
+      En el Álgebra de Boole, tanto la multiplicación (<strong>·</strong>, compuerta AND) como la suma (<strong>+</strong>, compuerta OR) distribuyen sobre la otra operación. En la siguiente figura, arriba se muestra <strong>·</strong> sobre <strong>+</strong> (<em>A · (B + C) = (A · B) + (A · C)</em>) y abajo <strong>+</strong> sobre <strong>·</strong> (<em>A + (B · C) = (A + B) · (A + C)</em>), ambos con <strong>A</strong> aplicado desde la izquierda en las expresiones mostradas.
+    </p>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/propiedad_distributiva_izq_y_der.png" target="_blank" rel="noopener">
+        <img src="img/propiedad_distributiva_izq_y_der.png" alt="Propiedad Distributiva: A · (B + C) = (A · B) + (A · C) arriba y A + (B · C) = (A + B) · (A + C) abajo" />
+      </a>
+      <figcaption>Fig. 4: Propiedad Distributiva de · sobre + (arriba) y de + sobre · (abajo). Cada circuito de la izquierda usa 2 compuertas y su equivalente de la derecha usa 3. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <!-- CIERRE / CONCLUSIÓN DE LA TARJETA -->
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
+      <p>
+        <strong>📌 Para concluir:</strong> las compuertas y las propiedades del Álgebra de Boole permiten expresar reglas de decisión con precisión y lograr la misma función usando menos componentes.
+      </p>
+      <p>
+        <strong>❓ Pregunta para tu bitácora:</strong> si un circuito tiene varias compuertas seguidas del mismo tipo, ¿cuándo conviene reorganizarlas o factorizarlas antes de armarlo en la protoboard?
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔬 Análisis Físico de las Compuertas</h2>
+    <p>
+      Los circuitos con interruptores (como los que se ven en los esquemas) son la representación física de estas ideas matemáticas. Una compuerta AND no es más que dos interruptores en serie. Una compuerta OR, dos en paralelo. La matemática de Boole describe exactamente lo que esos cables hacen.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_and_serie.png" target="_blank" rel="noopener">
+        <img src="img/circuito_and_serie.png" alt="Esquema del circuito AND" />
+      </a>
+      <figcaption>Fig. 5: La compuerta AND física. Su comportamiento determina que la salida es verdadera solo si ambas entradas lo son. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <p>
+      Hoy en día, estas compuertas no se hacen con interruptores mecánicos, sino con <strong>transistores</strong>. Un chip lógico (como el 74HC00) contiene 4 compuertas NAND microscópicas en un espacio de 5 milímetros.
+    </p>
+
+    <h3>🏗️ La compuerta universal: NAND</h3>
+    <p>
+      Existe una compuerta especial llamada <strong>NAND</strong> (que es un AND seguido de un NOT). Lo sorprendente es que <strong>con solo compuertas NAND se pueden construir todas las demás</strong> (AND, OR, NOT, XOR). Por eso, los chips de los procesadores están hechos casi en su totalidad de compuertas NAND microscópicas. ¡Es el "ladrillo atómico" de la IA!
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/compuertas_negadas.png" target="_blank" rel="noopener">
+        <img src="img/compuertas_negadas.png" alt="Símbolos de las compuertas negadas NAND, NOR y XNOR en estilo americano y europeo" />
+      </a>
+      <figcaption>
+        Fig. 6: Las compuertas negadas. Observa el círculo en la salida (estilo americano) o en el rectángulo (estilo europeo). Ese círculo significa "inversión" (NOT). Así, un AND con un círculo se convierte en NAND, y un XOR con un círculo se convierte en XNOR.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box box-g8">
+      <p>
+        <strong>💡 ¿Qué es la XNOR?</strong> Es la compuerta "O Exclusiva Negada". Su salida es 1 solo cuando las entradas son <em>iguales</em> (0-0 o 1-1). Es el opuesto exacto de la XOR. Se usa en sistemas de comparación: si dos señales son iguales, la XNOR lo confirma.
+      </p>
+    </div>
+
+    <div class="highlight-box box-g7" style="margin-top: 1rem;">
+      <p>
+        <strong>🔌 ¿Y el Buffer?</strong> Existe un componente llamado <em>Buffer</em> (o seguidor) que no toma decisiones: su salida es idéntica a su entrada (si entra 1, sale 1). Se construye con una doble negación (NOT + NOT) y su símbolo es un triángulo <strong>sin</strong> el círculo de negación. Su función no es lógica, sino <strong>fortalecer la señal</strong> cuando debe viajar por cables largos. ¡Es el "amplificador" de la electrónica digital!
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🧠 La jerarquía del pensamiento artificial</h2>
+    <p>
+      ¿Cómo llegamos de un simple interruptor a una IA que escribe textos? La respuesta está en la <strong>abstracción</strong>:
+    </p>
+    <ol>
+      <li><strong>Física:</strong> Transistores que dejan pasar o no corriente (0 o 1).</li>
+      <li><strong>Lógica:</strong> Compuertas AND, OR, NOT que combinan esos 0 y 1.</li>
+      <li><strong>Hardware (Procesadores):</strong> Millones de compuertas conectadas para hacer sumas, restas y memoria.</li>
+      <li><strong>Software:</strong> Código (Python, C++) que le dice al hardware qué hacer.</li>
+      <li><strong>IA:</strong> Redes neuronales (software) ejecutándose sobre el hardware, usando la lógica para calcular probabilidades y matrices.</li>
+    </ol>
+    <p>
+      Aunque las IAs modernas "aprenden" (no son reglas fijas como los Sistemas Expertos), en el fondo, en el nivel más bajo del chip, <strong>todo sigue siendo un flujo de 1s y 0s pasando por compuertas lógicas</strong>.
+    </p>
+
+    <div class="highlight-box box-g8">
+      <p>
+        <strong>🧩 El problema histórico de la XOR:</strong> En 1969, los matemáticos Minsky y Papert demostraron que una sola neurona artificial (el Perceptrón) <strong>no podía resolver la compuerta XOR</strong>. Esto provocó la primera gran "crisis de la IA". Años después, se descubrió que agregando una <strong>capa oculta</strong> de neuronas, la XOR sí se podía resolver. Ese descubrimiento fue el nacimiento de las redes neuronales profundas (Deep Learning) que usamos hoy.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🚗 Aplicación real: El juez de coherencia (Los frenos)</h2>
+    <p>
+      La compuerta XOR es mucho más que un ejercicio académico. En la industria automotriz y la robótica, se usa como un <strong>"juez de coherencia"</strong>: un sistema que vigila que dos señales independientes digan exactamente lo mismo. Si hay una discrepancia (una dice 0 y la otra 1), la XOR enciende una alarma.
+    </p>
+
+    <h3>🛑 El detector de fallas en los frenos (Drive-by-Wire)</h3>
+    <p>
+      En los vehículos modernos, el pedal del freno no está conectado a un cable metálico, sino a <strong>dos sensores electrónicos independientes</strong> (Sensor A y Sensor B). En condiciones normales, ambos sensores deben marcar lo mismo:
+    </p>
+    <ul>
+      <li>Pedal suelto: A = 0, B = 0.</li>
+      <li>Pedal presionado: A = 1, B = 1.</li>
+    </ul>
+    <p>
+      Para vigilar que todo marche bien, una compuerta XOR monitorea las señales de ambos sensores:
+    </p>
+
+    <div class="tabla-scroll">
+      <table style="max-width: 600px; margin: 20px auto;">
+        <thead>
+          <tr><th>Sensor A</th><th>Sensor B</th><th>Salida XOR</th><th>Estado del Sistema</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td><strong>0</strong></td><td>Normal (Pedal suelto)</td></tr>
+          <tr><td>0</td><td>1</td><td><strong>1</strong></td><td style="color: #dc2626; font-weight: bold;">¡ALERTA! Discrepancia detectada</td></tr>
+          <tr><td>1</td><td>0</td><td><strong>1</strong></td><td style="color: #dc2626; font-weight: bold;">¡ALERTA! Discrepancia detectada</td></tr>
+          <tr><td>1</td><td>1</td><td><strong>0</strong></td><td>Normal (Pedal presionado)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Cuando la salida de la XOR es 1, significa que los sensores se contradicen. En ese instante, la computadora del auto activa el testigo de falla (<em>Check Engine</em>) y entra en un <strong>modo de emergencia seguro</strong> (Failsafe), garantizando la frenada antes de que ocurra un accidente. La XOR no frena el auto directamente, pero es la que <em>avisa</em> que algo está mal para que el sistema de seguridad actúe.
+    </p>
+
+    <div class="highlight-box box-g8" style="margin-top: 1rem;">
+      <p>
+        <strong>💡 Lección clave:</strong> La compuerta XOR es el "juez de coherencia" de la electrónica. No le importa si los sensores marcan 0 o 1; lo único que le importa es que ambos digan la misma verdad. Si hay una contradicción, la XOR enciende la alarma. Por eso es fundamental en sistemas donde la vida humana depende de la precisión (frenos, aviones, marcapasos).
+      </p>
+    </div>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Montaje de propiedades booleanas y sistema experto</h2>
+    <p>Vas a comprobar en la protoboard cómo funcionan las propiedades del Álgebra de Boole comparando montajes equivalentes, y luego armarás el sistema de alarma del laboratorio. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard, cables de conexión y fuente regulada de 5V (o cable USB de 5V).</li>
+      <li>Tres pulsadores (o un DIP switch de 4 posiciones) para las entradas <strong>A</strong>, <strong>B</strong> y <strong>C</strong>.</li>
+      <li>Tres resistencias de 10kΩ (para Pull-Down en cada entrada A, B y C).</li>
+      <li>Dos LEDs (uno verde y uno azul o rojo) con sus resistencias de 330Ω para comparar salidas simultáneamente.</li>
+      <li><strong>Chips lógicos:</strong> un chip <strong>74HC08</strong> (4 compuertas AND) y un chip <strong>74HC32</strong> (4 compuertas OR).</li>
+    </ul>
+
+    <div class="nota-seguridad" style="margin-top: 1.5rem;">
+      <p><strong>⚠️ Seguridad:</strong></p>
+      <ul>
+        <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas de las resistencias o LEDs, usa gafas de seguridad.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> fuentes de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V).</li>
+        <li><strong>Polaridad de los chips:</strong> Ubica cada integrado cruzando el canal central de la protoboard (como muestra la Fig. 7) y verifica la muesca antes de conectar el pin 14 a VCC (+5V) y el pin 7 a GND (Tierra).</li>
+        <li><strong>Supervisión:</strong> El manejo de la energía y de los componentes se realizará siempre bajo la supervisión directa del docente.</li>
+      </ul>
+      <p class="version-footer">
+        <em>Estas normas se alinean con la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia) y la Resolución 0312 de 2019 (Estándares Mínimos de Seguridad y Salud en el Trabajo).</em>
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/tinkercad_orientaciones.png" target="_blank" rel="noopener">
+        <img src="img/tinkercad_orientaciones.png" alt="Orientación correcta de un chip DIP-14 cruzando el canal central de la protoboard en posición vertical y horizontal" />
+      </a>
+      <figcaption>Fig. 7: Ubicación correcta de un chip de 14 pines cruzando la canaleta central de la protoboard. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>📅 Semana 1: comprobación experimental de Neutro, Conmutativa y Asociativa</h3>
+    <ol>
+      <li><strong>Prepara las entradas:</strong> monta las tres entradas <strong>A</strong>, <strong>B</strong> y <strong>C</strong> con pulsadores (o DIP switch) y sus resistencias Pull-Down de 10kΩ a Tierra. Alimenta el <code>74HC08</code> y el <code>74HC32</code> (Pin 14 a +5V, Pin 7 a Tierra).</li>
+      <li><strong>Propiedad del Neutro (Fig. 1):</strong> conecta la entrada A y un cable fijo a Tierra (0) en una compuerta OR del <code>74HC32</code>; luego conecta A y un cable fijo a V<sub>cc</sub> (1) en una compuerta AND del <code>74HC08</code>. Comprueba que en ambos casos el LED copia exactamente el estado de A.</li>
+      <li><strong>Propiedad Conmutativa (Fig. 2):</strong> usa dos compuertas del mismo chip: en la primera conecta <code>A</code> y <code>B</code>; en la segunda conecta <code>B</code> y <code>A</code>. Lleva cada salida a un LED distinto y verifica que ambos LEDs encienden en los mismos casos.</li>
+      <li><strong>Propiedad Asociativa (Fig. 3):</strong> arma <code>A + (B + C)</code> usando dos compuertas OR del <code>74HC32</code> (salida al LED 1) y <code>(A + B) + C</code> usando las otras dos compuertas OR del mismo chip (salida al LED 2). Prueba las combinaciones de A, B y C y verifica que ambos LEDs coinciden.</li>
+    </ol>
+
+    <h3>📅 Semana 2: Propiedad Distributiva y el sistema experto del laboratorio</h3>
+    <ol>
+      <li><strong>Propiedad Distributiva (Fig. 4):</strong> monta y compara los dos circuitos de la parte superior de la Fig. 4:
+        <ul>
+          <li><strong>Montaje 1 — <code>A · (B + C)</code>:</strong> une B y C en una compuerta OR (<code>74HC32</code>) y lleva su salida junto con A a una compuerta AND (<code>74HC08</code>) conectada al LED 1.</li>
+          <li><strong>Montaje 2 — <code>(A · B) + (A · C)</code>:</strong> usa dos compuertas AND (<code>74HC08</code>) y una OR (<code>74HC32</code>) conectada al LED 2.</li>
+          <li>Compara el comportamiento de ambos LEDs y registra cuántas compuertas usa cada montaje para hacer la misma función.</li>
+        </ul>
+      </li>
+      <li><strong>Caso: El sistema de seguridad del laboratorio:</strong> un laboratorio tiene un sensor en la puerta (<strong>A</strong> = 1 si está abierta), un sensor de movimiento (<strong>B</strong> = 1 si detecta presencia) y un botón manual de pánico (<strong>C</strong> = 1 si se presiona). La alarma debe activarse si <strong>la puerta está abierta Y hay movimiento, O si se presiona el pánico</strong>:
+        <div class="formula">Alarma = (A &middot; B) + C</div>
+      </li>
+      <li><strong>Montaje final:</strong> conecta <code>A</code> y <code>B</code> a una compuerta AND (<code>74HC08</code>), y lleva su salida junto con <code>C</code> a una compuerta OR (<code>74HC32</code>) que encienda el LED de alarma.</li>
+    </ol>
+
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la práctica:</strong> comprobar que <code>A · (B + C)</code> y <code>(A · B) + (A · C)</code> dan el mismo resultado muestra cómo una regla matemática permite elegir un circuito más simple sin perder funcionalidad.</p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 De los relés a la IA</h2>
+    <p>
+      Claude Shannon, un ingeniero del MIT, escribió en 1937 la tesis más famosa del siglo XX: demostró que el Álgebra de Boole (matemáticas) y los circuitos de relés (electricidad) eran exactamente lo mismo. Ese día nació la electrónica digital.
+    </p>
+    <p>
+      Hoy, la IA moderna se basa en esos mismos fundamentos. Aunque los modelos de lenguaje como los asistentes de IA parezcan magia, en el fondo son billones de operaciones lógicas ejecutadas a velocidades inimaginables por compuertas que descienden de aquellos primeros interruptores.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos del MIT y la historia de la computación.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box box-g10" style="margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El ajedrez de la lógica.</strong>
+      ¿Sabías que el primer programa de ajedrez capaz de vencer a un gran maestro (Deep Blue, 1997) funcionaba con reglas lógicas rígidas, similares a las de un sistema experto? Evaluaba millones de combinaciones por segundo usando compuertas lógicas. Hoy, la IA moderna (como AlphaZero) ya no sigue reglas fijas: aprende jugando contra sí misma. Pero en el fondo, sigue usando los mismos 1s y 0s que Boole imaginó en el siglo XIX. ¡La lógica es el idioma universal de las máquinas!
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box box-g10" style="text-align: center; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Nacimiento del Pensamiento Digital. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El nacimiento del pensamiento digital</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 7 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>George Boole:</strong> cómo la lógica se volvió matemáticas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤖</span><span><strong>Sistemas Expertos:</strong> la primera IA basada en reglas lógicas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧩</span><span><strong>El problema de la XOR:</strong> cómo una compuerta llevó a la crisis de la IA y al Deep Learning.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🚗</span><span><strong>El juez de coherencia:</strong> cómo la XOR vigila los frenos de los autos modernos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box box-g10">
+    <p>
+      <strong>🧠 Conexión con la IA: el paso de las reglas al aprendizaje.</strong>
+      Como viste en esta misma lección, la compuerta <strong>NAND</strong> es el
+      "ladrillo atómico" de la electrónica. Con ella se construyeron los
+      primeros <strong>sistemas expertos</strong> (reglas de "si pasa A y B,
+      haz C"). Pero la IA moderna (como ChatGPT) ya no funciona con reglas
+      escritas por humanos. Funciona con <strong>probabilidades</strong>: en
+      lugar de decir "si A Y B, entonces C", calcula "dado A y B, ¿cuál es la
+      probabilidad de C?". Sin embargo, en el nivel físico del chip, todo sigue
+      siendo NAND. La inteligencia artificial no escapa a la lógica; solo la
+      usa para calcular probabilidades.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un sistema experto usaba reglas rígidas
+      (como un laberinto de compuertas) y una red neuronal moderna usa
+      probabilidades, ¿qué <strong>compromiso</strong> gana y pierde la IA al
+      pasar de las reglas al aprendizaje? Piensa en la flexibilidad vs. la
+      transparencia (saber por qué tomó una decisión).
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero analítico</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El Álgebra de Boole y sus propiedades:</strong> ¿Para qué sirve aplicar la propiedad distributiva al montar un circuito en protoboard?</li>
+      <li><strong>Los Sistemas Expertos:</strong> ¿Cómo tradujiste la regla de alarma del laboratorio a la expresión <code>(A · B) + C</code>?</li>
+      <li><strong>La compuerta NAND:</strong> ¿Por qué la compuerta NAND es considerada la "compuerta universal"?</li>
+      <li><strong>El problema de la XOR:</strong> ¿Cómo se relaciona el problema de la XOR con el nacimiento del Deep Learning?</li>
+      <li><strong>El ajedrez de la lógica (Dato STEAM):</strong> ¿Cómo se relaciona la lógica con los programas de ajedrez (Deep Blue) y la IA moderna?</li>
+      <li><strong>La conexión con la IA:</strong> ¿Qué compromiso gana y pierde la IA al pasar de las reglas rígidas (sistemas expertos) al aprendizaje por probabilidades (redes neuronales)?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. La idea no es controlar, sino compartir. Pídale a su hijo/a que le explique cómo una misma regla de decisión puede armarse con menos piezas usando las propiedades del Álgebra de Boole. No se requiere su firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g10"><strong>🟢 Analizaste la lógica, sus propiedades y el sistema experto.</strong> Los otros cinco enfoques están a tu disposición.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

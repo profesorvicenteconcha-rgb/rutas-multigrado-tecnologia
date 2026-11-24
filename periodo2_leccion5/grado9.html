@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estabilidad de señal y ruido (Hi-Z) — Grado 9°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado9.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g9);">Grado 9° • Mirada Sistémica</span>
+    <h1 style="margin-top: 0.6rem;">🌐 Estabilidad de señal y ruido (Hi-Z)</h1>
+    <div class="sub">Alta impedancia, anclajes Pull-Up/Pull-Down y prevención del principio GIGO</div>
+  </header>
+
+  <!-- CARD 1: ALTA IMPEDANCIA Y RUIDO ELECTROMAGNÉTICO -->
+  <section class="card" style="border-left-color: var(--c-g9);">
+    <h2>📡 Alta Impedancia (Hi-Z): cuando una entrada queda flotando</h2>
+    <p>
+      En un sistema digital, cada entrada de un circuito integrado o microcontrolador espera recibir un nivel lógico definido: un <strong>0 lógico</strong> (cercano a Tierra, GND) o un <strong>1 lógico</strong> (cercano a la alimentación positiva, VCC).
+    </p>
+    <p>
+      Cuando un cable o pin de entrada queda desconectado, entra en estado de <strong>Alta Impedancia (Hi-Z)</strong>: presenta una oposición altísima al paso de corriente y no tiene un camino firme hacia 0V ni hacia VCC. En esas condiciones, cualquier tramo de cable actúa como una <strong>antena receptora</strong> que capta interferencias electromagnéticas (EMI) del entorno (redes Wi-Fi, cables de energía, motores o estática).
+    </p>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/antena.jpg" target="_blank" rel="noopener">
+        <img src="img/antena.jpg" alt="Antena emitiendo ondas electromagnéticas que pueden inducir ruido en cables sin anclaje" />
+      </a>
+      <figcaption>Fig. 1: Las ondas electromagnéticas del entorno inducen variaciones de voltaje en cables sin anclaje (estado Hi-Z). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p><strong>💡 Idea clave:</strong> un cable largo en alta impedancia no garantiza un "0". Produce lecturas erráticas que pueden disparar falsas alarmas o decisiones equivocadas en el sistema.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: ANCLAJES PULL-DOWN Y PULL-UP -->
+  <section class="card">
+    <h2>⚓ Solución en el diseño: anclajes Pull-Down y Pull-Up</h2>
+    <p>
+      Para eliminar el estado flotante sin provocar un cortocircuito al accionar el interruptor, se coloca una resistencia de anclaje (típicamente de <strong>10kΩ</strong>) que define el estado de reposo:
+    </p>
+    <ul>
+      <li><strong>Pull-Down (ancla a Tierra):</strong> conecta la línea de señal a GND mediante una resistencia de 10kΩ. En reposo la entrada lee <strong>0</strong>; al cerrar el interruptor hacia VCC, la entrada sube a <strong>1</strong>.</li>
+      <li><strong>Pull-Up (ancla a VCC):</strong> conecta la línea de señal a VCC mediante una resistencia de 10kΩ. En reposo la entrada lee <strong>1</strong>; al cerrar el interruptor hacia GND, la entrada baja a <strong>0</strong>.</li>
+    </ul>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0;">
+      <div style="flex: 1; min-width: 260px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/esquema_pull_down.png" target="_blank" rel="noopener">
+            <img src="img/esquema_pull_down.png" alt="Esquema eléctrico de resistencia Pull-Down de 10kΩ entre señal y Tierra" />
+          </a>
+          <figcaption>Fig. 2a: Esquema Pull-Down (reposo en 0V). <em>(Toca para ampliar)</em></figcaption>
+        </figure>
+      </div>
+      <div style="flex: 1; min-width: 260px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/esquema_pull_up.png" target="_blank" rel="noopener">
+            <img src="img/esquema_pull_up.png" alt="Esquema eléctrico de resistencia Pull-Up de 10kΩ entre Vcc y señal" />
+          </a>
+          <figcaption>Fig. 2b: Esquema Pull-Up (reposo en Vcc). <em>(Toca para ampliar)</em></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p>
+        <strong>🧩 Pull-Up integrados en chips modernos:</strong> muchos microcontroladores incluyen resistencias Pull-Up internas activables por software. Esto reduce el número de componentes externos en la placa y simplifica el cableado manteniendo la señal anclada.
+      </p>
+    </div>
+  </section>
+
+  <!-- CARD 3: PROPIEDAD DEL INVERSO (COMPLEMENTO) Y CONSISTENCIA LÓGICA -->
+  <section class="card slate">
+    <h2>⚖️ Propiedad del Inverso (Complemento): señales opuestas y consistencia</h2>
+    <p>
+      Al comparar un montaje Pull-Down con uno Pull-Up, observamos cómo una señal <strong>A</strong> y su señal negada <strong>Ā</strong> se complementan. En el Álgebra de Boole, la <strong>Propiedad del Inverso (Complemento)</strong> formaliza qué ocurre cuando operamos una señal junto con su inverso:
+    </p>
+    <ul>
+      <li><strong>Con OR (A + Ā = 1):</strong> entre una señal y su opuesta, al menos una siempre vale 1, por lo que la salida es constantemente <strong>1</strong>.</li>
+      <li><strong>Con AND (A · Ā = 0):</strong> una señal y su opuesta nunca valen 1 al mismo tiempo, por lo que la salida es constantemente <strong>0</strong>.</li>
+    </ul>
+    <p>
+      <strong>En situaciones cotidianas (noveno):</strong> pensar en <strong>A + Ā = 1</strong> es como la frase <em>"está de día <strong>O</strong> está de noche"</em>: en condiciones normales, al menos una de las dos se cumple (<strong>1</strong>). En cambio, <strong>A · Ā = 0</strong> equivale a pedir que algo esté <em>encendido <strong>Y</strong> apagado al mismo tiempo</em>: como no pueden darse ambos estados a la vez, el resultado siempre es <strong>0</strong>.
+    </p>
+    <p>
+      <strong>En el montaje con Pull-Down y Pull-Up:</strong> si comparas una señal directa con su opuesta y notas que ambas marcan el mismo valor (por ejemplo, ambas en <strong>0</strong>), esa contradicción lógica es una pista inmediata de que hay un cable suelto, mal contacto o una señal sin definir en el circuito.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/propiedad_inverso.png" target="_blank" rel="noopener">
+        <img src="img/propiedad_inverso.png" alt="Esquema de la Propiedad del Inverso o Complemento: A + A negada = 1 con OR y A · A negada = 0 con AND" />
+      </a>
+      <figcaption>Fig. 3: Propiedad del Inverso (Complemento) implementada con compuertas OR y AND. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+      <p>
+        <strong>🔍 Aplicación práctica:</strong> en sistemas de control con líneas complementarias (una señal directa y su inversa), verificar que ambas sean opuestas permite detectar si un cable se soltó o quedó en alta impedancia.
+      </p>
+    </div>
+  </section>
+
+  <!-- CARD 4: EL PRINCIPIO GIGO EN HARDWARE E IA -->
+  <section class="card">
+    <h2>🗑️ El principio GIGO: cuando el ruido contamina las decisiones</h2>
+    <p>
+      En computación e Inteligencia Artificial, el principio <strong>GIGO</strong> (<em>Garbage In, Garbage Out</em> — "basura entra, basura sale") señala que ningún algoritmo puede tomar decisiones confiables si los datos que recibe desde sus sensores están corruptos o llenos de ruido.
+    </p>
+    <ul>
+      <li><strong>En el nivel físico:</strong> una línea sin resistencia de anclaje convierte perturbaciones electromagnéticas en pulsos falsos de 0 y 1.</li>
+      <li><strong>En el nivel lógico y de IA:</strong> el sistema interpreta esos pulsos falsos como eventos reales (un obstáculo inexistente o una temperatura crítica), generando respuestas erróneas.</li>
+    </ul>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Análisis de estabilidad, ruido y prevención de GIGO</h2>
+    <p>Vas a evaluar dos casos reales de ingeniería donde una entrada mal anclada compromete la confiabilidad del sistema, y a proponer soluciones con Pull-Up/Pull-Down. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Bitácora, guía PDF y hojas de datos de referencia.</li>
+      <li>Opcional para comprobación práctica: protoboard, resistencia de 10kΩ, resistencia de 330Ω, LED, pulsador, cables y fuente de 3V o 5V.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad:</strong> Si realizas comprobaciones prácticas en protoboard, usa solo 3V o 5V (pilas CR2032, portapilas de 3 pilas AA de 4.5V o cargador USB de 5V). Nunca uses voltajes de pared (110V o 220V). No toques cables con corriente y verifica las conexiones antes de energizar, bajo supervisión constante del docente.</p>
+    </div>
+
+    <h3>📅 Semana 1: Diagnóstico de alta impedancia (Hi-Z)</h3>
+    <ol>
+      <li><strong>Caso 1 — Cable largo en vehículo autónomo:</strong> Un sensor de proximidad envía una señal digital por un cable de 2 metros hasta el módulo de control, sin resistencia Pull-Down. Durante el recorrido del vehículo, el cable capta ruido electromagnético y genera picos intermitentes. Explica en tu bitácora por qué el cable actúa como antena y qué consecuencia tiene sobre las decisiones del vehículo.</li>
+      <li><strong>Caso 2 — Sensor térmico (termistor) en centro de datos:</strong> La línea de alarma térmica de un rack de servidores queda en alta impedancia al desconectarse parcialmente un conector, induciendo una lectura falsa de sobrecalentamiento. Analiza qué ocurre con el sistema de enfriamiento y cómo se manifiesta el principio GIGO.</li>
+    </ol>
+
+    <h3>📅 Semana 2: Propuesta de anclaje y validación</h3>
+    <ol>
+      <li><strong>Diseña la solución en esquema:</strong> Dibuja en tu bitácora el esquema de corrección para cada caso indicando dónde ubicas la resistencia de anclaje (10kΩ), el punto de referencia (GND o VCC) y el estado seguro en reposo.</li>
+      <li><strong>Compara alternativas:</strong> Argumenta cuándo conviene un Pull-Down externo, cuándo un Pull-Up y qué ventaja ofrecen los Pull-Up integrados en microcontroladores.</li>
+      <li><strong>Verifica la Propiedad del Inverso:</strong> Completa en tu bitácora la tabla de estados para <em>A + Ā</em> y <em>A · Ā</em> y explica cómo ayuda a detectar fallos de línea.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>💡 ¿Qué descubriste?</strong> La estabilidad de un sistema digital empieza antes del software: anclar cada entrada con Pull-Up o Pull-Down evita el estado flotante (Hi-Z), filtra el ruido ambiental y previene errores GIGO desde la raíz física.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 Cuando los cables largos hicieron fallar las primeras redes industriales</h2>
+    <p>
+      Durante la automatización de fábricas en las décadas de 1960 y 1970, los cables de sensores recorrían decenas de metros junto a motores eléctricos de gran potencia. Sin resistencias de anclaje ni referencias firmes a tierra, las máquinas recibían órdenes fantasma cada vez que arrancaba un motor cercano.
+    </p>
+    <p>
+      La estandarización de resistencias Pull-Up/Pull-Down y líneas diferenciales permitió que las señales digitales viajaran con confiabilidad incluso en entornos eléctricamente ruidosos.
+    </p>
+    <span class="fuente">Fuente: Manuales históricos de instrumentación y control digital industrial.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: Blindaje electromagnético en observatorios y satélites.</strong>
+      En los radiotelescopios y satélites, una señal útil puede ser millones de veces más débil que el ruido del entorno. Por eso, los ingenieros combinan física electromagnética (jaulas de Faraday y cables apantallados) con electrónica digital (anclajes de impedancia controlada) para que ningún pin quede flotando.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de Estabilidad de Señal y Ruido (Hi-Z). Mientras tanto, repasa los esquemas de Pull-Down, Pull-Up y Propiedad del Inverso de esta página.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>Estabilidad de señal y ruido (Hi-Z)</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo proteger las señales digitales:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📡</span><span><strong>Alta impedancia (Hi-Z):</strong> por qué un cable sin referencia actúa como antena.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚓</span><span><strong>Anclajes Pull-Up y Pull-Down:</strong> cómo fijar estados seguros en reposo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🗑️</span><span><strong>Principio GIGO:</strong> por qué los datos limpios empiezan en el hardware.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado9.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
+    <p>
+      <strong>🧠 Conexión con la IA: integridad física de los datos y prevención de GIGO.</strong> Los modelos de Inteligencia Artificial dependen de sensores y buses de datos para percibir el entorno. Si las líneas físicas sufren de alta impedancia o ruido electromagnético por falta de anclajes, el sistema procesa lecturas falsas como si fueran hechos reales.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si un sensor crítico de una máquina controlada por IA envía lecturas intermitentes por falta de anclaje, ¿por qué no basta con intentar corregir el problema únicamente por software?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: señales estables y sistemas confiables</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>Alta impedancia (Hi-Z):</strong> ¿Qué significa que una entrada esté en alta impedancia y por qué capta ruido electromagnético?</li>
+      <li><strong>Anclajes Pull-Down y Pull-Up:</strong> ¿Cómo estabilizan la señal en reposo y qué ventaja ofrecen los Pull-Up integrados?</li>
+      <li><strong>Propiedad del Inverso:</strong> ¿Qué resultados producen <em>A + Ā</em> y <em>A · Ā</em> y cómo ayudan a verificar señales opuestas?</li>
+      <li><strong>Principio GIGO:</strong> ¿Cómo se relaciona una entrada flotante en hardware con los errores de decisión en sistemas críticos e IA?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique qué ocurre cuando un cable queda suelto (alta impedancia) y cómo una resistencia de anclaje evita lecturas falsas. No se necesita firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g9" style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🌐 Analizaste la estabilidad de las señales digitales.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "DocentePlanAula": "José Vicente Concha Escobar",
+  "GradoPlanAula": "Octavo (8°)",
+  "AreaPlanAula": "Tecnología e Informática",
+  "PeriodoPlanAula": "Segundo Periodo — Año escolar 2027 (Semanas 22 a 23)",
+  "EjeGeneradorPlanAula": "El control lógico de la corriente y su materialización en una PCB.",
+  "PreguntaProblematizadoraPlanAula": "¿Cómo se monta físicamente un ancla de señal y cómo se calcula la resistencia adecuada para no desperdiciar energía?",
+  "MacroCompetenciaPlanAula": "Desarrollar en los estudiantes las competencias tecnológicas, informáticas y de pensamiento computacional necesarias para comprender la lógica digital, el control de la corriente y la materialización en hardware (PCB), y su proyección hacia la Inteligencia Artificial.",
+  "DBA1PlanAula": "Identifica interruptores, pulsadores y compuertas lógicas básicas (NOT, AND, OR, XOR), y reconoce cómo las resistencias Pull-Up y Pull-Down mantienen estable la señal digital.",
+  "EvidenciaAprendizaje1PlanAula": "• Monta el Pull-Down con la regla de las tres filas.\n• Calcula la corriente de desperdicio (0.5mA).\n• Conecta la señal a un chip lógico (7404, 7408 o 7432).",
+  "DBA2PlanAula": "Reconoce las diferencias entre una protoboard y una PCB, y los procesos de diseño, fabricación y ensamblaje de componentes SMD.",
+  "EvidenciaAprendizaje2PlanAula": "• Explica cómo el nodo de la protoboard se convierte en una pista de cobre en la PCB.\n• Reconoce la importancia de la capa de tierra.",
+  "DBA3PlanAula": "Analiza la relación entre el diseño de hardware (PCBs, chips, GPU y TPU) y el funcionamiento de la inteligencia artificial.",
+  "EvidenciaAprendizaje3PlanAula": "• Explica por qué se usa 10kΩ y no 330Ω.\n• Reflexiona sobre el ahorro de energía en el diseño de circuitos.",
+  "ExploracionSaberesPreviosPlanAula": "1. SABERES PREVIOS (10 min): Conversatorio «¿Por qué se usa una resistencia de 10kΩ y no de 330Ω?» y «¿Qué es un nodo en una protoboard?». Introducir el cálculo de corriente.\n2. DESARROLLO (30 min): Taller «El montaje físico». Aplicar la regla de las tres filas (Fuente, Nodo, Desagüe). Conectar el chip lógico y probar las compuertas.\n3. CIERRE (15 min): Anotar en la bitácora las mediciones y el funcionamiento de las compuertas. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?\n⚠️ LISTA DE SEGURIDAD: Usar solo 3V o 5V (pilas CR2032, portapilas de 3 pilas AA de 4.5V o cargador USB de 5V). Verificar las conexiones antes de encender.",
+  "RecursosPlanAula": "• Materiales impresos: bitácora, guía PDF, datasheets de chips.\n• Recursos digitales: computadora, navegador, portal web, audio-guías.\n• Audio-guías: diseñadas para escucharse en familia o con amigos.\n• Materiales de taller: protoboard, LED, resistencias (330Ω y 10kΩ), pulsador, chips 7404/7408/7432, cables, pila de 3V (CR2032) o portapilas de 3 pilas AA (4.5V) o cargador USB de 5V.",
+  "EvaluacionPlanAula": "• FORMATIVA (continua): observación del montaje y la correcta separación de filas. Revisión de la bitácora.\n• ACOMPAÑAMIENTO FAMILIAR (formativo, sin certificación): los audio-guías se ofrecen para escuchar en familia. NO es tarea, NO requiere firma (ver Anexo Pedagógico, secciones 2 y 5).\n• METACOGNITIVA: preguntas de cierre («¿Por qué es un error conectar el botón y la resistencia en la misma columna?», «¿Cómo se calcula la corriente que se desperdicia?»).\n• SUMATIVA: montaje del circuito con chip y Pull-Down, tabla de cálculos, prueba escrita final.\n• COEVALUACIÓN: trabajo en equipo durante el taller, con rúbrica de colaboración.\n\nNota: Ver Anexo Pedagógico «El acompañamiento familiar como conversación, no como verificación», adjunto al Plan de Área."
+}

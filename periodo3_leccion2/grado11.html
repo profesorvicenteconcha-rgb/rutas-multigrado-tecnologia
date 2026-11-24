@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Sumador Completo (Full Adder) — Grado 11°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <!-- MathJax para fórmulas -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: #be123c;">Grado 11° • Mirada Experta</span>
+    <h1 style="margin-top: 0.6rem;">🔴 El Sumador Completo (Full Adder)</h1>
+    <div class="sub">Sumando con acarreo de entrada</div>
+  </header>
+
+  <section class="card" style="border-left-color: #be123c;">
+    <h2>🧮 El límite del Half Adder</h2>
+    <p>
+      El Half Adder que construiste en la lección anterior suma dos bits (A y B). Pero, ¿qué pasa si quieres sumar números de varios bits, como $1011 + 0110$? 
+    </p>
+    <p>
+      Al sumar la segunda columna de derecha a izquierda, no solo tienes que sumar los dos bits de esa columna, sino también el <strong>acarreo (C_{in})</strong> que se generó en la columna anterior. El Half Adder no tiene entrada para ese acarreo, por lo que se queda corto.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #be123c; background: #fff1f2;">
+      <p>
+        <strong>💡 La solución:</strong> El <strong>Full Adder (Sumador Completo)</strong> tiene tres entradas: A, B y el Acarreo de Entrada ($C_{in}$). Con él, puedes encadenar varios sumadores para sumar números infinitos.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🔬 La tabla de verdad de tres entradas</h2>
+    <p>
+      Ahora tenemos 8 combinaciones posibles (2³). La suma (S) se vuelve 1 cuando el número de unos en las entradas es impar. El acarreo de salida ($C_{out}$) se vuelve 1 cuando hay dos o más unos en las entradas.
+    </p>
+    
+    <div class="tabla-scroll">
+      <table style="max-width: 500px; margin: 20px auto;">
+        <thead><tr><th>A</th><th>B</th><th>Cin</th><th>Suma (S)</th><th>Cout</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Las ecuaciones lógicas que describen este comportamiento son:</p>
+    <div class="formula">
+      $$S = A \oplus B \oplus C_{in}$$
+      $$C_{out} = (A \cdot B) + (C_{in} \cdot (A \oplus B))$$
+    </div>
+    <p>
+      Esto significa que un Full Adder se puede construir con <strong>dos Half Adders y una compuerta OR</strong>.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Construyendo el Full Adder</h2>
+    <p>Vas a simular el circuito que suma tres bits usando dos semisumadores y una compuerta OR.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con acceso a Tinkercad.</li>
+      <li>(Opcional físico) Protoboard, chips 7486 (XOR), 7408 (AND), 7432 (OR), LEDs y resistencias.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento (Simulación en Tinkercad)</h3>
+    <ol>
+      <li>Abre Tinkercad Circuits.</li>
+      <li>Coloca tres interruptores (A, B, Cin) y dos LEDs (Suma, Cout).</li>
+      <li>Construye el primer Half Adder: conecta A y B a una XOR (salida = Suma1) y a una AND (salida = Carry1).</li>
+      <li>Construye el segundo Half Adder: conecta Suma1 y Cin a otra XOR (salida = Suma Final) y a otra AND (salida = Carry2).</li>
+      <li>Usa una compuerta OR para unir Carry1 y Carry2 (salida = Cout Final).</li>
+      <li>Prueba las 8 combinaciones de la tabla de verdad y comprueba que los LEDs coinciden.</li>
+      <li>Captura la pantalla de tu circuito y anótala en la bitácora.</li>
+    </ol>
+
+    <!-- PUENTE HACIA LA IA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> un procesador moderno es, en esencia, una cadena gigante de Full Adders. Al conectar 4 de ellos en cascada, creas un sumador de 4 bits (como el chip 74LS283). Miles de millones de estos circuitos son los que ejecutan las operaciones matemáticas de una red neuronal.
+      </p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 El ladrillo de la ALU</h2>
+    <p>
+      En 1945, John von Neumann propuso la arquitectura de las computadoras modernas. Uno de sus componentes clave era la <strong>ALU (Unidad Aritmético-Lógica)</strong>, la parte del procesador que hace las sumas y restas. El Full Adder es el corazón de esa unidad. Sin él, no habría calculadoras, ni computadoras, ni inteligencia artificial.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la arquitectura de computadores.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: #be123c; background: #fff1f2; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+  </div>
+
+  <section class="podcast-section" style="background: linear-gradient(135deg, #be123c, #881337);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El Sumador Completo (Full Adder)</h3>
+    </div>
+    <p style="color: #fff;">Descubre cómo se encadenan los semisumadores para sumar números grandes.</p>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado11.mp3" type="audio/mpeg" /></audio>
+    </div>
+  </section>
+
+  <!-- BLOQUE FORMAL DE IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p>
+      <strong>🧠 Conexión con la IA: la cascada lógica.</strong> Como viste en esta misma lección, el Full Adder se construye encadenando sumadores más pequeños. Las redes neuronales funcionan con el mismo principio: una neurona simple hace una operación básica, pero al conectarla en capas masivas, pueden procesar información complejísima. La inteligencia artificial es, en el fondo, una inmensa cascada de operaciones lógicas como las que acabas de construir.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si un procesador de IA necesita sumar millones de números por segundo, ¿por qué es importante que los Full Adders estén conectados de la forma más corta y eficiente posible para evitar retrasos y sobrecalentamiento?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero experto</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Cuál es la diferencia entre un Half Adder y un Full Adder?</li>
+      <li>¿Cómo se construye un Full Adder usando dos Half Adders y una compuerta OR?</li>
+      <li>¿Por qué el Full Adder es el componente fundamental de la ALU (Unidad Aritmético-Lógica)?</li>
+      <li>¿Cómo se relaciona la cascada de sumadores con el procesamiento de datos en una red neuronal?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #fff1f2; border-left: 4px solid #be123c; border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🔴 Dominaste el sumador completo.</strong> Los otros enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado9.html" class="btn-estacion">🎛️ Mirada sistémica (Grado 9°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

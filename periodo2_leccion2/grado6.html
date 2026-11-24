@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El tablero mágico — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 El tablero mágico</h1>
+    <div class="sub">Adiós a los cables sueltos: bienvenidos a la Protoboard</div>
+  </header>
+
+  <!-- CARD 1: ¿QUÉ ES LA PROTOBOARD? -->
+  <section class="card orange">
+    <h2>🛠️ El fin de los falsos contactos</h2>
+    <p>Imagina que intentas armar un circuito uniendo los cables con cinta adhesiva o sosteniéndolos con los dedos. Es una pesadilla: los cables se sueltan, hacen mal contacto y el circuito falla de forma intermitente. A eso se le llama <strong>falso contacto</strong>.</p>
+    <p>Para solucionar esto, los ingenieros usan una herramienta fundamental: la <strong>Protoboard</strong> (o placa de pruebas). Es una tabla llena de agujeros donde los componentes encajan firmemente, sin necesidad de soldar nada.</p>
+    <div class="highlight-box box-g6">
+      <p><strong>💡 Dato curioso:</strong> su nombre viene del inglés <em>"breadboard"</em> (tabla para cortar pan). En los años 20, los primeros radioaficionados clavaban los componentes en tablas de madera de sus cocinas.</p>
+    </div>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/protoboard_real_830.png" target="_blank" rel="noopener">
+        <img src="img/protoboard_real_830.png" alt="Fotografía de una protoboard real de 830 puntos" />
+      </a>
+      <figcaption>Fig. 1: Una protoboard real. Observa los agujeros, los rieles (rojo y azul) en los bordes y el canal central. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 2: LAS PARTES DE LA PROTOBOARD -->
+  <section class="card">
+    <h2>🗺️ El mapa de la protoboard</h2>
+    <p>Para no perderse, la protoboard tiene su propia geografía. Debemos entender tres zonas principales:</p>
+    <ul>
+      <li><strong>Rieles de alimentación (autopistas):</strong> son las líneas de los bordes (usualmente marcadas con rojo y azul). Toda la línea roja está conectada entre sí, y toda la línea azul también. Aquí conectamos la energía (+ y -).</li>
+      <li><strong>Columnas o nodos (edificios):</strong> en el centro, los agujeros están agrupados en columnas de 5. Los 5 agujeros de una columna están conectados internamente. Si dos componentes tocan la misma columna, están conectados.</li>
+      <li><strong>Canal central (el río):</strong> es la zanja del medio. Separa eléctricamente la parte de arriba de la de abajo. Sirve para colocar los chips (circuitos integrados) sin que sus patas se crucen.</li>
+    </ul>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_basico_3V.png" target="_blank" rel="noopener">
+        <img src="img/circuito_basico_3V.png" alt="Circuito básico en protoboard mediana con una pila de 3V, resistencia y LED" />
+      </a>
+      <figcaption>Fig. 2: Un circuito con pila de 3V. Observa que la resistencia puede ir antes o después del LED. Lo importante es que esté en el mismo camino de la corriente. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+    
+    <div class="highlight-box box-g6">
+      <p><strong>⚠️ ¡Cuidado!</strong> Las columnas de arriba NO están conectadas con las de abajo. El canal central las divide.</p>
+    </div>
+  </section>
+
+  <!-- CARD 3: EL LED Y SU POLARIDAD -->
+  <section class="card slate">
+    <h2>💡 El LED: un componente con dueño</h2>
+    <p>El LED (Diodo Emisor de Luz) es el componente que nos avisa visualmente si la corriente está pasando. Pero tiene un secreto: <strong>tiene polaridad</strong>. Es decir, tiene un lado positivo (ánodo) y un lado negativo (cátodo). Si lo conectas al revés, simplemente no encenderá, porque su naturaleza de diodo bloquea el paso de la corriente en ese sentido. Eso sí: nunca lo conectes sin una resistencia, porque se quemaría.</p>
+    <ul>
+      <li><strong>Ánodo (Pata larga):</strong> Es el lado positivo. Debe conectarse hacia la fuente de energía (el riel rojo).</li>
+      <li><strong>Cátodo (Pata corta):</strong> Es el lado negativo. Debe conectarse hacia la tierra (el riel azul).</li>
+    </ul>
+    <p>Además, un LED no puede conectarse directamente a la pila, porque se quemaría. Siempre necesita un "guardián" que limite la corriente: la <strong>resistencia</strong>.</p>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Explorando el tablero</h2>
+    <p>Vas a montar tu primer circuito formal en la protoboard. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <!-- LISTA DE MATERIALES -->
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard mediana (400 puntos) o grande (830 puntos).</li>
+      <li>1 LED (de cualquier color).</li>
+      <li>1 Resistencia de 330Ω (franjas: naranja, naranja, marrón, dorado).</li>
+      <li>Cables (jumpers) macho-macho.</li>
+      <li>Fuente de energía: portapilas de 3 pilas AA (4.5V) o pila de 3V (CR2032).</li>
+      <li><strong>Opcional:</strong> Multímetro para verificar conexiones.</li>
+    </ul>
+
+    <!-- NORMAS DE SEGURIDAD Y EPP -->
+    <h3>🛡️ Normas de Seguridad y Protección (Obligatorio)</h3>
+    <div class="nota-seguridad" style="margin-bottom: 1.5rem;">
+      <p><strong>⚠️ Elementos de Protección Personal (EPP) y Prevención de Riesgos:</strong></p>
+      <ul>
+        <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas del LED o de la resistencia, debes usar gafas de seguridad. Las esquirlas de metal pueden saltar a tus ojos.</li>
+        <li><strong>Cabello y ropa:</strong> Si tienes el cabello largo, recógelo. Evita mangas sueltas o collares que puedan arrastrar los componentes o cables.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> pilas de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V). Si usas una pila de 9V, no la conectes directamente al LED: necesitas una resistencia.</li>
+        <li><strong>Supervisión:</strong> El uso de herramientas de corte y el manejo de la energía se realizarán siempre bajo la supervisión directa del docente.</li>
+        <li><strong>Prevención de cortocircuitos:</strong> Antes de encender, verifica que el cable del polo positivo (+) no esté tocando directamente el polo negativo (-) sin pasar por la resistencia y el LED.</li>
+      </ul>
+      <p style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-mid);">
+        <em>Estas normas se alinean con la Ley 1098 de 2006 (Código de la Infancia y la Adolescencia) y la Resolución 0312 de 2019 (Estándares Mínimos de Seguridad y Salud en el Trabajo), que garantizan entornos escolares seguros.</em>
+      </p>
+    </div>
+
+    <h3>📅 Semana 1: Energía y puentes</h3>
+    <p><strong>Objetivo:</strong> Aprender a llevar la energía a toda la placa usando puentes.</p>
+    
+    <p>Observa la siguiente imagen. Este es el <strong>objetivo final</strong> que queremos lograr: un LED encendido con su resistencia. Pero antes de llegar allí, debemos preparar el terreno.</p>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/taller_paso_a_paso_1.png" target="_blank" rel="noopener">
+        <img src="img/taller_paso_a_paso_1.png" alt="Montaje final: portapilas de 3 AA, protoboard grande con cables de alimentación, resistencia y LED encendido" />
+      </a>
+      <figcaption>Fig. 3: El objetivo final del taller. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>Conecta la energía:</strong> Lleva el cable rojo de la pila al riel rojo (+, arriba), y el negro al riel azul (-, arriba).</li>
+      <li>
+        <strong>El puente largo:</strong> Observa que el riel rojo de arriba no está conectado con el de abajo. Para llevar la energía, usa un cable (jumper) para unir el riel rojo superior con el inferior. 
+        <br><em>⚠️ En las protoboards de 830 puntos (como la de la imagen), los rieles están partidos por la mitad. Por eso necesitas un puente.</em>
+      </li>
+      <li><strong>El puente corto:</strong> Si necesitas llevar energía de un lado a otro dentro del mismo riel, usas puentes cortos.</li>
+    </ol>
+
+    <!-- INFOGRAFÍA DEL RIEL PARTIDO -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/riel_partido.png" target="_blank" rel="noopener">
+        <img src="img/riel_partido.png" alt="Infografía que explica la trampa del riel partido en protoboards grandes y cómo solucionarlo con puentes" />
+      </a>
+      <figcaption>Fig. 4: La trampa del riel partido. Si usas una protoboard grande, debes colocar puentes para unir los rieles. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>📅 Semana 2: Insertando el LED</h3>
+    <p><strong>Objetivo:</strong> Montar el circuito completo sin hacer cortocircuitos.</p>
+
+    <p>Ahora que la energía llega a los rieles, vamos a insertar los componentes. Observa la siguiente imagen: muestra los cables de alimentación ya conectados y la posición exacta de la resistencia y el LED.</p>
+
+    <!-- IMAGEN DEL MONTAJE FINAL (SEMANA 2) -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/taller_paso_a_paso_semana2.png" target="_blank" rel="noopener">
+        <img src="img/taller_paso_a_paso_semana2.png" alt="Protoboard con la resistencia y el LED insertados correctamente, mostrando las conexiones a los rieles" />
+      </a>
+      <figcaption>Fig. 5: La posición exacta de los componentes. Observa cómo la resistencia se cruza horizontalmente y el LED está conectado a su salida mediante un cable corto. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>El puente de energía (rojo):</strong> Conecta un cable (jumper) del riel rojo (positivo) a la columna <strong>10</strong> (fila "A").</li>
+      <li><strong>La resistencia:</strong> Inserta una pata de la resistencia en la columna <strong>10</strong> (fila "E") y la otra pata en la columna <strong>14</strong> (fila "E"). Queda acostada horizontalmente.</li>
+      <li><strong>El puente de la resistencia al LED (rojo):</strong> Conecta un cable (jumper) corto de la columna <strong>14</strong> (fila "D") a la columna <strong>16</strong> (fila "D"). Queda acostado horizontalmente.</li>
+      <li><strong>El LED:</strong> Inserta la pata larga (ánodo) en la columna <strong>16</strong> (fila "C") y la pata corta (cátodo) en la columna <strong>17</strong> (fila "C").</li>
+      <li><strong>Conexión del LED a tierra (negro):</strong> Conecta un cable desde la columna <strong>17</strong> (fila "E") al riel negro (negativo) inferior. <em>(En la imagen, este cable es el que baja verticalmente por la columna 17).</em></li>
+      <li><strong>Prueba:</strong> Si todo está bien, el LED encenderá. Si no, revisa la polaridad o si los cables están flojos.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: #f59e0b; background: #fffbeb; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Nota importante: Tinkercad vs. el mundo real</strong><br>
+        Si estás usando el simulador <strong>Tinkercad</strong>, debes tener en cuenta que los componentes tienen medidas fijas: la resistencia siempre ocupa 6 huecos y el LED 2 huecos. Además, en Tinkercad, <strong>la pata curva del LED representa el ánodo (positivo)</strong> y la pata recta el cátodo (negativo).<br><br>
+        En el <strong>mundo real</strong>, las patas de la resistencia y del LED son más largas y flexibles, por lo que puedes adaptarlas a la distancia que necesites. ¡No te preocupes si en tu protoboard física las distancias no son exactas!
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1.5rem;">
+      <p><strong>⚠️ Error clásico: El cortocircuito.</strong> Si conectas un cable directo del riel rojo al riel azul (sin pasar por ningún componente), la corriente fluirá sin control. En Tinkercad verás una chispa. En la vida real, los cables se calientan y la pila se puede dañar. <strong>¡Nunca lo hagas!</strong></p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 Del pan a la luna</h2>
+    <p>La protoboard moderna nació en la década de 1970, cuando los ingenieros buscaban una forma rápida de probar circuitos integrados sin tener que soldarlos. Antes de eso, se usaban tablas de madera con clavos (de ahí "breadboard").</p>
+    <p>Hoy, la protoboard es la primera herramienta que toca cualquier estudiante de electrónica en el mundo. Desde los proyectos escolares hasta los prototipos de la NASA, todo comienza en una tabla llena de agujeros.</p>
+    <span class="fuente">Fuente: Archivos históricos de la ingeniería electrónica.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM (UBICADO ANTES DEL REPASO) -->
+  <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El material que cambió el mundo.</strong> 
+      La protoboard está hecha de un plástico llamado <strong>ABS</strong> (Acrilonitrilo Butadieno Estireno). ¿Sabías que este mismo material se usa para hacer los bloques de LEGO y los cascos de las motos? Es un polímero (química) que resiste golpes, no conduce electricidad (física) y se puede moldear con precisión milimétrica (ingeniería). La próxima vez que conectes un cable, recuerda que estás usando uno de los plásticos más resistentes creados por la humanidad.
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
+    <!-- [PENDIENTE: Infografía en preparación] -->
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Tablero Mágico. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <!-- PODCAST (EPISODIO 2) -->
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El tablero mágico</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛠️</span><span><strong>Adiós falsos contactos:</strong> por qué la cinta adhesiva es un problema.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🗺️</span><span><strong>Las partes:</strong> rieles, columnas y el canal central.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💡</span><span><strong>El LED:</strong> la pata larga y la pata corta.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>El cortocircuito:</strong> qué es y por qué es peligroso.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado6.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado6.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box box-g6">
+    <p>
+      <strong>🧠 Conexión con la IA: la estructura física también importa.</strong> 
+      La protoboard es para <em>prototipar</em> (probar ideas rápido). Los sistemas que entrenan modelos de IA están construidos sobre conexiones microscópicas en chips de silicio. Entender cómo se conectan los cables hoy (en una tabla) es el primer paso para entender cómo se conectan millones de componentes mañana (en una placa).
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> Si un cable suelto hace que un circuito falle, ¿qué crees que pasaría si una conexión microscópica dentro de un chip de IA fallara?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: conocer el tablero y cuidar los componentes</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>Los falsos contactos:</strong> ¿Por qué la cinta adhesiva no es una buena solución para los circuitos? ¿Cómo lo soluciona la protoboard?</li>
+      <li><strong>Las partes de la protoboard:</strong> ¿Qué son los rieles y para qué sirven? ¿Cómo están conectadas las columnas?</li>
+      <li><strong>El LED y su polaridad:</strong> ¿Qué diferencia hay entre el ánodo (pata larga) y el cátodo (pata corta)? ¿Qué pasa si lo conectas al revés?</li>
+      <li><strong>El cortocircuito:</strong> ¿Qué pasa si unes el riel positivo y el negativo directamente sin un componente en medio? ¿Por qué es peligroso?</li>
+      <li><strong>El ABS (Dato STEAM):</strong> ¿Por qué crees que se usa el mismo plástico para un juguete, un casco y una protoboard?</li>
+      <li><strong>La conexión con la IA:</strong> Si las conexiones físicas fallan, ¿cómo afecta eso al funcionamiento de un sistema inteligente?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique cómo usar la protoboard usando la analogía de la ciudad (las autopistas de energía y los edificios). No se requiere firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g6">
+      <strong>🌉 Descubriste el tablero mágico.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

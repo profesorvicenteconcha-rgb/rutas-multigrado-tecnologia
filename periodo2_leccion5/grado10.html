@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El escudo contra la alucinación — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 El escudo contra la alucinación</h1>
+    <div class="sub">Alta impedancia y la integridad de la IA</div>
+  </header>
+
+  <section class="card">
+    <h2>👻 Alta Impedancia (Hi-Z): El vacío matemático</h2>
+    <p>
+      Cuando un pin de entrada de un microcontrolador se deja desconectado, no
+      está simplemente "apagado". Entra en un estado llamado <strong>Alta
+      Impedancia (Hi-Z)</strong>. En este estado, el pin presenta una resistencia
+      gigantesca (millones de ohmios) al flujo de corriente.
+    </p>
+    <p>
+      <strong>📖 ¿Por qué esto es un problema?</strong> Al tener una resistencia
+      tan alta, el pin no tiene un camino firme hacia 0V o 5V para estabilizar
+      su voltaje. Por lo tanto, cualquier pequeño campo electromagnético externo
+      (el Wi-Fi, la estática de tu cuerpo o las luces del salón) puede inducir
+      un voltaje en ese cable. El circuito pierde el control de la lógica y
+      empieza a leer datos aleatorios. En inglés, a este fenómeno se le llama
+      <em>Floating</em> (flotante).
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <h3 style="margin-top: 0; color: #0d47a1; font-size: 1rem;">🛠️ La solución en el hardware: Resistencias internas</h3>
+      <p>
+        Para evitar este caos, los ingenieros usan resistencias de anclaje
+        (Pull-Up o Pull-Down). Sin embargo, los microcontroladores modernos ya
+        traen una solución integrada para optimizar el diseño: <strong>Resistencias
+        Pull-Up internas</strong>.
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Con una sola línea de código, activas una resistencia física dentro del
+        chip que conecta el pin a 5V. Esto ahorra espacio, reduce componentes
+        externos y garantiza un estado de reposo seguro.
+      </p>
+      <div class="formula" style="text-align: left; font-size: 0.9rem;">
+        <code>pinMode(pin, INPUT_PULLUP);</code>
+      </div>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/antena.png" target="_blank" rel="noopener">
+        <img src="img/antena.png" alt="Antena emitiendo ondas electromagnéticas que inducen interferencia en cables flotantes" />
+      </a>
+      <figcaption>Fig. 1: La antena de ruido. Un cable flotante captando interferencias electromagnéticas (EMI). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3 style="margin-top: 2rem;">⚠️ Conceptos avanzados: No confundir los fenómenos</h3>
+    <p>Para dominar la electrónica y la IA, debes saber distinguir entre problemas que parecen iguales, pero tienen causas y soluciones diferentes:</p>
+    
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Fenómeno</th>
+            <th>Causa Raíz</th>
+            <th>Solución</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ruido Electromagnético (EMI)</strong></td>
+            <td>Ondas externas que inducen voltaje en un cable flotante (Hi-Z).</td>
+            <td>Resistencias Pull-Up o Pull-Down (Hardware).</td>
+          </tr>
+          <tr>
+            <td><strong>Rebote Mecánico (Bounce)</strong></td>
+            <td>Los contactos metálicos de un botón rebotan microscópicamente al presionarlo.</td>
+            <td>Condensadores en paralelo o código debounce (Software).</td>
+          </tr>
+          <tr>
+            <td><strong>Error de Dato (IA)</strong></td>
+            <td>Un sensor defectuoso envía un falso positivo (ej. "hay fuego"). La IA solo reporta lo que recibe.</td>
+            <td>Calibración de hardware y filtros de datos.</td>
+          </tr>
+          <tr>
+            <td><strong>Alucinación (IA)</strong></td>
+            <td>Si el error de dato es sistemático y la IA se entrena con él, el modelo internaliza la mentira. A largo plazo, generaliza mal y alucina.</td>
+            <td>Limpieza rigurosa del dataset (Data Curation).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> el estado Hi-Z es basura para el
+        hardware. En la IA, este concepto se conoce como GIGO: si entra basura,
+        sale basura.
+      </p>
+    </div>
+  </section>
+
+  <!-- NUEVA SECCIÓN: LEY DE ABSORCIÓN Y SIMPLIFICACIÓN DE CONDICIONES -->
+  <section class="card slate">
+    <h2>📐 Ley de Absorción (A + A · B = A): eliminando redundancias</h2>
+    <p>
+      Al diseñar circuitos lógicos de control o reglas de decisión para sensores, a veces se añaden condiciones compuestas que no aportan información nueva. La <strong>Ley de Absorción</strong> demuestra que si una condición <strong>A</strong> ya se evalúa directamente, combinarla con <em>A · B</em> mediante un OR es redundante:
+    </p>
+    <p>
+      <strong>A + A · B = A</strong>. Si <strong>A</strong> es 1, la salida ya es 1 sin importar <strong>B</strong>; y si <strong>A</strong> es 0, tanto <strong>A</strong> como <em>A · B</em> valen 0.
+    </p>
+    <p>
+      <strong>En un sistema de sensores:</strong> imagina una regla para un ventilador automático: <em>"encender si hace calor (<strong>A</strong>), <strong>O</strong> si hace calor (<strong>A</strong>) <strong>Y</strong> hay personas en el aula (<strong>B</strong>)"</em>. Como el solo hecho de que haga calor ya enciende el ventilador, la segunda condición no aporta control real y queda absorbida por <strong>A</strong>. Algebraicamente se comprueba factorizando: <strong>A · (1 + B) = A · 1 = A</strong>.
+    </p>
+    <p>
+      <strong>En el circuito y en el código:</strong> detectar esta absorción te permite eliminar una compuerta <strong>AND</strong>, una <strong>OR</strong> y sus cables asociados —o simplificar un condicional <code>if A or (A and B)</code> a un simple <code>if A</code>—, logrando un diseño más económico, más limpio y con menos puntos posibles de fallo.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/ley_absorcion.png" target="_blank" rel="noopener">
+        <img src="img/ley_absorcion.png" alt="Esquema de la Ley de Absorción: A + A · B = A con compuerta AND y compuerta OR" />
+      </a>
+      <figcaption>Fig. 2: Ley de Absorción (A + A · B = A). Simplificar expresiones reduce compuertas, cables y puntos vulnerables al ruido. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>🛡️ GIGO: El costo de una mala decisión</h2>
+    <p>
+      En el mundo de la Inteligencia Artificial, existe un principio fundamental: si alimentas a un modelo con datos "sucios" o con ruido, las predicciones que arrojará serán erróneas. A esto se le llama <strong>GIGO (Garbage In, Garbage Out)</strong>.
+    </p>
+    <p>
+      El Pull-Up y el Pull-Down son el primer filtro de limpieza de datos. Si un sensor de temperatura de un centro de datos de IA envía una señal flotante (ruido), el modelo de IA podría pensar que hay un incendio y activar los aspersores, o apagar los servidores sin razón.
+    </p>
+
+    <h3>📡 El costo de una mala decisión</h3>
+    <p>
+      Imagina un robot quirúrgico que asiste a un cirujano. Su brazo mecánico tiene sensores de presión con resistencias Pull-Up. Si el ruido eléctrico del quirófano hace que el sensor "flote", el robot podría interpretar que está tocando un órgano cuando en realidad no lo está, causando una catástrofe.
+    </p>
+    <p>
+      Por eso, en sistemas críticos, los Pull-Up/Pull-Down son un requisito indispensable de seguridad e integridad.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Análisis de estabilidad y ruido</h2>
+    <p>Vas a analizar qué pasa cuando un sistema de IA recibe datos inestables.</p>
+
+    <h3>🧠 Caso de Estudio 1: El coche autónomo</h3>
+    <p>Un coche autónomo tiene un sensor de obstáculos en el parachoques. El sensor está conectado a la computadora central mediante un cable de 2 metros. No se han usado resistencias Pull-Down. En un día de mucha estática, el cable actúa como antena y la computadora recibe voltajes aleatorios entre 0V y 3V.</p>
+    <p><strong>Pregunta:</strong> ¿Qué hará el sistema de IA del coche si recibe un pico de voltaje falso? ¿Cómo se relaciona con el GIGO?</p>
+
+    <h3>🧠 Caso de Estudio 2: El termistor del centro de datos</h3>
+    <p>Un centro de datos tiene un termistor (sensor de temperatura) conectado a un cable de 3 metros que llega a la IA de control. El cable no tiene resistencia Pull-Up. En un día seco, la estática del ambiente induce un voltaje de 3V en el cable. La IA lee "100°C" (cuando en realidad hay 20°C) y activa los aspersores de emergencia, dañando los servidores.</p>
+    <p><strong>Pregunta:</strong> ¿Cómo habría evitado la resistencia Pull-Up esta catástrofe?</p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> en una PCB usarás resistencias SMD de precisión para anclar las entradas de tu diseño. Recuerda: un buen diseño de hardware es la base de un buen software. ¡No dejes que tu IA "alucine" por un cable suelto!</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Usa solo voltajes de 3V o 5V para estas pruebas. Nunca uses voltajes de pared (110V o 220V).</p>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 La física del ruido en los centros de datos</h2>
+    <p>
+      Los centros de datos que entrenan modelos masivos de lenguaje (como GPT) tienen miles de kilómetros de cables. Las ondas electromagnéticas de los procesadores de alta velocidad pueden inducir ruido en los cables cercanos. Para evitar que la IA reciba "alucinaciones" eléctricas, los ingenieros usan terminaciones de resistencia especiales (similares a los Pull-Up) en cada extremo de los cables de datos.
+    </p>
+    <p>
+      Es la misma física que estudiaste hoy, pero aplicada a la escala de la infraestructura global de IA.
+    </p>
+    <span class="fuente">Fuentes: textos de ingeniería de centros de datos.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g10); background: #f0fdf4; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Escudo contra la Alucinación. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El escudo contra la alucinación</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 7 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">👻</span><span><strong>Alta impedancia (Hi-Z):</strong> qué significa que un pin esté "al aire" físicamente.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>GIGO en la IA:</strong> cómo el ruido del hardware se convierte en alucinaciones del software.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤖</span><span><strong>El impacto real:</strong> por qué los robots quirúrgicos y los coches autónomos necesitan anclajes perfectos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <h3 style="margin-top: 0; color: var(--c-g10); font-size: 1.1rem;">🧠 Conexión con la IA: el principio GIGO</h3>
+    <p>
+      En el mundo de la Ciencia de Datos y la Inteligencia Artificial, existe un
+      principio fundamental e innegociable: <strong>GIGO (Garbage In, Garbage
+      Out / Basura entra, basura sale)</strong>.
+    </p>
+    <ul>
+      <li>
+        <strong>En el Hardware:</strong> Las resistencias de anclaje son el
+        primer filtro de limpieza. Si un sensor de temperatura en un centro de
+        datos de IA queda "flotando" por un cable suelto, podría enviar una
+        señal falsa de 100°C.
+      </li>
+      <li>
+        <strong>En el Software:</strong> Si el modelo de IA recibe ese dato
+        "sucio", podría tomar una decisión catastrófica, como activar los
+        aspersores contra incendios o apagar servidores críticos sin razón.
+      </li>
+    </ul>
+    <p>
+      <strong>La conexión profunda (Error vs. Alucinación):</strong> Un sensor
+      en Hi-Z causa un <strong>Error de Dato</strong> (la IA solo reporta lo que
+      recibe). Pero si ese error es sistemático, la IA se entrena con esa
+      basura. El modelo <strong>internaliza la mentira</strong> y generaliza
+      mal. A largo plazo, la IA "alucina", creyendo que el fuego es normal,
+      incluso cuando los sensores funcionen bien.
+    </p>
+    <p>
+      <strong>💡 La regla de oro:</strong> Un ingeniero de IA nunca confía
+      ciegamente en los datos brutos. El diseño del hardware (con sus anclajes)
+      y el preprocesamiento del software garantizan que la "verdad física" sea
+      estable antes de que el algoritmo la procese.
+    </p>
+    <p style="margin-top: 1rem; font-weight: bold;">
+      Pregunta: Si el preprocesamiento de datos (software) puede limpiar la
+      basura, ¿por qué es igual de importante invertir en un hardware con
+      anclajes físicos (Pull-Up/Pull-Down)? ¿Qué compromiso hay entre
+      prevención (hardware) y corrección (software)?
+    </p>
+  </div>  
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero de IA</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Qué es la alta impedancia (Hi-Z) y por qué es peligrosa para la lógica?</li>
+      <li>¿Qué ventaja tiene usar el <code>INPUT_PULLUP</code> interno de un microcontrolador en lugar de una resistencia externa?</li>
+      <li>¿Cómo permite la Ley de Absorción (A + A · B = A) simplificar circuitos y reducir puntos vulnerables al ruido?</li>
+      <li>¿Cuál es la diferencia entre un "Error de Dato" y una "Alucinación" en una IA?</li>
+      <li>¿Por qué el diseño físico del hardware es fundamental para que la IA funcione bien?</li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades de análisis en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique qué significa GIGO ("basura entra, basura sale") y por qué una señal eléctrica limpia es clave para que los sistemas inteligentes tomen buenas decisiones. No se necesita firma.
+    </p>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #f0fdf4; border-left: 4px solid var(--c-g10); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🟢 Dominaste la física del ruido.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html" class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

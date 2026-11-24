@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El arte de soldar — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 El arte de soldar</h1>
+    <div class="sub">Diseño en software y ensamblaje SMD</div>
+  </header>
+
+  <section class="card purple">
+    <h2>💻 Del software a la placa real: El diseño EDA</h2>
+    <p>
+      Mientras que la protoboard es ideal para experimentar y probar ideas
+      rápidamente, para crear un producto duradero, profesional y que no se
+      desarme, necesitamos una PCB.
+    </p>
+    <p>
+      El proceso comienza en la computadora, usando un software de diseño llamado
+      <strong>EDA</strong> (Electronic Design Automation). Herramientas gratuitas
+      y profesionales como <strong>EasyEDA</strong> o KiCad nos permiten:
+    </p>
+    <ul>
+      <li>Dibujar el esquema eléctrico (el plano).</li>
+      <li>Ubicar los componentes en el espacio físico.</li>
+      <li>Trazar las pistas de cobre (el cableado).</li>
+    </ul>
+    <p>
+      Al finalizar, el software genera un archivo llamado <strong>Gerber</strong>.
+      Este archivo es el "idioma universal" que entienden las máquinas gigantes
+      de la fábrica para imprimir tu placa.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-bottom: 1rem;">
+      <p>
+        <strong>📖 ¿Por qué se llama "Gerber"?</strong> El nombre proviene de su
+        inventor, <strong>Joseph Gerber</strong>. En los años 60, su empresa creó
+        las primeras máquinas (fotoplotters) capaces de "dibujar" las pistas de
+        cobre con luz sobre una película fotográfica, guiadas por una computadora.
+        El formato de instrucciones que usaban esas máquinas se volvió el
+        estándar mundial y adoptó su apellido.
+      </p>
+      <p style="margin-top: 0.4rem; margin-bottom: 0;">
+        Un archivo Gerber no es una sola imagen, sino un "paquete" de capas:
+        la capa de <strong>cobre</strong> (las pistas), la <strong>máscara de soldadura</strong>
+        (la laca verde), la <strong>serigrafía</strong> (los textos como R1) y el
+        <strong>contorno</strong> (el corte de la placa).
+      </p>
+    </div>
+
+    <!-- BLOQUE DESPLEGABLE PARA LA MIRADA ESTRUCTURAL -->
+    <details style="background: #f8fafc; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem; cursor: pointer;">
+      <summary style="font-weight: bold; color: var(--text-dark); font-size: 0.95rem;">
+        🔍 ¿Quieres saber más? La evolución técnica del formato Gerber
+      </summary>
+      <div style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-mid); line-height: 1.5;">
+        <p>
+          Antes del CAD moderno, los ingenieros tenían que trazar las pistas a mano. 
+          El formato original (RS-274-D) era tan básico que requería un archivo aparte 
+          para decirle a la máquina qué "herramienta" usar. Con el tiempo, evolucionó 
+          al <strong>RS-274X (Gerber Extendido)</strong> y al <strong>Gerber X2</strong>, 
+          que integran los metadatos y atributos inteligentes directamente en el código. 
+          Esto permite que las fábricas modernas lean los archivos de forma automática 
+          y sin errores.
+        </p>
+      </div>
+    </details>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/diseno_easyeda.png" target="_blank" rel="noopener">
+        <img src="img/diseno_easyeda.png" alt="Interfaz de EasyEDA mostrando el diseño de una PCB con pistas y componentes" />
+      </a>
+      <figcaption>
+        Fig. 1: Interfaz de EasyEDA. Se observan las pistas de cobre (líneas rojas y azules) trazadas con precisión y la ubicación de los componentes.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p>
+        <strong>💡 La regla del diseño (El rompecabezas):</strong> En una PCB, las
+        pistas del mismo lado no pueden cruzarse. Si dos pistas necesitan
+        cruzarse, el software te obliga a usar una capa inferior (el otro lado
+        de la placa) o a rodear el camino. ¡Diseñar una PCB es como armar un
+        rompecabezas de ingeniería!
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔬 La técnica de soldadura SMD y el taller seguro</h2>
+    <p>
+      Una vez que la placa está lista (o cuando armamos nuestro prototipo físico),
+      es hora del ensamblaje. Los componentes SMD (Surface Mount Device) no tienen
+      patas largas; se sueldan directamente sobre unas pequeñas almohadillas de
+      cobre en la superficie.
+    </p>
+
+    <!-- PROTOCOLO DE SEGURIDAD -->
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-bottom: 1.5rem;">
+      <h3 style="margin-top: 0; color: #991b1b; font-size: 1.1rem;">⚠️ Protocolo de Seguridad: El Taller de Soldadura</h3>
+      <p style="color: #991b1b; font-size: 0.95rem;">
+        La soldadura requiere concentración. Sigue estas reglas para evitar accidentes:
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0; color: #991b1b;">
+        <li style="margin-bottom: 0.5rem;"><strong>Protección personal:</strong> Usa siempre <strong>gafas de seguridad</strong> y trabaja en un lugar ventilado (los humos del estaño son tóxicos).</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Manejo del cautín:</strong> Sujétalo como un lápiz. <strong>Nunca toques la punta metálica</strong> (alcanza más de 300°C). Apóyalo siempre en su base; nunca lo dejes suelto.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>El "No" a la prisa:</strong> Si tienes el pelo largo, recógelo. No uses mangas sueltas ni joyas que puedan arrastrar el cautín.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>ESD (Estática):</strong> Antes de tocar chips o componentes SMD, descarga tu estática tocando un objeto metálico grande.</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-bottom: 1rem;">
+      <p>
+        <strong>🛠️ Regla de Oro antes de encender el soldador:</strong> Usa el
+        modo continuidad del multímetro. Verifica que las pistas de tu PCB estén
+        bien conectadas y que no haya cortocircuitos entre pistas vecinas. Si el
+        multímetro "pita" donde no debería, hay un problema en el diseño o en la
+        fabricación. ¡Corrígelo antes de soldar!
+      </p>
+    </div>
+
+    <p>
+      El proceso de soldadura SMD requiere pulso, pero es muy sencillo si sigues
+      estos 4 pasos:
+    </p>
+    <ol>
+      <li><strong>Flux (El pegamento químico):</strong> Aplica un poco de flux en las almohadillas. Esto limpia el cobre y ayuda a que el estaño fluya y se adhiera perfectamente.</li>
+      <li><strong>Colocación:</strong> Con una pinza fina de punta, coloca el componente SMD en su lugar exacto.</li>
+      <li><strong>Calor:</strong> Acerca la punta del soldador (previamente estañada con una gota de estaño) a la unión entre la almohadilla y el extremo del componente. El calor derretirá el estaño en milisegundos.</li>
+      <li><strong>Verificación Visual:</strong> Revisa la soldadura. Debe brillar y tener forma de pequeña <strong>"carpa" o montaña</strong>. Si parece una "bolita" redonda y opaca, es una soldadura fría (mal hecha) y debes rehacerla.</li>
+    </ol>
+
+    <!-- PUENTE HACIA LA IA (Ubicación estratégica) -->
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> la soldadura SMD y las
+        tolerancias exigen <strong>precisión</strong>. Si la IA recibe datos
+        imprecisos o con errores, sus resultados también serán imprecisos.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>📏 Las tolerancias: el arte de la precisión</h2>
+    <p>
+      Las resistencias tienen una tolerancia, es decir, un margen de error
+      (por ejemplo, ±5%). En una PCB, esa tolerancia es crítica.
+    </p>
+    <p>
+      Si el diseñador calculó una resistencia de 220Ω para proteger un LED, y la
+      resistencia real varía un 5% por su tolerancia, la corriente del circuito
+      cambiará ligeramente. Los ingenieros deben calcular las tolerancias de
+      todos los componentes para asegurarse de que el circuito funcione
+      perfectamente, incluso si las piezas varían un poco. <strong>La precisión
+      no es un lujo: es una necesidad.</strong>
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Diseño EDA y Prototipado Físico</h2>
+    <p>
+      Vas a diseñar tu PCB en EasyEDA y luego materializar tu diseño. Para evitar
+      los tiempos de espera de las fábricas (que pueden tardar semanas o meses),
+      usaremos una técnica de <strong>Prototipado Híbrido</strong>: simularemos la
+      fabricación en digital y soldaremos los componentes reales en una Placa
+      Perforada.
+    </p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con acceso a internet (EasyEDA).</li>
+      <li>Una Placa Perforada (Perfboard) de 5x7 cm.</li>
+      <li>Un cautín de lápiz (30W) con base.</li>
+      <li>Estaño, flux y una pinza fina.</li>
+      <li>Componentes: 1 LED, 1 resistencia de 330Ω, cables delgados.</li>
+      <li>Un retazo de placa vieja o una tira de práctica SMD (suministrada por el docente).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li><strong>Diseño Digital:</strong> Abre EasyEDA y dibuja el circuito de un LED con su resistencia. Traza las pistas de cobre.</li>
+      <li><strong>Generación del Gerber:</strong> Usa la herramienta de "Fabricación" (Fabrication) para generar el archivo Gerber. Puedes subirlo a la página de JLCPCB (sin comprarlo) solo para ver tu placa en 3D.</li>
+      <li><strong>Materialización Física:</strong> Toma tu Placa Perforada. Usando tu diseño en la pantalla como guía, inserta los componentes (LED y resistencia) por el lado liso y suéldalos por el lado de cobre, creando tus propias pistas con estaño o cables delgados.</li>
+      <li><strong>Práctica SMD:</strong> Con la supervisión del docente, toma una resistencia SMD de práctica y suéldala en el retazo de placa vieja. Usa el flux y verifica que la soldadura quede en forma de "carpa".</li>
+      <li><strong>Prueba final:</strong> Conecta una pila de 3V a tu placa perforada. ¿Enciende el LED?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1.5rem;">
+      <p><strong>⚠️ Seguridad:</strong> No olvides usar gafas de seguridad al recortar las patas del LED. Recuerda apagar el cautín cuando termines y dejarlo enfriar en su base.</p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> Has diseñado una PCB en el software (como los ingenieros) y has soldado un circuito real (como los técnicos). Esa combinación de habilidad digital y manual es exactamente lo que se necesita para crear hardware.</p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 De los relés a la era SMD</h2>
+    <p>
+      Antes de los años 80, los componentes se insertaban por agujeros y se soldaban por detrás. La tecnología SMD (Surface Mount Device) cambió las reglas: los componentes se pegan y sueldan sobre la superficie. Esto permitió que las máquinas de ensamblaje automático colocaran miles de componentes por hora, haciendo posible la producción masiva de celulares y computadoras.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la industria electrónica.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Arte de Soldar. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>El arte de soldar</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">💻</span><span><strong>El software:</strong> cómo se diseña una PCB en EasyEDA.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>El SMD:</strong> cómo soldar componentes del tamaño de un grano de arroz.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📏</span><span><strong>Las tolerancias:</strong> por qué la precisión es clave en la ingeniería.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+    <p>
+      <strong>🧠 Conexión con la IA: la precisión como lenguaje.</strong> Como
+      viste en esta misma lección, soldar un componente SMD requiere
+      <strong>precisión</strong>: si la soldadura queda mal, el circuito falla.
+      En la IA pasa igual: si el modelo recibe datos imprecisos (por ejemplo,
+      una foto borrosa o una etiqueta incorrecta), su respuesta será imprecisa.
+      La precisión no es un lujo del hardware; es la base de la inteligencia
+      artificial.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿por qué un error de tolerancia en un
+      componente físico (un poco más de resistencia) podría arruinar el
+      entrenamiento de un modelo de IA?
+    </p>
+  </div>  
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: el arte de la precisión</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Cómo se usa EasyEDA para diseñar una PCB y generar un archivo Gerber?</li>
+      <li>¿De dónde viene el nombre "Gerber" y qué capas incluye este archivo?</li>
+      <li>¿Por qué las pistas de cobre no pueden cruzarse en una PCB de una sola capa?</li>
+      <li>¿Cuál es la diferencia entre una soldadura en forma de "carpa" y una "bolita"?</li>
+      <li>¿Qué es la tolerancia y por qué es crucial en el diseño de circuitos?</li>
+      <li>¿Por qué la precisión en los componentes físicos (hardware) afecta la calidad de los datos que alimentan a una IA?</li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado el Laboratorio Integrador!</strong> Analizaste el diseño del futuro y entendiste los retos de la ingeniería moderna. Ahora eres consciente de que cada avance tecnológico comienza con una decisión de diseño.</p>
+    <div class="nav-estaciones-links">
+      <a href="../index.html" class="btn-estacion">🏠 Volver al portal principal</a>
+      <a href="index.html" class="btn-estacion">🔙 Volver al inicio de la lección</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -194,6 +194,14 @@
         para hacer sistemas más robustos.
       </p>
     </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> las computadoras que entrenan
+        inteligencia artificial reparten el trabajo como un delta reparte el
+        agua: cada brazo recibe su parte. Pero en un delta el agua se reparte
+        sola; en una computadora, el reparto lo decide el software.
+      </p>
+    </div>
   </section>
 
   <!-- Taller -->
@@ -280,14 +288,30 @@
       </li>
     </ol>
 
-    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+    <    <div class="highlight-box" style="border-left-color: #d97706; background: #fff8e1;">
       <p>
-        <strong>⚠️ Regla de oro antes de medir:</strong> verifica dos veces que
-        la punta roja esté en el puerto <strong>VΩmA</strong> (no en el 10A) y
-        que la perilla esté en el rango correcto. Un error de puerto puede dañar
-        el multímetro.
+        <strong>⚠️ La Regla de Oro del multímetro:</strong> No todos los componentes se miden igual. 
       </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li>
+          <strong>El voltímetro (V):</strong> Tiene una resistencia <em>infinitamente alta</em>. Se conecta en <strong>PARALELO</strong> con el componente. Es como poner un manómetro en una tubería: no interrumpe el flujo, solo mide la presión.
+        </li>
+        <li>
+          <strong>El amperímetro (A):</strong> Tiene una resistencia <em>casi cero</em>. Se conecta en <strong>SERIE</strong>, interrumpiendo el circuito para que la corriente fluya <em>a través del medidor</em>. Es como instalar un contador de agua: el agua debe pasar por dentro.
+        </li>
+      </ul>
     </div>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/medicion_voltaje_corriente.png" target="_blank" rel="noopener">
+        <img src="img/medicion_voltaje_corriente.png"
+             alt="Izquierda: Voltímetro conectado en paralelo a un LED. Derecha: Amperímetro conectado en serie con un LED y una resistencia." />
+      </a>
+      <figcaption>
+        Fig. 3: La diferencia visual. A la izquierda, el voltímetro se conecta en paralelo (sin abrir el circuito). A la derecha, el amperímetro se conecta en serie (abriendo el circuito).
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
 
     <figure class="figura-ruta figura-ruta--media">
       <a href="img/midiendo_voltaje.png" target="_blank" rel="noopener">
@@ -295,7 +319,7 @@
              alt="Multímetro midiendo el voltaje de una batería de 9V en paralelo" />
       </a>
       <figcaption>
-        Fig. 3: Medición de VOLTAJE. El multímetro se conecta en
+        Fig. 4: Medición de VOLTAJE. El multímetro se conecta en
         <strong>paralelo</strong> con el componente. El circuito puede estar
         encendido.
         <em>(Toca la imagen para ampliarla)</em>
@@ -475,7 +499,7 @@
            alt="Infografía: El río que se divide. Muestra la analogía hidráulica de serie y paralelo, y otros sistemas con múltiples caminos" />
     </a>
     <figcaption>
-      <strong>Fig. 4:</strong> <strong>🗺️ Tu mapa completo:</strong> antes de
+      <strong>Fig. 5:</strong> <strong>🗺️ Tu mapa completo:</strong> antes de
       escuchar el podcast, mira esta infografía. Resume los temas que acabas de
       recorrer: el río de un solo cauce, el delta con varios brazos y otros
       sistemas en paralelo. ¿Reconoces cada parte? ¿Cuál te resultó más útil?
@@ -531,9 +555,30 @@
       💡 Escúchenlo en familia y comenten qué sistemas de su vida diaria
       funcionan en paralelo.
     </p>
-
   </section>
 
+     <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p>
+        <strong>🧠 Conexión con la IA: un delta con un ingeniero que reparte el
+        agua.</strong> Una computadora que entrena inteligencia artificial
+        funciona como un <strong>delta de río</strong>: tiene miles de brazos
+        (llamados <strong>núcleos</strong>) que reciben cada uno su parte del
+        trabajo. Cada núcleo es como un pequeño procesador que hace una parte.
+        Pero a diferencia del delta, donde el agua se reparte sola, aquí es un
+        <strong>programa</strong> el que decide qué núcleo hace cada tarea. Es
+        como un ingeniero que abre y cierra las compuertas para que el agua
+        llegue a todos los brazos.
+      </p>
+      <p style="margin-top: 0.6rem;">
+        <strong>Pregunta:</strong> si el programa que reparte el trabajo se
+        equivoca y le da demasiada tarea a un solo núcleo, ¿qué crees que pasa
+        con el resto del trabajo?
+      </p>
+    </div>
+    <!-- Advertencia para el docente: en un delta el agua se reparte sola; en
+        una GPU el reparto lo decide el software. Decir "se parece", no "es
+        igual". -->
+        
   <!-- Cierre metacognitivo -->
   <section class="cierre-metacognitivo">
     <h3>🧠 Cierre: ríos y caminos</h3>

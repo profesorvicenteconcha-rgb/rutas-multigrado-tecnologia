@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La fábrica de magia — Grado 6°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado6.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+    <h1 style="margin-top: 0.6rem;">🟠 La fábrica de magia</h1>
+    <div class="sub">¿Cómo se convierte un dibujo en una placa real?</div>
+  </header>
+
+  <!-- Card 1: La PCB -->
+  <section class="card orange">
+    <h2>🎨 Del dibujo al objeto real: ¡Bienvenidos a las PCB!</h2>
+    <p>
+      Hasta ahora, tus circuitos han vivido "en el aire", sujetos con cables
+      sobre una protoboard. Pero, ¿has visto la placa verde que hay dentro de un
+      control remoto, un celular o un cargador?
+    </p>
+    <p>
+      Esa es una <strong>PCB</strong> (Printed Circuit Board o Placa de Circuito
+      Impreso).
+    </p>
+    <p>
+      Es como si tomaras tu dibujo de la protoboard y lo enviaras a una
+      <strong>imprenta mágica</strong>. Las líneas de tu dibujo se convierten
+      en <strong>pistas de cobre reales</strong>, grabadas permanentemente sobre
+      una placa de fibra de vidrio resistente. ¡Ya no necesitas cables sueltos!
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <!-- Guarda esta primera imagen como 'pcb_vacia.png' -->
+      <a href="img/pcb_vacia.png" target="_blank" rel="noopener">
+        <img src="img/pcb_vacia.png" alt="Render 3D de una placa PCB vacía de color verde, mostrando las pistas de cobre doradas y los agujeros plateados." />
+      </a>
+      <figcaption>
+        Fig. 1: Una PCB vacía. Observa las líneas doradas (pistas de cobre) que reemplazan a los cables y los pequeños agujeros plateados donde irán los componentes.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box">
+      <p>
+        <strong>💡 Idea clave:</strong> Una PCB es el "mapa del tesoro" definitivo de tu circuito. Es permanente, ordenado y profesional.
+      </p>
+    </div>
+  </section>
+
+  <!-- Card 2: Los SMD y el Puente de IA -->
+  <section class="card">
+    <h2>🤖 Los componentes SMD: magia diminuta</h2>
+    <p>
+      En la protoboard usabas componentes con "patas" largas que se metían en
+      los agujeros. Pero los aparatos modernos (como tu celular) son muy
+      delgados y esas patas ya no caben.
+    </p>
+    <p>
+      Por eso, la industria inventó los componentes <strong>SMD</strong> (Surface
+      Mount Device o Dispositivo de Montaje Superficial):
+    </p>
+    <ul>
+      <li>Son tan pequeños como un grano de arroz o una mota de polvo.</li>
+      <li>No tienen patas. Tienen pequeñas almohadillas metálicas que se sueldan directamente sobre la superficie de la placa.</li>
+      <li>Son tan diminutos y se colocan a una velocidad tan brutal que ningún humano podría hacerlo. <strong>¡Solo robots de alta precisión pueden lograrlo!</strong></li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <!-- Guarda la imagen con el nombre 'pcb_escuela_normal.png' en tu carpeta img/ -->
+      <a href="img/pcb_escuela_normal.png" target="_blank" rel="noopener">
+        <img src="img/pcb_escuela_normal.png" alt="Render 3D de una PCB verde con pistas doradas, chips y componentes SMD diminutos, con el nombre de la Escuela Normal Superior de Guacarí grabado en la placa." />
+      </a>
+      <figcaption>
+        Fig. 2: Una PCB moderna con componentes SMD. Observa cómo los chips (bloques negros) y las resistencias (bloques pequeños) se sueldan directamente sobre las pistas doradas. ¡Esta placa lleva el nombre de nuestra institución!
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <!-- PUENTE HACIA LA IA (Ubicación estratégica) -->
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> las máquinas colocan los
+        componentes SMD a una velocidad imposible para un humano. La IA también
+        automatiza tareas, pero necesita que un humano la supervise y le diga
+        qué hacer.
+      </p>
+    </div>
+  </section>
+
+  <section class="card slate">
+    <h2>🧪 Del diseño al archivo Gerber</h2>
+    <p>
+      El proceso comienza en un aplicativo de diseño en la computadora. Allí dibujas tu circuito, trazas las pistas y generas un archivo llamado <strong>Gerber</strong>, que contiene todas las instrucciones técnicas que entenderían las máquinas de una fábrica para grabar el cobre, perforar los agujeros y cortar la placa.
+    </p>
+    <p>
+      En clase trabajaremos en crear y revisar ese archivo <strong>Gerber</strong> dentro del aplicativo, sin necesidad de esperar envíos externos durante el periodo. Si más adelante algún estudiante o grupo desea enviarlo por su cuenta a fabricación, ya contará con el diseño listo.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Tu primer diseño y archivo Gerber</h2>
+    <p>Vas a usar un aplicativo web para diseñar una PCB sencilla y generar su archivo Gerber. No necesitas soldar ni esperar envíos externos, solo diseñar y verificar.</p>
+
+    <h3>🧰 Materiales</h3>
+    <ul>
+      <li>Un navegador web (Chrome, Firefox, etc.).</li>
+      <li>Acceso a internet (para usar EasyEDA o Tinkercad).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Abre un aplicativo de diseño de PCB (como EasyEDA o el diseñador de circuitos de Tinkercad).</li>
+      <li>Coloca una resistencia, un LED y una pila o conector de alimentación.</li>
+      <li>Une los componentes con pistas de cobre en lugar de cables.</li>
+      <li>Observa la vista previa de tu placa impresa y genera el archivo <strong>Gerber</strong> en el aplicativo.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia el futuro:</strong> En grados superiores, profundizarás en la soldadura y las pruebas físicas de circuitos. Por ahora, diseñar tu placa y generar su archivo Gerber te acerca al flujo real de la ingeniería electrónica.</p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
+      <p>
+        <strong>⚠️ Seguridad y protección:</strong>
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
+        <li style="margin-bottom: 0.4rem;">
+          <strong>Soldador:</strong> Si en el futuro usas un soldador, hazlo con la supervisión de un adulto y en un lugar ventilado (el humo del estaño es tóxico).
+        </li>
+        <li>
+          <strong>Estática:</strong> Los componentes electrónicos son muy sensibles a la electricidad estática de tu cuerpo. Antes de tocar un chip o un componente SMD, descarga tu estática tocando un objeto metálico grande (como un escritorio o una tubería). Los profesionales usan una <strong>pulsera antiestática</strong> conectada a tierra para evitar dañar los componentes.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 La historia de la placa verde</h2>
+    <p>
+      La primera PCB fue inventada en 1936 por Paul Eisler, un ingeniero austríaco. La llamó "placa de circuito impreso" porque usaba un proceso de impresión para grabar el cobre. En su época, nadie le vio utilidad. Pero 40 años después, cuando aparecieron las computadoras, su invento se volvió indispensable. ¡Hoy es la base de toda la electrónica!
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la electrónica.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de la Fábrica de Magia. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g6">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>La fábrica de magia</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en menos de 5 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🖨️</span><span><strong>Del dibujo a la placa:</strong> cómo se convierte una idea en pistas de cobre y un archivo Gerber.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>Los SMD:</strong> cómo los componentes se volvieron tan pequeños como un grano de arroz.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Paul Eisler:</strong> el inventor de la placa verde que hoy usamos todos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado6.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g6); background: #fff8e1;">
+    <p>
+      <strong>🧠 Conexión con la IA: automatización con supervisión.</strong> Como
+      viste en esta misma lección, las máquinas colocan los componentes SMD a
+      una velocidad increíble. Eso es <strong>automatización</strong>. Una
+      inteligencia artificial también automatiza tareas: puede escribir textos,
+      reconocer imágenes o conducir un coche. Pero al igual que la máquina que
+      suelda la PCB no sabe si el diseño está bien hecho, la IA no sabe si su
+      respuesta es correcta. Por eso, siempre necesita que un humano la
+      supervise.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si una máquina puede colocar 10.000
+      componentes por hora, ¿qué crees que pasaría si nadie revisara su trabajo
+      antes de enviar la placa a la tienda?
+    </p>
+  </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: tu primer paso en la fabricación</h3>
+
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Por qué se dice que una PCB es el <strong>"mapa del tesoro"</strong> definitivo de un circuito?</li>
+      <li>¿Qué son los componentes SMD y por qué son tan pequeños?</li>
+      <li>¿Cómo se pasa de tu dibujo en el aplicativo al archivo <strong>Gerber</strong>?</li>
+      <li>¿Por qué una máquina (o una IA) que automatiza la soldadura sigue necesitando supervisión humana?</li>
+    </ul>
+
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades de cierre y audio-guías pensadas para conversar en familia o con amigos de manera formativa, sin tarea obligatoria ni verificación. No se requiere firma.
+    </p>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g6); background: #fff8e1;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado la mirada curiosa de grado 6°!</strong> Descubriste cómo se convierte un dibujo en el diseño de una placa real y su archivo Gerber. Explora las demás miradas de esta sexta lección:</p>
+    <div class="nav-estaciones-links">
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <!-- LÍNEA DE TIEMPO DEL PERIODO (GRADO 6°) -->
+  <section class="card orange">
+    <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 6°</h2>
+    <p>Recorre las lecciones vistas en grado 6° durante este periodo para repasar o conectar conceptos:</p>
+    <ol style="line-height: 1.7;">
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado6.html">Fundamentos de electricidad y circuitos básicos (Grado 6°)</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado6.html">Interruptores, pulsadores y control inicial (Grado 6°)</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado6.html">Compuertas lógicas básicas y toma de decisiones (Grado 6°)</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado6.html">Estabilidad de señal: Pull-Up y Pull-Down (Grado 6°)</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado6.html">Propiedad del Inverso (Complemento) (Grado 6°)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">La fábrica de magia (Grado 6°)</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p class="version-footer">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

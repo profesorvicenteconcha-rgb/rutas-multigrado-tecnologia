@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El límite de la fuerza bruta — Grado 11°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
+    <h1 style="margin-top: 0.6rem;">🔴 El límite de la fuerza bruta</h1>
+    <div class="sub">El umbral de la mirada experta</div>
+  </header>
+
+  <!-- CARD 1: EL LÍMITE DE LA FUERZA BRUTA -->
+  <section class="card" style="border-left-color: var(--c-g11);">
+    <h2>🧮 Cuando probar todo deja de ser una opción</h2>
+    <p>
+        Una <strong>tabla de verdad</strong> permite comprobar el funcionamiento de
+        un circuito: se escriben todas las combinaciones posibles de las entradas y
+        se verifica la salida en cada caso. Para dos entradas (A y B), hay 4
+        combinaciones. Para tres entradas (A, B, C), hay 8. Es un método
+        impecable... mientras el número de variables sea pequeño.
+    </p>
+    <p>
+      Pero, ¿qué pasa si un sistema tiene <strong>64 variables</strong>? El
+      número de combinaciones posibles no es 64. Es
+      <strong>2<sup>64</sup></strong>, un número de veinte cifras
+      (aproximadamente 18.446.744.073.709.551.616). Si pudieras probar una
+      combinación por segundo, tardarías <strong>más de 584 mil millones de
+      años</strong> en terminar. El universo tiene 13.800 millones de años.
+    </p>
+    <p>
+      Ahí está el límite de la <strong>fuerza bruta</strong>: probar todo
+      funciona hasta que el problema crece. Y los sistemas reales crecen. Un
+      procesador moderno tiene miles de millones de transistores. Un sistema de
+      IA tiene millones de parámetros. La fuerza bruta no alcanza.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+      <p>
+        <strong>💡 La pregunta que cambia todo:</strong> si no puedes probar
+        todos los casos, ¿cómo puedes estar <strong>seguro</strong> de que un
+        sistema funciona? La respuesta es una sola: <strong>demostrando</strong>
+        que funciona, con reglas que se cumplen siempre, no con ejemplos que se
+        cumplen a veces.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/limite_fuerza_bruta.png" target="_blank" rel="noopener">
+        <div style="background: #fef2f2; border: 2px dashed var(--c-g11); border-radius: 10px; padding: 2rem; text-align: center;">
+          <p style="color: var(--c-g11); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
+          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la gráfica de la explosión combinatoria.</p>
+        </div>
+      </a>
+      <figcaption>
+        <strong>Fig. 1:</strong> La explosión combinatoria. Cada variable adicional duplica el número de casos a probar. La fuerza bruta deja de ser viable.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 2: LOS 5 AXIOMAS DE HUNTINGTON -->
+  <section class="card">
+    <h2>📐 Los 5 axiomas: las reglas del juego</h2>
+    <p>
+      Un <strong>axioma</strong> es una verdad que se acepta sin demostración y
+      que sirve como punto de partida para demostrar todo lo demás. En lógica
+      digital, los axiomas son las reglas mínimas que cualquier sistema binario
+      debe cumplir. Si un circuito las cumple, podemos <strong>demostrar</strong>
+      sus propiedades sin probar cada combinación.
+    </p>
+    <p>
+      En 1904, el matemático estadounidense <strong>Edward V. Huntington</strong>
+      formuló un conjunto de axiomas que describen el comportamiento del álgebra
+      binaria. Son cinco, y con ellos se puede construir toda la lógica digital.
+      Antes de verlos, una aclaración: <strong><span style="text-decoration: overline;">A</span></strong> (se lee "A barra" o "A complemento") es
+      el <strong>complemento</strong> de A. Si A = 0, entonces <span style="text-decoration: overline;">A</span> = 1; si A = 1,
+      entonces <span style="text-decoration: overline;">A</span> = 0.
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Axioma</th>
+            <th>Forma con suma (OR)</th>
+            <th>Forma con producto (AND)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>Cerradura</strong></td>
+            <td>A + B siempre es 0 o 1</td>
+            <td>A · B siempre es 0 o 1</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>Identidad</strong></td>
+            <td>A + 0 = A</td>
+            <td>A · 1 = A</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Conmutativa</strong></td>
+            <td>A + B = B + A</td>
+            <td>A · B = B · A</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>Distributiva</strong></td>
+            <td>A · (B + C) = A·B + A·C</td>
+            <td>A + (B·C) = (A+B) · (A+C)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>Complemento</strong></td>
+            <td>A + <span style="text-decoration: overline;">A</span> = 1</td>
+            <td>A · <span style="text-decoration: overline;">A</span> = 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 0.5rem;">
+      <p>
+        <strong>📌 Nota sobre la distributiva:</strong> en álgebra de Boole,
+        <strong>ambas</strong> distributivas se cumplen. En álgebra ordinaria
+        (con números), solo la primera. Esa es una de las diferencias clave
+        entre la lógica y la aritmética: en lógica, la suma se distribuye sobre
+        el producto, y el producto se distribuye sobre la suma.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 0.5rem;">
+      <p>
+        <strong>💡 ¿Por qué 1 + 1 = 1 en lógica?</strong> Porque la suma lógica
+        (OR) no es aritmética. Significa "si al menos una entrada es 1, la
+        salida es 1". No se acumula. Si A = 1 y B = 1, entonces A + B = 1,
+        porque la salida ya estaba encendida con la primera entrada. En
+        aritmética, 1 + 1 = 2; en lógica, 1 + 1 = 1. Son dos operaciones
+        distintas con el mismo símbolo.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+      <p>
+        <strong>💡 Lo que estos axiomas permiten:</strong> si un circuito
+        cumple los cinco, podemos <strong>demostrar</strong> que una compuerta
+        NOT funciona para <em>cualquier</em> entrada posible, sin necesidad de
+        probarla con 0 y con 1 por separado. La demostración cubre todos los
+        casos de una sola vez. Eso es lo que la tabla de verdad no puede hacer.
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/axiomas_huntington.png" target="_blank" rel="noopener">
+        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
+          <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
+          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irán los 5 axiomas con su representación en compuertas.</p>
+        </div>
+      </a>
+      <figcaption>
+        <strong>Fig. 2:</strong> Los 5 axiomas de Huntington. Cada uno tiene una forma con suma lógica (OR) y otra con producto lógico (AND).
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- CARD 3: TRADUCIR REGLAS A ECUACIONES -->
+  <section class="card">
+    <h2>🔤 Traducir reglas a ecuaciones</h2>
+    <p>
+      Los axiomas no son solo teoría. Son una herramienta para traducir reglas
+      del lenguaje natural a ecuaciones que un circuito puede ejecutar. Veamos
+      un ejemplo:
+    </p>
+    <p>
+      <em>"Un usuario puede pagar si firma el contrato Y tiene evidencia de
+      pago, O si hay una orden judicial."</em>
+    </p>
+    <p>
+      Eso se traduce a una ecuación lógica:
+    </p>
+
+    <div class="formula">
+      Pago = (Firma Y Evidencia) O OrdenJudicial
+    </div>
+
+    <p>
+      Y esa ecuación se implementa con compuertas: una AND para
+      <em>Firma Y Evidencia</em>, una OR para combinar ese resultado con
+      <em>OrdenJudicial</em>. La regla del mundo real se convierte en un
+      circuito. Y los axiomas garantizan que el circuito se comportará igual en
+      todos los casos posibles, no solo en los que probamos.
+    </p>
+
+    <!-- CIERRE / CONCLUSIÓN DE LA TARJETA (R-HTML-08) -->
+    <div class="highlight-box box-g11" style="margin-top: 1.5rem; border-left-color: var(--c-g11); background: #fef2f2;">
+      <p>
+        <strong>📌 Para concluir:</strong> las compuertas y las propiedades del Álgebra de Boole permiten expresar reglas de decisión con precisión y lograr la misma función usando menos componentes.
+      </p>
+      <p style="margin-top: 0.6rem;">
+        <strong>❓ Pregunta para tu bitácora:</strong> si un circuito tiene varias compuertas seguidas del mismo tipo, ¿cuándo conviene reorganizarlas o factorizarlas antes de armarlo en la protoboard?
+      </p>
+    </div>
+  </section>
+
+  <!-- CARD 4: COMPROBAR NO ES DEMOSTRAR -->
+  <section class="card">
+    <h2>🔍 Comprobar no es demostrar</h2>
+    <p>
+      <strong>Comprobar</strong> es probar casos. <strong>Demostrar</strong> es
+      probar que algo se cumple <em>siempre</em>. La diferencia parece sutil,
+      pero es enorme.
+    </p>
+
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Comprobar</th>
+            <th>Demostrar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pruebo 4 combinaciones de 2 variables.</td>
+            <td>Demuestro que la propiedad se cumple para cualquier combinación.</td>
+          </tr>
+          <tr>
+            <td>Funciona para los casos que probé.</td>
+            <td>Funciona para todos los casos posibles.</td>
+          </tr>
+          <tr>
+            <td>No escala: 64 variables = 2<sup>64</sup> casos.</td>
+            <td>Escala: una demostración cubre los 2<sup>64</sup> casos a la vez.</td>
+          </tr>
+          <tr>
+            <td>Es lo que hace la tabla de verdad.</td>
+            <td>Es lo que hacen los axiomas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      En la industria, esta diferencia es vital. Un sistema de frenos, un
+      marcapasos o un avión no pueden probarse en todas las condiciones
+      posibles: son demasiadas. Por eso se usan <strong>demostraciones
+      formales</strong>: se parte de axiomas y se demuestra que el sistema
+      cumple las propiedades de seguridad en todos los casos. Eso se llama
+      <strong>Verificación Formal de Modelos (VFM)</strong>.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/comprobar_vs_demostrar.png" target="_blank" rel="noopener">
+        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
+          <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
+          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la comparación visual entre comprobar y demostrar.</p>
+        </div>
+      </a>
+      <figcaption>
+        <strong>Fig. 3:</strong> Comprobar vs. demostrar. La tabla de verdad comprueba casos. Los axiomas demuestran propiedades.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- TALLER -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Los axiomas en acción</h2>
+    <p>
+      A lo largo de tres semanas, vas a explorar los axiomas, traducir reglas a
+      ecuaciones y analizar por qué la certeza matemática es la base de los
+      sistemas críticos.
+    </p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Bitácora.</li>
+      <li>Guía PDF.</li>
+      <li>Tabla impresa de los 5 axiomas de Huntington.</li>
+      <li>Computadora con navegador (para consultar el HTML y el podcast).</li>
+      <li><strong>Opcional (para la práctica física):</strong> protoboard, chips 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), cables, cargador USB de 5V.</li>
+    </ul>
+
+    <!-- BLOQUE DE SEGURIDAD UNIFICADO (R-SEG-01) -->
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> usa solo 3V o 5V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9V sin regulador: los chips 74xx operan a 5V. Si hay que cortar cables, hazlo sobre la mesa y usa gafas de seguridad para proteger tus ojos.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Protección de los chips (ESD):</strong> antes de tocar los chips, descarga la estática de tu cuerpo tocando un objeto metálico grande. Los chips son sensibles a la electricidad estática. No toques sus patitas con los dedos.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de energizar, verifica con el multímetro en modo continuidad que no haya cortocircuitos entre pines vecinos.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si un chip se calienta, desconecta la alimentación inmediatamente y avisa al docente. Si hay humo, desconecta la fuente y ventila el área. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>
+        <strong>💡 Si no consigues los chips:</strong> puedes montar el mismo
+        circuito en <strong>Tinkercad Circuits</strong> (gratuito, en línea).
+        Tinkercad incluye modelos de compuertas lógicas y chips 74xx. El
+        principio es el mismo: probar que el circuito cumple los axiomas y
+        verificar la tabla de verdad.
+      </p>
+    </div>
+
+    <h3>📅 Distribución del taller</h3>
+    <p>
+      Este taller se desarrolla en tres semanas consecutivas. No hay minutos
+      asignados: cada semana se avanza según el ritmo del grupo.
+    </p>
+
+    <h4>Semana 1: fundamentación y traducción</h4>
+    <ul>
+      <li>
+        <strong>Saberes previos:</strong> conversatorio «¿Qué pasa si un
+        circuito tiene 64 variables?». Introducir el límite de la fuerza bruta
+        y la necesidad de los axiomas.
+      </li>
+      <li>
+        <strong>Los 5 axiomas:</strong> presentación de los axiomas de
+        Huntington, uno por uno, con su ejemplo en compuertas.
+      </li>
+      <li>
+        <strong>Traducción en vivo:</strong> convertir una regla humana (por
+        ejemplo, «paga si firma Y tiene evidencia O hay orden judicial») en una
+        ecuación lógica usando los axiomas.
+      </li>
+      <li>
+        <strong>Cierre:</strong> asignar la lectura del HTML y el podcast.
+        Responder en la bitácora: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para
+        qué me sirve?
+      </li>
+    </ul>
+
+    <h4>Semana 2: profundización</h4>
+    <ul>
+      <li>
+        <strong>Retroalimentación:</strong> resolver dudas de la lectura y del
+        podcast.
+      </li>
+      <li>
+        <strong>Taller «¿Por qué existen los axiomas?»:</strong> analizar cómo
+        los 5 axiomas garantizan que una compuerta NOT (7404) funcione en todos
+        los casos posibles. Comparar esa demostración con la tabla de verdad.
+      </li>
+      <li>
+        <strong>Práctica opcional:</strong> montar la compuerta NOT 7404 en
+        protoboard y verificar su comportamiento. Comparar lo observado con lo
+        que predicen los axiomas.
+      </li>
+      <li>
+        <strong>Cierre:</strong> registrar en la bitácora. Responder: ¿Qué
+        descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?
+      </li>
+    </ul>
+
+    <h4>Semana 3: síntesis y evaluación</h4>
+    <ul>
+      <li>
+        <strong>Repaso general:</strong> resolución de dudas y síntesis de los
+        5 axiomas.
+      </li>
+      <li>
+        <strong>Evaluación formativa:</strong> quiz o taller escrito sobre los
+        axiomas y la traducción de reglas.
+      </li>
+      <li>
+        <strong>Reflexión:</strong> «¿Cómo le explicarías a un estudiante de
+        primaria que 1 + 1 = 1 es válido en lógica?». Esta pregunta conecta los
+        axiomas con la dimensión docente de la Escuela Normal.
+      </li>
+      <li>
+        <strong>Conexión con la IA:</strong> la Verificación Formal de Modelos
+        (VFM) en sistemas críticos. Ejemplo: los frenos de un vehículo
+        autónomo, donde un error de lógica puede costar vidas.
+      </li>
+      <li>
+        <strong>Metacognición final:</strong> «¿Qué descubrí hoy?», «¿Qué me
+        costó más?», «¿Para qué me sirve?».
+      </li>
+    </ul>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;">
+      <strong>⚠️ Recuerda:</strong> nunca conectes la alimentación hasta haber
+      verificado con el multímetro que no hay cortocircuitos entre pines
+      vecinos. Si un chip se calienta, desconecta inmediatamente.
+    </p>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El hombre que puso reglas al álgebra</h2>
+    <p>
+      En 1904, el matemático estadounidense <strong>Edward V. Huntington</strong>
+      formuló un conjunto de axiomas que describen el comportamiento del álgebra
+      binaria. Son cinco, y con ellos se puede construir toda la lógica digital.
+      Antes de verlos, una aclaración: <strong><span style="text-decoration: overline;">A</span></strong> (se lee "A barra" o "A complemento") es
+      el <strong>complemento</strong> de A. Si A = 0, entonces <span style="text-decoration: overline;">A</span> = 1; si A = 1,
+      entonces <span style="text-decoration: overline;">A</span> = 0.
+    </p>
+    <p>
+      Huntington no inventó el álgebra binaria (eso lo había hecho George Boole
+      en 1854). Lo que hizo fue <strong>axiomatizarla</strong>: convertirla en un
+      sistema formal con reglas explícitas, verificables y suficientes. Gracias
+      a su trabajo, los ingenieros pudieron demostrar propiedades de sus
+      circuitos sin probar cada caso. 
+    </p>
+    <p>
+      Los 5 axiomas que llevan su nombre son la base de toda la electrónica
+      digital moderna. Cada vez que un ingeniero demuestra que un chip funciona,
+      está usando los axiomas de Huntington, aunque no lo sepa.
+    </p>
+    <span class="fuente">Fuente: archivos históricos de la American Mathematical Society y de la historia de la lógica.</span>
+  </section>
+
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: La batalla contra los rayos cósmicos.</strong> 
+      En la lógica pura, si demuestras que un circuito es correcto usando los axiomas, el circuito debería funcionar siempre. Sin embargo, en el mundo físico (la Ingeniería y la Física), ningún sistema es perfecto. Los chips de las computadoras pueden fallar si son golpeados por un rayo cósmico (partículas de alta energía que vienen del espacio y chocan contra la Tierra). Cuando esto pasa, un "1" puede convertirse mágicamente en un "0", alterando el resultado de una operación. Por eso, los ingenieros que diseñan sistemas críticos (como los de los aviones o los bancos) no solo demuestran la lógica; también diseñan protecciones físicas para que los rayos cósmicos no arruinen los cálculos. ¿Sabías que a veces la naturaleza física le gana a la lógica perfecta?
+    </p>
+  </div>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g11); background: #fef2f2; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Límite de la Fuerza Bruta. Mientras tanto, repasa los conceptos con la tabla de axiomas y los ejemplos del taller.</p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
+      <h3>El límite de la fuerza bruta</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre por qué los axiomas son la herramienta que la fuerza bruta no puede reemplazar:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>El límite:</strong> por qué 2<sup>64</sup> combinaciones son imposibles de probar.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>Los axiomas:</strong> las 5 reglas que garantizan que un circuito funciona siempre.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>Comprobar vs. demostrar:</strong> la diferencia que separa a un técnico de un ingeniero.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado11.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+  </section>
+
+  <!-- BLOQUE IA (R-HTML-07 autocontenido) -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+    <p>
+      <strong>🧠 Conexión con la IA: la certeza como base de la confianza.</strong>
+      Los axiomas permiten <strong>demostrar</strong> que un sistema funciona en todos los casos posibles, sin necesidad de probarlos uno por uno. Esa es la base de la <strong>Verificación Formal de Modelos (VFM)</strong>: una técnica que se usa en sistemas críticos donde un error es inaceptable. Los frenos de un vehículo autónomo, el control de un marcapasos o el software de un avión no pueden probarse en todas las condiciones reales. Por eso se demuestra matemáticamente que cumplen las propiedades de seguridad. En la IA, la VFM es un campo activo de investigación: ¿cómo demostrar que un sistema de IA nunca tomará una decisión peligrosa? La respuesta no está en probar más casos, sino en demostrar que se cumplen las propiedades.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> si los axiomas garantizan que una compuerta funciona para cualquier entrada posible, ¿por qué esa certeza es más valiosa que la comprobación en un sistema crítico como los frenos de un vehículo autónomo?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero experto</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El límite de la fuerza bruta:</strong> ¿Por qué la tabla de verdad deja de ser suficiente cuando el sistema crece (por ejemplo, con 64 variables)?</li>
+      <li><strong>Los 5 axiomas de Huntington:</strong> ¿Cuáles son y qué permite cada uno? ¿Por qué son la base de la lógica digital?</li>
+      <li><strong>Comprobar vs. demostrar:</strong> ¿Cuál es la diferencia entre estos dos conceptos? ¿Por qué es vital para los sistemas críticos?</li>
+      <li><strong>De la regla a la ecuación:</strong> ¿Cómo se traduce una regla del lenguaje natural a una ecuación lógica y luego a un circuito?</li>
+      <li><strong>El diseño de interruptores (Dato STEAM):</strong> ¿Qué pasa cuando un rayo cósmico altera un bit? ¿Por qué la física puede afectar la lógica perfecta?</li>
+      <li><strong>La conexión con la IA:</strong> Si los modelos de IA se basan en millones de operaciones lógicas, ¿qué desafío representa para la IA que los componentes físicos (el hardware) puedan fallar por causas naturales?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <!-- INFO FAMILIA (R-FAM-03) -->
+  <section class="info-familia">
+    <h3>🏡 La certeza que no depende de probar todo</h3>
+    <p>
+      En algún momento de la semana, su hija o hijo se enfrentó a una pregunta
+      incómoda: ¿cómo estar seguros de que algo funciona si no podemos probarlo
+      en todos los casos posibles? La respuesta que exploramos fue la
+      demostración: apoyarse en reglas que se cumplen siempre, no en ejemplos que
+      se cumplen a veces. Es una idea que aparece en la vida diaria: un freno, un
+      marcapasos, un avión. Una conversación posible en casa: ¿qué cosas de
+      nuestra vida cotidiana necesitan estar "demostradas" y no solo "probadas"?
+      No hay tarea, ni firma, ni formato. Solo una pregunta para pensar juntos.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g11">
+      <strong>🔴 Entraste al umbral de la mirada experta.</strong> Los otros cinco enfoques te esperan.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html"  class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Versión 3.0 — Noviembre de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

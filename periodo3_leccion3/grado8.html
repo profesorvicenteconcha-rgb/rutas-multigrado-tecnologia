@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las tablas y las gráficas — Grado 8°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+    <h1 style="margin-top: 0.6rem;">🟣 Las tablas y las gráficas</h1>
+    <div class="sub">La estructura detrás de los datos</div>
+  </header>
+
+  <section class="card purple">
+    <h2>📊 ¿Qué es un conjunto de datos?</h2>
+    <p>
+      Un <strong>conjunto de datos</strong> (o <em>dataset</em>) es una colección organizada de información. Puede ser una tabla, una lista o una base de datos. Lo importante es que esté estructurado: que cada dato ocupe un lugar y tenga un significado.
+    </p>
+    <p>
+      Imagina que quieres analizar la temperatura de tu ciudad durante un mes. Si solo tienes los números sueltos, no puedes hacer nada con ellos. Pero si los organizas en una tabla, con columnas para la fecha y la temperatura, puedes empezar a buscar patrones.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
+      <p>
+        <strong>💡 Idea clave:</strong> Un conjunto de datos es como una biblioteca: cuanto mejor organizado está, más fácil es encontrar lo que buscas.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📋 Tablas: la estructura básica</h2>
+    <p>
+      La tabla es la estructura más común para organizar datos. Tiene <strong>filas</strong> (cada registro) y <strong>columnas</strong> (cada variable). Así:
+    </p>
+    <div class="tabla-scroll">
+      <table style="max-width: 500px; margin: 20px auto;">
+        <thead><tr><th>Fecha</th><th>Temperatura</th><th>Humedad</th></tr></thead>
+        <tbody>
+          <tr><td>1 de octubre</td><td>22°C</td><td>70%</td></tr>
+          <tr><td>2 de octubre</td><td>23°C</td><td>68%</td></tr>
+          <tr><td>3 de octubre</td><td>25°C</td><td>60%</td></tr>
+          <tr><td>4 de octubre</td><td>24°C</td><td>62%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Con una tabla así, puedes comparar variables y hacer cálculos: ¿cuál fue el promedio de temperatura? ¿Qué día hubo más humedad?
+    </p>
+  </section>
+
+  <section class="card slate">
+    <h2>📈 Gráficas: la estructura visual</h2>
+    <p>
+      Una <strong>gráfica</strong> convierte una tabla en una imagen. Eso permite ver patrones de un vistazo: tendencias, picos, caídas. Es la forma más rápida de comunicar lo que los datos dicen.
+    </p>
+    <p>
+      En MakeCode, puedes usar la opción <strong>"Mostrar datos" (Show Data)</strong> para generar una gráfica en tiempo real mientras el programa registra los valores de un sensor.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/grafica_datos_makecode.png" target="_blank" rel="noopener">
+        <img src="img/grafica_datos_makecode.png" alt="Gráfica generada en MakeCode con datos de temperatura" />
+      </a>
+      <figcaption>
+        Fig. 1: Gráfica generada en MakeCode. Cada punto es un dato; la línea muestra la tendencia.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
+      <p>
+        <strong>📖 ¿Qué es un patrón?</strong> Un patrón es una regularidad en los datos. Por ejemplo: "la temperatura sube al mediodía". Los patrones no son exactos, pero son tendencias que se repiten.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔢 Listas y variables: la estructura en el código</h2>
+    <p>
+      En programación, los datos también se organizan. Las <strong>variables</strong> guardan un solo valor, mientras que las <strong>listas</strong> guardan una colección de valores. Así, puedes guardar todos los datos de temperatura en una lista y recorrerlos para calcular promedios o encontrar máximos.
+    </p>
+    <p>
+      En MakeCode, la categoría "Datos" tiene bloques para crear listas, agregar elementos y recorrerlas. Esa es la estructura que usan los programas para procesar información.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Registrando y visualizando datos</h2>
+    <p>Vas a registrar los datos de un sensor y visualizarlos en una gráfica.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con navegador (para MakeCode).</li>
+      <li>Micro:bit (opcional; el simulador funciona igual).</li>
+      <li>Cable USB (si usas la micro:bit física).</li>
+      <li>Cuaderno de bitácora.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li>Crea un programa que registre la temperatura cada 5 segundos.</li>
+      <li>Ejecuta el programa y activa la opción "Mostrar datos" (Show Data).</li>
+      <li>Observa la gráfica que se genera en tiempo real.</li>
+      <li>Anota en tu bitácora los valores que aparecen y describe la tendencia: ¿sube, baja o se mantiene?</li>
+      <li>Cambia el sensor (por ejemplo, usa el nivel de luz) y repite el experimento.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>🚀 Puente hacia la IA:</strong> Acabas de organizar los datos y visualizarlos. Ese es el paso previo a cualquier análisis de datos. Los modelos de IA usan conjuntos de datos (datasets) organizados de esta misma forma para entrenarse.</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Si usas la micro:bit física, manipúlala con cuidado.</p>
+  </section>
+  
+  <section class="capsula-edison">
+    <h2>📜 De los Pinakes al orden digital</h2>
+    <p>
+      El trabajo de <strong>Calímaco de Cirene</strong> es la prueba perfecta de que la "tecnología" no solo se compone de circuitos, silicio o código, sino también de <strong>estructuras mentales e ideas organizativas</strong>.
+    </p>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      🔍 El verdadero valor de los metadatos
+    </h3>
+    <p>
+      Sin los <em>Pinakes</em>, la Biblioteca de Alejandría habría sido simplemente un almacén gigante de papiros. Lo revolucionario de su sistema no fue guardar la información, sino crear <strong>datos sobre los datos</strong> (lo que hoy llamamos <em>metadatos</em>):
+    </p>
+    <ul>
+      <li><strong>Autor y título:</strong> identificación única del recurso.</li>
+      <li><strong>Tema o categoría:</strong> agrupación lógica para facilitar la búsqueda.</li>
+      <li><strong>Primeras palabras (íncipit):</strong> un identificador inequívoco para verificar que el texto fuera el correcto, similar a un código de control o <em>hash</em> moderno.</li>
+    </ul>
+
+    <h3 style="color: #92400e; font-size: 1rem; margin-top: 1.2rem;">
+      💻 Un hilo conductor que llega a la programación
+    </h3>
+     <p>
+      Cuando organizas los datos de la micro:bit en una tabla con columnas (Tiempo, Temperatura, Luminosidad), estás aplicando el principio de Calímaco. Ese tipo de tabla se puede guardar en un archivo llamado <strong>CSV</strong> (del inglés <em>Comma-Separated Values</em>, o "valores separados por comas"), que es un formato muy usado en la ciencia de datos y la IA. Es un archivo de texto simple en el que cada fila es un registro y cada columna está separada por una coma.
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #d97706; background: #fff8e1; margin-top: 1rem;">
+      <p>
+        <strong>💡 La conexión con la IA:</strong> Incluso las bases de datos de los motores de búsqueda modernos e inteligencias artificiales dependen de índices y metadatos para encontrar la respuesta correcta entre miles de millones de registros en milisegundos.
+      </p>
+    </div>
+
+    <p style="margin-top: 1.2rem; font-style: italic;">
+      ¿No te parece increíble cómo una idea de hace más de 2.000 años sigue siendo el motor de la tecnología más avanzada?
+    </p>
+    <span class="fuente">Fuentes: archivos históricos de la Biblioteca de Alejandría.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual de las tablas y las gráficas. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g8">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <h3>Las tablas y las gráficas</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📊</span><span><strong>Los conjuntos de datos:</strong> qué son y por qué necesitan estructura.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📈</span><span><strong>Las gráficas:</strong> cómo ver patrones de un vistazo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Calímaco:</strong> el inventor del primer sistema de metadatos.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado8.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: pensar como ingeniero de datos</h3>
+    <ul>
+      <li>¿Qué es un conjunto de datos?</li>
+      <li>¿Cuál es la diferencia entre una tabla y una gráfica?</li>
+      <li>¿Por qué las listas son útiles en programación?</li>
+      <li>¿Qué parte de la infografía te resultó más útil como repaso? ¿Por qué?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #f5f3ff; border-left: 4px solid var(--c-g8); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>🟣 Organizaste los datos en tablas y gráficas.</strong> Los otros tres enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado7.html" class="btn-estacion">🔵 Mirada comparativa (Grado 7°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

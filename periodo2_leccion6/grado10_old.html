@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El diseño del futuro — Grado 10°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+    <h1 style="margin-top: 0.6rem;">🟢 El diseño del futuro</h1>
+    <div class="sub">Tolerancias, fabricación industrial y el rol de la IA</div>
+  </header>
+
+  <section class="card green">
+    <h2>🏭 De la idea al silicio: la cadena de valor</h2>
+    <p>
+      Diseñar una PCB es solo el primer eslabón de una cadena de fabricación global. En la industria de la IA, el proceso es aún más complejo. Google, por ejemplo, no usa tarjetas gráficas genéricas para entrenar a Gemini: diseña sus propios chips llamados <strong>TPUs</strong> (Tensor Processing Units). 
+    </p>
+    <p>
+      El flujo es fascinante: los ingenieros de Google diseñan la arquitectura del chip, la envían a fundiciones como <strong>TSMC</strong> (donde se graban transistores a escala nanométrica con luz ultravioleta), y luego ese chip se monta en una <strong>PCB de múltiples capas</strong> con memorias de alta velocidad y refrigeración líquida. Finalmente, miles de esas PCBs se conectan en clústeres masivos para entrenar la IA.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/tpu_google.png" target="_blank" rel="noopener">
+        <img src="img/tpu_google.png" alt="Esquema de un TPU de Google montado en una PCB de alta complejidad" />
+      </a>
+      <figcaption>
+        Fig. 1: Un TPU de Google. El chip de silicio se monta sobre una PCB que integra memorias y sistemas de refrigeración.
+        <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <!-- EXPLICACIÓN DE LAS CAPAS DE TIERRA -->
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>
+        <strong>💡 El secreto de las PCBs profesionales: Las Capas de Tierra.</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Un enemigo silencioso de los circuitos es el <strong>ruido electromagnético (EMI)</strong>. Cuando las señales de alta frecuencia viajan por las pistas, actúan como pequeñas antenas y pueden interferir entre sí, arruinando los datos o haciendo que el circuito falle.
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Para combatirlo, los ingenieros no solo trazan pistas: en las PCBs profesionales, a menudo llenan toda una capa interna de la placa con cobre conectado a tierra (GND). Esta <strong>capa de tierra</strong> (Ground Plane) actúa como un escudo invisible que absorbe el ruido y protege las señales. Es la diferencia entre una placa de aficionado y una placa industrial.
+      </p>
+    </div>
+  </section>    
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+      <p><strong>💡 La conexión con tu proyecto:</strong> El proceso que estás viviendo (diseñar, simular, exportar el Gerber) es una versión simplificada del mismo flujo que usan Google y TSMC. Tu primera PCB es el primer eslabón de esa cadena.</p>
+    </div>
+
+    <!-- PUENTE HACIA LA IA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> el diseño de una PCB es solo un
+        eslabón en una <strong>cadena de valor</strong> global. La IA está
+        presente en toda la cadena: desde el diseño generativo hasta el
+        entrenamiento en los centros de datos.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⚖️ Las tolerancias: el arte de lo imperfecto</h2>
+    <p>
+      En el mundo real, ningún componente es perfecto. Una resistencia de 220Ω puede variar entre 209Ω y 231Ω (tolerancia del ±5%). En una PCB, esas variaciones se acumulan. Un diseñador debe calcular si el circuito seguirá funcionando a pesar de las tolerancias.
+    </p>
+    <p>
+      En los circuitos de alta precisión (como los de un marcapasos o un dron), se usan componentes de tolerancia ±1% (serie E96) y se realizan <strong>simulaciones por computadora</strong> que prueban miles de combinaciones de valores para predecir el comportamiento del circuito ante las variaciones.
+    </p>    
+
+
+  </section>
+
+  <section class="card slate">
+    <h2>🤖 La IA en el diseño de PCBs</h2>
+    <p>
+      Hoy en día, la inteligencia artificial está revolucionando el diseño de circuitos. Existen herramientas que, a partir de un esquema eléctrico, generan automáticamente el ruteo de las pistas (el "layout") optimizando el espacio y minimizando las interferencias. 
+    </p>
+    <p>
+      Sin embargo, la IA no reemplaza al ingeniero: lo asiste. El criterio humano sigue siendo necesario para decidir qué componentes usar, cómo distribuir la energía y qué tolerancias son aceptables. La IA acelera el proceso, pero la responsabilidad ética y técnica sigue siendo humana.
+    </p>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Del simulador a la placa física (Sistema Lógico)</h2>
+    <p>
+      Vas a analizar las tolerancias de un circuito y luego materializarás tu
+      diseño. Para garantizar que tengas una práctica física real y evitar
+      depender de los tiempos de envío de las fábricas (que pueden tardar
+      semanas), usaremos el <strong>Prototipado Híbrido</strong>: simularemos en
+      digital y construiremos en una Placa Perforada (Perfboard).
+    </p>
+
+    <!-- PROTOCOLO DE SEGURIDAD (SG-SST) -->
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-bottom: 1.5rem;">
+      <h3 style="margin-top: 0; color: #991b1b; font-size: 1.1rem;">⚠️ Protocolo de Seguridad: Laboratorio de Precisión</h3>
+      <p style="color: #991b1b; font-size: 0.95rem;">
+        En un laboratorio de electrónica y precisión, la seguridad es responsabilidad de todos. Sigue estas normas:
+      </p>
+      <ul style="margin-top: 0.6rem; margin-bottom: 0; color: #991b1b;">
+        <li style="margin-bottom: 0.5rem;"><strong>Protección visual:</strong> Usa siempre <strong>gafas de seguridad</strong> al recortar terminales. Las esquirlas metálicas pueden causar lesiones oculares.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Control de estática (ESD):</strong> Descarga tu estática tocando un objeto metálico grande antes de tocar los chips de tu placa.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Verificación de polaridad:</strong> Antes de energizar, verifica tres veces la polaridad de la fuente.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Manejo del soldador:</strong> Sujétalo como un lápiz. Nunca toques la punta metálica (alcanza 300°C). Trabaja en un lugar ventilado.</li>
+      </ul>
+    </div>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Computadora con acceso a internet (EasyEDA o Tinkercad).</li>
+      <li>Calculadora (o el celular).</li>
+      <li>Una Placa Perforada (Perfboard) de 5x7 cm.</li>
+      <li>Un cautín de lápiz (30W) con base, estaño, flux, pinza fina y alicate de corte.</li>
+      <li><strong>El sistema lógico:</strong> Un chip lógico (ej. 7408 AND o 7432 OR), un <strong>zócalo DIP de 14 pines</strong>, 2 pulsadores, 1 LED, 1 resistencia de 330Ω y cables delgados.</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li><strong>Cálculo de tolerancias:</strong> Si tienes una resistencia de 330Ω con tolerancia ±5%, ¿cuál es el rango de corriente que puede circular si la fuente es de 5V y el LED consume 2V? Calcula el mínimo y el máximo.</li>
+      <li><strong>Diseño del sistema lógico:</strong> En EasyEDA, dibuja el esquema de una compuerta lógica (AND u OR) con sus dos pulsadores de entrada, el chip y el LED de salida. Traza las pistas y genera el archivo Gerber.</li>
+      <li><strong>Materialización física (El prototipo):</strong>
+        <ul style="margin-top: 0.4rem;">
+          <li>Inserta el <strong>zócalo del chip</strong>, los pulsadores, la resistencia y el LED por el lado liso de la Placa Perforada.</li>
+          <li>Dobla suavemente las patitas por el lado del cobre y suéldalas.</li>
+          <li>Crea las "pistas" con cables delgados o estaño, uniendo las almohadillas según tu diseño en EasyEDA. ¡Evita los puentes accidentales!</li>
+          <li><strong>No sueldes el chip directamente:</strong> una vez sueldes el zócalo, inserta el chip con cuidado respetando la muesca de orientación.</li>
+          <li>Recorta el exceso de las patitas con el alicate. <strong>⚠️ Usa las gafas de seguridad.</strong></li>
+        </ul>
+      </li>
+      <li><strong>Práctica SMD:</strong> Con la supervisión del docente, suelda una resistencia SMD de práctica en un retazo de placa vieja, aplicando el flux y verificando la forma de "carpa".</li>
+      <li><strong>Prueba final:</strong> Conecta una pila de 5V. ¿Se comporta el LED según la tabla de verdad de tu compuerta (AND u OR)?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> Has analizado cómo las tolerancias afectan el rendimiento de un circuito, has diseñado un sistema lógico en software y lo has soldado en hardware real. Esa combinación de habilidad digital y manual es exactamente lo que se necesita para crear la infraestructura física que hace funcionar a la IA.</p>
+    </div>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 De los relés a la IA</h2>
+    <p>
+      Claude Shannon, un ingeniero del MIT, escribió en 1937 la tesis más famosa del siglo XX: demostró que el Álgebra de Boole (matemáticas) y los circuitos de relés (electricidad) eran exactamente lo mismo. Ese día nació la electrónica digital. Hoy, la IA moderna se basa en esos mismos fundamentos. Aunque los modelos de lenguaje parezcan magia, en el fondo son billones de operaciones lógicas ejecutadas por compuertas que descienden de aquellos primeros interruptores.
+    </p>
+    <span class="fuente">Fuentes: archivos históricos del MIT y la historia de la computación.</span>
+  </section>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g10); background: #f0fdf4; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Diseño del Futuro. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g10">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 4</span>
+      <h3>El diseño del futuro</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 7 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏭</span><span><strong>La cadena de valor:</strong> cómo se fabrica un TPU desde el diseño hasta el clúster.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚖️</span><span><strong>Las tolerancias:</strong> cómo afectan el rendimiento de un circuito real.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🤖</span><span><strong>La IA en el diseño:</strong> cómo las herramientas modernas asisten a los ingenieros.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+      <p>
+        <strong>🧠 Conexión con la IA: el eslabón de la cadena de valor.</strong>
+        Como viste en esta misma lección, fabricar un TPU para entrenar IA no es
+        un acto aislado: es parte de una <strong>cadena de valor</strong> que
+        incluye diseño, fabricación en TSMC, ensamblaje en PCB y refrigeración en
+        centros de datos. La IA no flota en la nube; depende de toda esa cadena
+        física. Y en cada eslabón, los ingenieros toman decisiones éticas y
+        técnicas: ¿qué tolerancia aceptar? ¿cuánto gastar en refrigeración?
+        ¿cómo reducir el impacto ambiental?
+      </p>
+      <p style="margin-top: 0.6rem;">
+        <strong>Pregunta:</strong> si toda la cadena de valor de la IA tiene un
+        costo energético y ambiental, ¿qué <strong>compromiso</strong> enfrenta
+        una empresa como Google: diseñar chips más potentes pero más caros, o
+        diseñar chips más eficientes pero más lentos?
+      </p>
+    </div>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: el futuro de la ingeniería</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Cómo ayuda una <strong>capa de tierra (Ground Plane)</strong> a proteger un circuito del ruido electromagnético?</li>
+      <li>¿Por qué el diseño de una PCB es solo un eslabón en la <strong>cadena de valor</strong> que hace posible la IA (TPUs)?</li>
+      <li>¿Por qué es necesario usar un <strong>zócalo</strong> antes de soldar un chip lógico en una placa perforada?</li>
+      <li>¿Qué compromiso ético y técnico enfrentan las empresas al diseñar la cadena de valor de la IA (potencia vs. eficiencia ambiental)?</li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado el Laboratorio Integrador!</strong> Analizaste el diseño del futuro y entendiste los retos de la ingeniería moderna. Ahora eres consciente de que cada avance tecnológico comienza con una decisión de diseño.</p>
+    <div class="nav-estaciones-links">
+      <a href="../index.html" class="btn-estacion">🏠 Volver al portal principal</a>
+      <a href="index.html" class="btn-estacion">🔙 Volver al inicio de la lección</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+  </footer>
+</div>
+</body>
+</html>

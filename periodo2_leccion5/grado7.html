@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El ancla al piso y al techo — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🔵 El ancla al piso y al techo</h1>
+    <div class="sub">Pull-Down vs. Pull-Up</div>
+  </header>
+
+  <section class="card blue">
+    <h2>⚓ Dos formas de anclar una señal</h2>
+    <p>
+      Imagina un cable que no está conectado ni a positivo ni a negativo.
+      Decimos que está <strong>flotando</strong>. En ese estado, actúa como una
+      antena que capta el ruido del ambiente y vuelve loco al circuito.
+    </p>
+    <p>
+      Para evitarlo, debemos atar el cable a un lugar seguro. En electrónica,
+      tenemos dos opciones: atarlo al piso (0V) o al techo (VCC). A estas
+      configuraciones se les llama <strong>Pull-Down</strong> y
+      <strong>Pull-Up</strong>.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ El Pull-Down (Ancla al piso)</h2>
+    <p>
+      Es la configuración que usamos normalmente. La resistencia de 10kΩ va desde el cable de señal hasta el negativo (GND). 
+    </p>
+    <p>
+      Cuando el pulsador está suelto, la resistencia "tira" de la señal hacia abajo (0V). Cuando presionas, la alimentación positiva empuja con más fuerza y la señal sube a 1.
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/esquema_pull_down.png" target="_blank" rel="noopener">
+        <img src="img/esquema_pull_down.png" alt="Esquema eléctrico de una resistencia Pull-Down" />
+      </a>
+      <figcaption>Fig. 1: Esquema Pull-Down. La resistencia está conectada a tierra. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card slate">
+    <h2>⬆️ El Pull-Up (Ancla al techo)</h2>
+    <p>
+      Es el estándar en la industria. La resistencia de 10kΩ va desde el cable de señal hasta el positivo (VCC).
+    </p>
+    <p>
+      Cuando el pulsador está suelto, la resistencia "tira" de la señal hacia arriba (VCC). Cuando presionas, conectas a tierra y la señal cae a 0. ¡La lógica se invierte!
+    </p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/esquema_pull_up.png" target="_blank" rel="noopener">
+        <img src="img/esquema_pull_up.png" alt="Esquema eléctrico de una resistencia Pull-Up" />
+      </a>
+      <figcaption>Fig. 2: Esquema Pull-Up. La resistencia está conectada a VCC. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="card">
+    <h2>⚖️ El estado de reposo: ¿0 o 1?</h2>
+    <p>
+      La diferencia fundamental entre Pull-Down y Pull-Up está en qué pasa cuando <strong>nadie toca el botón</strong> (el estado de reposo). Observa cómo cambia la posición de la resistencia tanto en los montajes alimentados por USB (5V) como en los esquemas con interruptor DIP:
+    </p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Para qué sirven realmente?</strong> Las resistencias Pull-Up y Pull-Down no están diseñadas para encender un LED, sino para <strong>estabilizar la señal de entrada a un chip o microcontrolador</strong> (como un Arduino o un chip 7404). El LED que ves en el circuito es solo un <strong>testigo</strong>: una ayuda visual para que puedas ver el estado de la señal (1 o 0) sin necesidad de un multímetro. En un circuito real, esa señal iría directamente al pin de un chip.
+      </p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 25px 0;">
+      <!-- Protoboard Pull-Down USB -->
+      <div style="flex: 1; min-width: 280px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/protoboard_pull_down.png" target="_blank" rel="noopener">
+            <img src="img/protoboard_pull_down.png" alt="Montaje en protoboard de resistencia Pull-Down entre señal y tierra con alimentación USB" />
+          </a>
+          <figcaption>
+            <strong>Fig. 3a — Protoboard Pull-Down (5V):</strong> Resistencia entre señal y Tierra. En reposo el testigo está apagado (0); al activar el interruptor, enciende (1).
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Protoboard Pull-Up USB -->
+      <div style="flex: 1; min-width: 280px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/protoboard_pull_up.png" target="_blank" rel="noopener">
+            <img src="img/protoboard_pull_up.png" alt="Montaje en protoboard de resistencia Pull-Up entre señal y Vcc con alimentación USB" />
+          </a>
+          <figcaption>
+            <strong>Fig. 3b — Protoboard Pull-Up (5V):</strong> Resistencia entre señal y VCC. En reposo el testigo está encendido (1); al activar el interruptor, se apaga (0).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 25px 0;">
+      <!-- Pull-Down DIP -->
+      <div style="flex: 1; min-width: 280px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/pull_down_9v_dip.png" target="_blank" rel="noopener">
+            <img src="img/pull_down_9v_dip.png" alt="Esquema Pull-Down con interruptor DIP. a) Interruptor cerrado, LED encendido. b) Interruptor abierto, LED apagado." />
+          </a>
+          <figcaption>
+            <strong>Fig. 4a — Comparación Pull-Down:</strong> a) Interruptor cerrado: LED encendido (1). b) Interruptor abierto: LED apagado (0).
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Pull-Up DIP -->
+      <div style="flex: 1; min-width: 280px; text-align: center;">
+        <figure class="figura-ruta" style="margin: 0;">
+          <a href="img/pull_up_9v_dip.png" target="_blank" rel="noopener">
+            <img src="img/pull_up_9v_dip.png" alt="Esquema Pull-Up con interruptor DIP. a) Interruptor cerrado, LED apagado. b) Interruptor abierto, LED encendido." />
+          </a>
+          <figcaption>
+            <strong>Fig. 4b — Comparación Pull-Up:</strong> a) Interruptor cerrado: LED apagado (0). b) Interruptor abierto: LED encendido (1).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 El LED como testigo, no como objetivo.</strong> 
+        Observa las imágenes del montaje. La resistencia de 10 kΩ (la de bandas marrón-negro-naranja) no está ahí para encender el LED. Su función es <strong>anclar la señal</strong>: en el caso del Pull-Up, la conecta a Vcc (el polo positivo); en el Pull-Down, la conecta a tierra (el polo negativo). 
+      </p>
+      <p style="margin-top: 0.6rem;">
+        El LED y su resistencia de 330 Ω son solo un <strong>testigo visual</strong>. En un circuito real, esa señal iría directamente al pin de un chip o microcontrolador (como un Arduino) para que él "lea" si el botón está presionado o no. El LED está ahí para que tú puedas ver el estado de la señal sin necesidad de un multímetro.
+      </p>
+    </div>    
+    <ul>
+      <li><strong>Pull-Down:</strong> En reposo, la señal es <strong>0 (apagado)</strong>. Cuando presionas, sube a <strong>1 (encendido)</strong>. Es intuitivo, como un timbre.</li>
+      <li><strong>Pull-Up:</strong> En reposo, la señal es <strong>1 (encendido)</strong>. Cuando presionas, baja a <strong>0 (apagado)</strong>. ¡La lógica se invierte!</li>
+    </ul>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p>
+        <strong>🚗 La analogía del auto:</strong> Piensa en la luz interior del auto. Cuando la puerta está cerrada (botón presionado), la luz está apagada. Cuando abres la puerta (botón suelto), la luz se enciende. Eso es un Pull-Up en acción: el reposo es 1 (encendido) y al presionar se vuelve 0 (apagado).
+      </p>
+    </div>
+    
+    <div class="highlight-box" style="border-left-color: #d97706; background: #fff8e1; margin-top: 1.5rem;">
+      <p>
+        <strong>🛡️ El Diodo Guardián (1N4007): El seguro de vida del circuito</strong>
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Si observas con atención los esquemas de esta lección, notarás un pequeño cilindro negro con una franja plateada cerca de la fuente de energía. Ese es un <strong>diodo 1N4007</strong>.
+      </p>
+      <p style="margin-top: 0.4rem;">
+        Su función es actuar como una <strong>válvula de un solo sentido</strong>: deja pasar la corriente en una dirección, pero la bloquea en la opuesta. 
+      </p>
+      <p style="margin-top: 0.4rem;">
+        <strong>¿Por qué es tan importante?</strong> Porque si por accidente conectas la pila o la fuente de poder al revés, el diodo bloqueará el paso de la electricidad y evitará que tus componentes se quemen. Es el "seguro de vida" de tu montaje.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1rem;">
+      <p>
+        <strong>💡 Puente hacia la IA:</strong> el Pull-Up garantiza que, si el
+        cable se suelta, el sistema vuelva a un estado seguro. En la IA, esto
+        se llama <strong>"Guardrails"</strong> (barandillas de seguridad): si
+        una IA recibe una pregunta peligrosa o confusa, no debe "flotar" ni
+        alucinar; debe volver a un estado seguro por defecto.
+      </p>
+    </div>
+  </section>
+  
+  <!-- NUEVA SECCIÓN: PROPIEDADES LÓGICAS RELACIONADAS CON EL ANCLAJE -->
+  <section class="card slate">
+    <h2>📐 Dos reglas lógicas del anclaje: Identidad e Involución</h2>
+    <p>
+      Cuando anclamos una señal a Tierra (0) o a VCC (1), o cuando invertimos su comportamiento, podemos describir lo que ocurre mediante dos leyes sencillas del Álgebra de Boole:
+    </p>
+
+    <h3>1. Ley de Identidad (A + 0 = A y A · 1 = A)</h3>
+    <p>
+      Si combinas una señal <strong>A</strong> con <strong>Tierra (0)</strong> en una compuerta OR, o con <strong>VCC (1)</strong> en una compuerta AND, la señal <strong>A</strong> conserva su valor original sin alterarse.
+    </p>
+    <p>
+      <strong>En el día a día:</strong> combinar con <strong>0</strong> en una OR es como decir <em>"jugamos (<strong>A</strong>) <strong>O</strong> no hacemos nada (<strong>0</strong>)"</em>: no se agrega ninguna condición nueva, así que pasa lo mismo que con <strong>A</strong>. Combinar con <strong>1</strong> en una AND es como tener siempre habilitado el permiso general (<strong>1</strong>) y depender solo de si tienes el turno (<strong>A</strong>): si es <strong>1</strong>, resulta <strong>1</strong>; si es <strong>0</strong>, resulta <strong>0</strong>.
+    </p>
+    <p>
+      <strong>En el circuito:</strong> anclar a <strong>0</strong> (en OR) o a <strong>1</strong> (en AND) permite mantener una entrada fija y definida sin alterar la señal principal <strong>A</strong>.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/ley_identidad.png" target="_blank" rel="noopener">
+        <img src="img/ley_identidad.png" alt="Ley de Identidad: A + 0 = A con compuerta OR y Tierra, y A · 1 = A con compuerta AND y Vcc" />
+      </a>
+      <figcaption>Fig. 5: Ley de Identidad con Tierra (0) y Vcc (1). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>2. Ley de Involución (doble negación)</h3>
+    <p>
+      Si una señal <strong>A</strong> pasa por un inversor (<strong>NOT</strong>), cambia al valor contrario (<strong>1</strong> se vuelve <strong>0</strong> y <strong>0</strong> se vuelve <strong>1</strong>). Si pasas esa señal ya invertida por un <strong>segundo inversor (NOT)</strong>, vuelve a cambiar y recuperas la señal original <strong>A</strong>: negar dos veces devuelve el estado inicial.
+    </p>
+    <p>
+      <strong>En el día a día:</strong> es como decir <em>"haz lo contrario de lo contrario de levantar la mano"</em>. Si "lo contrario de levantar la mano" es bajarla, hacer "lo contrario de bajarla" es volver a levantarla: negar dos veces te regresa al estado original.
+    </p>
+    <p>
+      <strong>En el circuito:</strong> si una etapa del circuito invierte una señal y más adelante necesitas que vuelva a comportarse como al inicio, pasarla por un segundo inversor (<strong>NOT</strong>) restaura la lógica original <strong>A</strong>.
+    </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/ley_involucion.png" target="_blank" rel="noopener">
+        <img src="img/ley_involucion.png" alt="Ley de Involución: doble negación en cascada devuelve la señal original A" />
+      </a>
+      <figcaption>Fig. 6: Ley de Involución (doble negación en cascada). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Comparando los dos anclajes</h2>
+    <p>Vas a montar los dos circuitos y comprobar cómo cambia la lógica. Recuerda que el LED actúa solo como un <strong>testigo visual</strong>: en un circuito real, esa señal iría a un pin de entrada de un chip (como el 7404 o un microcontrolador), no directamente al LED.</p>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard y cables de conexión.</li>
+      <li>Fuente de 3V o 5V (pila CR2032, portapilas de 3 pilas AA de 4.5V o módulo USB de 5V).</li>
+      <li>Un pulsador o interruptor DIP.</li>
+      <li>Una resistencia de 10kΩ (la del ancla).</li>
+      <li>Una resistencia de 330Ω (para proteger el LED).</li>
+      <li>Un diodo 1N4007 (protección contra polaridad invertida).</li>
+      <li>Un LED (el testigo visual).</li>
+    </ul>
+
+    <h3>🛠️ Procedimiento</h3>
+    <ol>
+      <li><strong>Monta el Pull-Down:</strong> La resistencia de 10kΩ va al negativo. Prueba el pulsador. El LED enciende al presionar (señal 1).</li>
+      <li><strong>Monta el Pull-Up:</strong> La resistencia de 10kΩ va al positivo. Prueba el pulsador. El LED se apaga al presionar (señal 0). ¡Se invirtió la lógica!</li>
+      <li>Anota en tu bitácora cuál te parece más fácil de entender y por qué, junto con lo observado en las leyes de Identidad e Involución.</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>🚀 De la protoboard a la placa:</strong> en los circuitos integrados modernos (como los que se usan en una PCB), los Pull-Up suelen venir integrados internamente. Aprender a diferenciarlos hoy te ayudará a no confundirte cuando leas los planos de un circuito impreso.</p>
+    </div>
+
+    <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;"><strong>⚠️ Seguridad:</strong> Usa siempre 3V o 5V. Nunca uses voltajes de pared (110V o 220V). Verifica la polaridad del diodo 1N4007 y del LED antes de encender.</p>
+  </section>
+
+  <section class="capsula-edison">
+    <h2>📜 El porqué del Pull-Up en la industria</h2>
+    <p>
+      ¿Por qué la industria prefiere el Pull-Up si parece al revés? Por una cuestión de <strong>seguridad ante fallos</strong>. Si un cable se rompe en una máquina peligrosa, el Pull-Up hará que la señal vuelva a 1 (que suele ser el estado de "todo en orden" o "detener"). En cambio, si el cable se rompe en un Pull-Down, la señal queda flotando y podría causar un accidente.
+    </p>
+    <p>
+      Este principio se conoce como <strong>"fallar de forma segura"</strong> (fail-safe): si algo se rompe, el sistema debe quedar en el estado más seguro posible. Por eso, en los chips de las computadoras y en los sistemas de seguridad, el Pull-Up es el rey.
+    </p>
+    <span class="fuente">Fuentes: textos de diseño de sistemas de control industrial.</span>
+  </section>
+
+  <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+    <p>
+      <strong>💡 Puente hacia la IA:</strong> el Pull-Up es el estándar
+      porque garantiza la <strong>seguridad</strong> ante fallos. Si algo se
+      rompe, el sistema vuelve a un estado seguro. La IA también necesita
+      reglas de seguridad para no cometer errores peligrosos.
+    </p>
+  </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g7); background: #eaf4f8; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Ancla al Piso y al Techo. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El ancla al piso y al techo</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⬇️</span><span><strong>Pull-Down:</strong> cómo atar la señal al piso (0V).</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⬆️</span><span><strong>Pull-Up:</strong> cómo atar la señal al techo (VCC).</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🚗</span><span><strong>La luz del auto:</strong> la analogía perfecta para entender el Pull-Up.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata"><source src="audio/grado7.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
+    </div>
+  </section>
+
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: comparando anclajes</h3>
+    
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li>¿Cuál es la diferencia visual entre un esquema Pull-Down y un Pull-Up?</li>
+      <li>¿En qué configuración el LED enciende al presionar el botón?</li>
+      <li>¿Por qué la industria prefiere el Pull-Up?</li>
+      <li>¿Qué función cumple el diodo 1N4007 y por qué se le llama el "seguro de vida" del circuito?</li>
+      <li>¿Qué ocurre al aplicar la Ley de Identidad con Tierra (0) o VCC (1), y qué pasa al negar una señal dos veces (Ley de Involución)?</li>
+    </ul>
+    
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique la diferencia entre Pull-Down y Pull-Up usando el ejemplo de la luz interior del auto. No se necesita firma.
+    </p>
+  </section>
+
+  <nav class="nav-estaciones">
+    <p style="margin-bottom: 0.8rem; padding: 0.8rem 1rem; background: #eaf4f8; border-left: 4px solid var(--c-g7); border-radius: 0 8px 8px 0; font-size: 0.94rem; color: var(--text-mid);"><strong>⚓ Viste las dos formas de anclar.</strong> Los otros cinco enfoques te esperan.</p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html" class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html" class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html" class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="../periodo2_leccion3/grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026 • Anexo Pedagógico: el acompañamiento familiar como conversación, no como verificación</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Integrador: El taller de la PCB — Cuatro Miradas</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body id="top">
+<div class="container">
+
+  <header class="header">
+    <h1 style="color: var(--c-portal);">🏭 Laboratorio Integrador</h1>
+    <div class="sub">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong><br />
+      Área de Tecnología e Informática • Guacarí, Valle del Cauca
+    </div>
+  </header>
+
+  <div class="panel-bienvenida">
+    <h2>🏭 Cuatro miradas, un mismo destino</h2>
+    <p>
+      Hemos llegado al final del periodo. Durante este camino, hemos aprendido sobre electricidad, resistencias, LEDs, protoboards, compuertas lógicas y anclajes de señal. Pero todo ese conocimiento vive en el aire hasta que se materializa en algo físico y duradero: una <strong>PCB (Placa de Circuito Impreso)</strong>.
+    </p>
+    <p style="margin-top: 0.8rem; padding: 0.6rem 0.9rem; background: rgba(255,255,255,0.15); border-left: 3px solid rgba(255,255,255,0.5); border-radius: 0 8px 8px 0; font-size: 0.95rem;">
+      <strong>💡 ¿Qué es una PCB?</strong> Es una placa de fibra de vidrio con pistas de cobre grabadas. En lugar de cables, la electricidad viaja por estas pistas. Es la base de todos los aparatos electrónicos modernos.
+    </p>
+    <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.25);">
+      <strong>🧠 ¿Y qué tiene que ver esto con la Inteligencia Artificial?</strong>
+      Mucho más de lo que parece. Los chips que entrenan modelos como Gemini no son tarjetas gráficas comunes: son <strong>TPUs</strong> (Unidades de Procesamiento Tensorial), diseñadas por Google específicamente para operaciones de IA. Pero un chip de silicio no sirve de nada si "vive en el aire". Ese chip se monta sobre una <strong>PCB de múltiples capas</strong> extremadamente sofisticada, que integra memorias ultrarrápidas, sistemas de distribución de energía y canales de refrigeración. Luego, miles de esas PCBs se conectan en clústeres masivos para entrenar la IA. <strong>Tu primera PCB será el primer eslabón de esa misma cadena.</strong>
+    </p>
+  </div>
+
+  <section class="card slate">
+    <h2>🧭 ¿Cómo usar esta ruta?</h2>
+    <ol>
+      <li><strong>Empieza por tu grado.</strong> Cada mirada se sostiene por sí sola.</li>
+      <li><strong>Escucha el audio.</strong> Resume los temas de la página.</li>
+      <li><strong>Descarga la infografía.</strong> Un mapa visual para repasar.</li>
+    </ol>
+    <div class="highlight-box" style="border-left-color: var(--c-portal); background: #eaf4f8; margin-top: 1.5rem;">
+      <h3 style="margin-top: 0; color: var(--c-portal); font-size: 1rem;">🏭 El gran reto del periodo</h3>
+      <p style="font-size: 0.9rem; margin-bottom: 0;">
+        En este laboratorio, dejarás de usar la protoboard y darás el salto a la fabricación real. Diseñarás tu propia PCB, elegirás los componentes y enviarás los archivos a una fábrica. ¡Tu primer producto de ingeniería!
+      </p>
+    </div>
+  </section>
+
+    <section class="card">
+    <h2>📏 Conceptos clave que verás todo el tiempo</h2>
+    <p>Para entender cómo se pasa del dibujo a la placa real, primero debemos conocer estos términos:</p>
+    <ul>
+      <li><strong>PCB (Placa de Circuito Impreso):</strong> La base física de fibra de vidrio donde se graban las pistas de cobre y se sueldan los componentes.</li>
+      <li><strong>Pista de cobre:</strong> El "cable" grabado en la PCB que conecta los componentes. Reemplaza a los cables de la protoboard.</li>
+      <li><strong>SMD (Dispositivo de Montaje Superficial):</strong> Componentes diminutos que se sueldan directamente sobre la superficie de la PCB, sin patas largas.</li>
+      <li><strong>Gerber:</strong> El archivo digital que contiene el diseño de la PCB y que se envía a la fábrica para su producción.</li>
+      <li><strong>EasyEDA:</strong> Un software gratuito de diseño de PCBs que permite dibujar el esquema, ubicar los componentes y generar el archivo Gerber.</li>
+      <li><strong>Tolerancia:</strong> El margen de error aceptable en el valor de un componente (por ejemplo, ±5%). Es crucial para garantizar que el circuito funcione en la realidad.</li>
+      <li><strong>TPU (Unidad de Procesamiento Tensorial):</strong> Los chips especializados que diseña Google para entrenar modelos de IA. Son el ejemplo máximo de una PCB de alta complejidad.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🎭 Las cuatro miradas: ¿por qué se llaman así?</h2>
+    <div class="tabla-scroll" style="margin-top: 1rem;">
+      <table>
+        <thead>
+          <tr><th>Mirada</th><th>Se pregunta…</th><th>Pensada para</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color: var(--c-g6);">🔌 Curiosa</strong></td>
+            <td>¿Cómo se convierte un dibujo en una placa real?</td>
+            <td>Grado 6° — el proceso de fabricación y el ensamblaje SMD</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g7);">🚰 Comparativa</strong></td>
+            <td>¿A qué se parece una PCB?</td>
+            <td>Grado 7° — la analogía de la ciudad impresa y las avenidas de cobre</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g8);">🧱 Estructural</strong></td>
+            <td>¿Cómo diseño y sueldo mi propia placa?</td>
+            <td>Grado 8° — el software de diseño (EasyEDA) y la técnica de soldadura</td>
+          </tr>
+          <tr>
+            <td><strong style="color: var(--c-g10);">🧠 Analítica</strong></td>
+            <td>¿Cuáles son los límites de la fabricación y el papel de la IA?</td>
+            <td>Grado 10° — tolerancias, fabricación en China y diseño generativo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-portal">
+    <!-- Mirada Curiosa -->
+    <div class="card orange">
+      <span class="badge-grado" style="background: var(--c-g6);">Grado 6° • Mirada Curiosa</span>
+      <h3 style="margin-bottom: 0.4rem;">🟠 La fábrica de magia</h3>
+      <p style="font-size: 0.9rem;">¿Cómo se convierte un dibujo en una placa verde? Descubre el proceso de fabricación y el asombroso ensamblaje de los componentes SMD.</p>
+      <a href="grado6.html" class="btn-ingresar" style="background: var(--c-g6);">🚀 Explorar mirada curiosa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado6.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado6.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado6.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Comparativa -->
+    <div class="card blue">
+      <span class="badge-grado" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+      <h3 style="margin-bottom: 0.4rem;">🔵 La ciudad impresa</h3>
+      <p style="font-size: 0.9rem;">Las pistas de cobre son como avenidas. Los componentes, como edificios. Descubre la analogía que hace que diseñar una PCB sea como planificar una ciudad.</p>
+      <a href="grado7.html" class="btn-ingresar" style="background: var(--c-g7);">🚀 Explorar mirada comparativa</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado7.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado7.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado7.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Estructural -->
+    <div class="card purple">
+      <span class="badge-grado" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
+      <h3 style="margin-bottom: 0.4rem;">🟣 El arte de soldar</h3>
+      <p style="font-size: 0.9rem;">Aprende a usar EasyEDA para diseñar tu placa y a soldar componentes SMD con precisión. El paso a paso del ingeniero.</p>
+      <a href="grado8.html" class="btn-ingresar" style="background: var(--c-g8);">🚀 Explorar mirada estructural</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado8.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado8.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado8.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+
+    <!-- Mirada Analítica -->
+    <div class="card green">
+      <span class="badge-grado" style="background: var(--c-g10);">Grado 10° • Mirada Analítica</span>
+      <h3 style="margin-bottom: 0.4rem;">🟢 El diseño del futuro</h3>
+      <p style="font-size: 0.9rem;">Tolerancias, fabricación en China y el papel de la IA en el diseño de PCBs. El futuro de la ingeniería está aquí.</p>
+      <a href="grado10.html" class="btn-ingresar" style="background: var(--c-g10);">🚀 Explorar mirada analítica</a>
+      <div class="recursos-descarga">
+        <a href="pdf/grado10.pdf" download class="btn-res-mini">📄 Guía PDF</a>
+        <a href="audio/grado10.mp3" download class="btn-res-mini">🎧 Podcast</a>
+        <a href="img/infografia_grado10.png" download class="btn-res-mini">🗺️ Infografía</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="taller-electroscopio">
+    <h2>🔬 El Taller Final: Del Protoboard a la PCB</h2>
+    <p>Este es el gran salto. Hasta ahora, conectabas cables en una protoboard. Ahora, vas a diseñar una placa que contendrá todos esos cables convertidos en pistas de cobre.</p>
+    
+    <div class="highlight-box">
+      <p><strong>💡 ¿Qué necesitas?</strong> Una computadora con internet (para usar EasyEDA) y muchas ganas de aprender.</p>
+    </div>
+
+    <h3>🛠️ El proceso de fabricación</h3>
+    <ol>
+      <li><strong>Diseño:</strong> Dibujas las pistas en el software.</li>
+      <li><strong>Archivo Gerber:</strong> El software genera un archivo con todas las instrucciones para la fábrica.</li>
+      <li><strong>Fabricación:</strong> Envías el archivo a una empresa (como JLCPCB) y en pocos días llega tu placa.</li>
+      <li><strong>Soldadura:</strong> Sueldas los componentes (SMD o de inserción) en la placa.</li>
+    </ol>
+  </section>
+
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>Esta lección es el culmen del periodo. Los estudiantes diseñarán su propia placa de circuito impreso. El proceso puede tardar unas semanas (por el envío desde la fábrica), pero el resultado es un producto real que pueden mostrar con orgullo. <strong>No se requiere firma.</strong></p>
+  </section>
+
+  <p style="text-align: center; margin: 2.5rem 0 0.5rem;">
+    <a href="#top" style="display: inline-block; padding: 0.6rem 1.2rem; background: #fff; color: var(--text-dark); border: 1px solid var(--border); border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none;">↑ Volver arriba</a>
+  </p>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Versión 2.0 — Octubre de 2026</p>
+  </footer>
+</div>
+</body>
+</html>

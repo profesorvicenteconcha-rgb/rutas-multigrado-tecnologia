@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El portero del circuito — Grado 7°</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+<main class="container" id="contenido-principal">
+
+  <nav class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal</a>
+    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+      <a href="pdf/grado7.pdf" download class="btn-download-top">📄 Guía PDF</a>
+    </div>
+  </nav>
+
+  <header class="header">
+    <span class="badge" style="background: var(--c-g7);">Grado 7° • Mirada Comparativa</span>
+    <h1 style="margin-top: 0.6rem;">🚪 El portero del circuito</h1>
+    <div class="sub">Analogías para entender el interruptor</div>
+  </header>
+
+  <!-- CARD 1: EL PORTERO -->
+  <section class="card blue">
+    <h2>🚪 El portero que decide quién pasa</h2>
+    <p>Imagina un edificio con un portero en la entrada. Cuando alguien llega, el portero puede <strong>abrir la puerta</strong> y dejar pasar a la persona, o <strong>cerrarla</strong> y negarle la entrada. No importa cuánta gente quiera entrar: si la puerta está cerrada, nadie pasa.</p>
+    <p>Un interruptor es exactamente eso: un <strong>portero para los electrones</strong>. No produce energía, no la transforma, no la almacena. Solo decide si la corriente puede pasar o no.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p><strong>💡 Idea clave:</strong> el interruptor es el elemento de <em>control</em> del circuito. Todo lo demás está diseñado para que funcione; el interruptor es el que decide <em>cuándo</em> funciona.</p>
+    </div>
+  </section>
+
+  <!-- CARD 2: TRES ANALOGÍAS -->
+  <section class="card">
+    <h2>🔄 Tres analogías para el mismo concepto</h2>
+    <p>El interruptor se puede entender a través de varias analogías cotidianas. Cada una destaca un aspecto distinto:</p>
+    <h3>🚪 La puerta de una casa</h3>
+    <p>La puerta <strong>cerrada</strong> deja pasar a las personas; la puerta <strong>abierta</strong> las bloquea. En electrónica, "circuito cerrado" = paso permitido, "circuito abierto" = paso bloqueado.</p>
+    <h3>🎫 El torniquete del metro</h3>
+    <p>El torniquete del metro solo gira en una dirección, y solo cuando pagas el pasaje. El interruptor es parecido: solo deja pasar la corriente cuando está en la posición correcta.</p>
+    <h3>🚰 La llave de paso de una tubería</h3>
+    <p>La llave de paso del agua se puede abrir o cerrar. Cuando está cerrada, el agua no pasa; cuando está abierta, el agua fluye. El interruptor cumple esa misma función, pero con electrones.</p>
+  </section>
+
+  <!-- CARD 3: NO Y NC -->
+  <section class="card slate">
+    <h2>🎯 Normalmente Abierto y Normalmente Cerrado</h2>
+    <p>Los interruptores se clasifican en dos grandes familias según su <strong>estado de reposo</strong>.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+      <p><strong>📌 Estado de reposo:</strong> es el estado del interruptor cuando <em>nadie lo está tocando</em>. Es su estado natural, sin accionar.</p>
+    </div>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/simbolos_no_nc.png" target="_blank" rel="noopener">
+        <img src="img/simbolos_no_nc.png" alt="Símbolos de interruptores normalmente abiertos y normalmente cerrados en dos normas: europea (IEC) y americana (ANSI)" />
+      </a>
+      <figcaption>Fig. 1: La diferencia visual entre NO y NC. <strong>Arriba:</strong> estilo europeo (IEC). <strong>Abajo:</strong> estilo americano (ANSI). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <h3>🟢 Normalmente Abierto (NO)</h3>
+    <p>En reposo, el circuito está <strong>abierto</strong> (apagado). Solo cuando alguien acciona el interruptor, el circuito se cierra y la corriente pasa. <em>Ejemplo: el timbre de una puerta.</em></p>
+    <h3>🔴 Normalmente Cerrado (NC)</h3>
+    <p>En reposo, el circuito está <strong>cerrado</strong> (encendido). Solo cuando alguien acciona el interruptor, el circuito se abre y la corriente se detiene. <em>Ejemplo: la luz de la nevera.</em></p>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tipo</th><th>En reposo</th><th>Al accionar</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>NO</strong></td><td>Abierto (apagado)</td><td>Se cierra (enciende)</td><td>Timbre de puerta</td></tr>
+          <tr><td><strong>NC</strong></td><td>Cerrado (encendido)</td><td>Se abre (apaga)</td><td>Luz de la nevera</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CARD 4: CIRCUITO DE ESCALERA -->
+  <section class="card">
+    <h2>🛗 El reto de la escalera</h2>
+    <p>En una casa de dos pisos, quieres poder prender y apagar la luz de la escalera desde ambos pisos, sin tener que bajar o subir para hacerlo.</p>
+    <p>¿Cómo se resuelve? Con un tipo especial de interruptor llamado <strong>conmutador</strong> (o interruptor de tres vías). Dos conmutadores, uno arriba y uno abajo, se conectan con dos cables "viajeros". Al accionar cualquiera de los dos, el estado de la luz cambia.</p>
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/circuito_escalera.png" target="_blank" rel="noopener">
+        <img src="img/circuito_escalera.png" alt="Diagrama de cableado de una bombilla controlada por dos conmutadores en una escalera" />
+      </a>
+      <figcaption>Fig. 2: El circuito de escalera. Al accionar cualquiera de los dos interruptores, el estado de la luz se invierte. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+  </section>
+
+  <!-- TALLER DISTRIBUIDO EN DOS SEMANAS -->
+  <section class="taller-electroscopio">
+    <h2>🔬 Taller: Comparando interruptores</h2>
+    <p>Vas a comparar el comportamiento de dos tipos de interruptores: un pulsador normalmente abierto (NO) y un pulsador normalmente cerrado (NC). Luego, analizarás el circuito de escalera. <strong>Este taller se desarrolla en dos semanas.</strong></p>
+
+    <div class="highlight-box">
+      <p><strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo en el aula (con el kit del colegio) o llevarlo a casa si tienes acceso a los materiales.</p>
+    </div>
+
+    <h3>📅 Semana 1: Montaje y comparación de NO y NC</h3>
+    <p><strong>Objetivo:</strong> Comprobar cómo funciona un pulsador NO y un NC, y entender el estado de reposo.</p>
+    <h4>Materiales</h4>
+    <ul>
+      <li>Un LED.</li>
+      <li>Una resistencia de 330 Ω.</li>
+      <li>Una pila de 9 V o una fuente de 5 V.</li>
+      <li>Un pulsador normalmente abierto (NO) y un NC (si lo tienes).</li>
+      <li>Cables caimán.</li>
+    </ul>
+
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad — Elementos de protección personal:</strong> trabaja siempre con 3 V, 5 V o 9 V. Nunca uses voltajes de pared (110 V o 220 V). Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
+    </div>
+
+    <h4>Procedimiento</h4>
+    <ol>
+      <li><strong>Monta el circuito con el pulsador NO.</strong> Conecta: pila → resistencia → LED → pulsador NO → pila.</li>
+      <li><strong>Observa.</strong> ¿El LED está encendido o apagado cuando no presionas nada?</li>
+      <li><strong>Presiona el pulsador.</strong> ¿Qué pasa con el LED? ¿Qué pasa cuando lo sueltas?</li>
+      <li><strong>Monta el mismo circuito con el pulsador NC.</strong> ¿En qué se diferencia?</li>
+      <li><strong>Anota en tu bitácora</strong> las diferencias observadas entre NO y NC.</li>
+    </ol>
+
+    <h3>📅 Semana 2: El circuito de escalera y el conmutador</h3>
+    <p><strong>Objetivo:</strong> Comprender cómo dos conmutadores controlan una misma luz.</p>
+    <h4>Materiales (opcional)</h4>
+    <ul>
+      <li>Dos conmutadores (interruptores de tres vías) o dos pulsadores SPDT (si los tienes).</li>
+      <li>Un LED, una resistencia de 330 Ω, una pila de 5 V y cables.</li>
+    </ul>
+    <h4>Procedimiento</h4>
+    <ol>
+      <li><strong>Analiza el esquema del circuito de escalera</strong> (Fig. 2). Observa cómo los dos conmutadores se conectan con dos cables "viajeros".</li>
+      <li><strong>Si tienes los conmutadores,</strong> monta el circuito. Prueba a accionar uno y otro, y observa cuándo el LED enciende y cuándo se apaga.</li>
+      <li><strong>Si no tienes los conmutadores,</strong> analiza el circuito en Tinkercad o dibújalo en tu bitácora y explica su funcionamiento.</li>
+      <li><strong>Reflexiona:</strong> ¿por qué este circuito es como una XOR? ¿Qué pasa cuando los interruptores están en la misma posición? ¿Y cuando están en posiciones diferentes?</li>
+    </ol>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>💡 ¿Qué descubriste?</strong> El interruptor no genera energía; solo decide si pasa o no. El estado de reposo (NO o NC) determina el comportamiento del circuito cuando nadie lo toca. Y el circuito de escalera es una aplicación práctica de la lógica XOR.</p>
+    </div>
+  </section>
+
+  <!-- CÁPSULA HISTÓRICA -->
+  <section class="capsula-edison">
+    <h2>📜 El interruptor de la nevera que salvó alimentos</h2>
+    <p>En 1913, una empresa llamada Frigidaire comenzó a producir los primeros refrigeradores eléctricos domésticos. Estos aparatos tenían un problema: no había forma de saber si la luz interior estaba encendida o apagada.</p>
+    <p>El problema se resolvió con un <strong>interruptor normalmente cerrado (NC)</strong> conectado a la puerta. En reposo (cuando la puerta está abierta), el circuito está cerrado y la luz está encendida. Cuando cierras la puerta, la puerta presiona el interruptor, el circuito se abre y la luz se apaga.</p>
+    <span class="fuente">Fuentes: archivos históricos de Frigidaire.</span>
+  </section>
+
+  <!-- REPASO VISUAL -->
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g7); background: #eaf4f8; padding: 2rem;">
+    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
+    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Portero del Circuito. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
+  </div>
+  
+  <!-- DATO CURIOSO STEAM (Grado 7°) -->
+  <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El interruptor que nació de la química.</strong> 
+      ¿Sabías que los interruptores microscópicos de tu celular (los transistores) no están hechos de metal, sino de <strong>semiconductores</strong>? El más famoso es el <strong>silicio</strong>, el mismo elemento químico que forma la arena de la playa. Pero el silicio puro no conduce bien la electricidad; hay que "doparlo" con otros elementos como el fósforo o el boro para que pueda controlar el paso de la corriente. Esa es la magia de la química: mezclar átomos para crear un interruptor que se abre y se cierra millones de veces por segundo. ¡La electrónica no sería posible sin la tabla periódica!
+    </p>
+  </div>
+
+  <!-- PODCAST -->
+  <section class="podcast-section podcast-g7">
+    <div class="podcast-header">
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 2</span>
+      <h3>El portero del circuito</h3>
+    </div>
+    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
+    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🚪</span><span><strong>El portero:</strong> por qué el interruptor solo decide, no genera.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔄</span><span><strong>Tres analogías:</strong> la puerta, el torniquete y la llave de paso.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🎯</span><span><strong>NO y NC:</strong> cuál es el estado de reposo y por qué importa.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛗</span><span><strong>La escalera:</strong> cómo dos interruptores controlan una misma luz.</span></li>
+    </ul>
+    <div class="podcast-player">
+      <audio controls preload="metadata">
+        <source src="audio/grado7.mp3" type="audio/mpeg" />
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado7.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado7.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
+  </section>
+
+  <!-- CONEXIÓN CON LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
+    <p>
+      <strong>🧠 Conexión con la IA: estados de reposo y activación.</strong>
+      Como viste en esta misma lección, un interruptor
+      <strong>normalmente abierto (NO)</strong> está en reposo (apagado) hasta
+      que alguien lo acciona. Una inteligencia artificial también tiene un
+      estado de reposo: no hace nada hasta que recibe una señal. La diferencia
+      es que la IA no se activa con un dedo, sino con datos.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿en qué se parece el estado de reposo de un
+      interruptor NO al estado de reposo de una IA? ¿En qué
+      <strong>no</strong> se parece?
+    </p>
+  </div>
+
+  <!-- CIERRE METACOGNITIVO (Actualizado) -->
+  <section class="cierre-metacognitivo">
+    <h3>🧠 Cierre: puertas, porteros y flujos</h3>
+    <p><strong>Sobre lo que aprendiste:</strong></p>
+    <ul>
+      <li><strong>El portero del circuito:</strong> ¿En qué se parece un interruptor a un portero? ¿Por qué se dice que el interruptor "decide" pero no "genera" energía?</li>
+      <li><strong>El estado de reposo:</strong> ¿Qué significa que un interruptor sea "normalmente abierto" (NO) o "normalmente cerrado" (NC)? ¿Por qué es importante conocer su estado de reposo antes de usarlo?</li>
+      <li><strong>El circuito de escalera:</strong> ¿Cómo funciona el circuito de escalera con dos conmutadores? ¿Por qué se dice que es una aplicación práctica de la lógica XOR?</li>
+      <li><strong>La química de los interruptores (Dato STEAM):</strong> ¿Por qué el silicio (un elemento químico) es tan importante para la electrónica? ¿Qué otros elementos de la tabla periódica crees que podrían usarse para hacer transistores?</li>
+      <li><strong>La conexión con la IA:</strong> ¿En qué se parece el estado de reposo de un interruptor NO al estado de reposo de una inteligencia artificial? ¿En qué <strong>no</strong> se parece?</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
+    <ul>
+      <li>¿Qué descubriste hoy que no sabías antes?</li>
+      <li>¿Qué fue lo que más te costó entender o hacer?</li>
+      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+    </ul>
+  </section>
+  
+  <!-- INFO FAMILIA (Sin negrillas en "No se requiere firma") -->
+  <section class="info-familia">
+    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <p>
+      Esta ruta incluye actividades que pueden hacerse en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique la diferencia entre un interruptor normalmente abierto y uno normalmente cerrado. No se requiere firma.
+    </p>
+  </section>
+
+  <!-- NAVEGACIÓN (Con texto de transición dinámico y omitiendo el botón actual) -->
+  <nav class="nav-estaciones">
+    <p class="nav-intro nav-intro-g7">
+      <strong>🚪 El portero ya te dejó pasar.</strong> Los otros cinco caminos siguen abiertos.
+    </p>
+    <div class="nav-estaciones-links">
+      <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
+      <a href="grado8.html"  class="btn-estacion">🟣 Mirada estructural (Grado 8°)</a>
+      <a href="grado9.html"  class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
+      <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
+      <a href="grado11.html" class="btn-estacion">🔴 Mirada experta (Grado 11°)</a>
+    </div>
+  </nav>
+
+  <footer class="footer">
+    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
+  </footer>
+  <script src="../js/lector.js"></script>
+</main>
+</body>
+</html>
