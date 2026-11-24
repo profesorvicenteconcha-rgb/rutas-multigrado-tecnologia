@@ -139,4 +139,4 @@ institucional y se mantenga esta misma licencia.
 **I.E. Escuela Normal Superior Miguel de Cervantes Saavedra**
 Guacarí, Valle del Cauca — Colombia
 Área de Tecnología e Informática
-Prof. José Vicente Concha Escobar
+Prof. José Vicente Concha Escobar"# lecciones_2027" 
