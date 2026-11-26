@@ -40,13 +40,14 @@
     <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
       <p>En un interruptor mecánico, un <em>dedo</em> controla el paso de la corriente. En un transistor, <strong>una pequeña corriente controla el paso de una corriente mayor</strong>.</p>
     </div>
+
     <h3>🧠 Los tres terminales del transistor</h3>
     <ul>
-      <li><strong>Emisor:</strong> por aquí <em>entra</em> la corriente principal.</li>
-      <li><strong>Colector:</strong> por aquí <em>sale</em> la corriente principal.</li>
-      <li><strong>Base:</strong> este es el "botón". Una pequeña corriente en la base controla el paso de una corriente mucho mayor.</li>
+      <li><strong>Colector:</strong> por aquí <em>entra</em> la corriente principal (en transistores NPN).</li>
+      <li><strong>Emisor:</strong> por aquí <em>sale</em> la corriente principal hacia la masa o tierra.</li>
+      <li><strong>Base:</strong> este es el "botón". Una pequeña corriente en la base controla el paso de una corriente mucho mayor entre el colector y el emisor.</li>
     </ul>
-    <p>Es como una <strong>válvula hidráulica</strong>: un pequeño esfuerzo en la palanca permite controlar el paso de un caudal enorme.</p>
+    <p>Es como una <strong>válvula hidráulica</strong>: un pequeño esfuerzo en la palanca (base) permite controlar el paso de un caudal enorme (colector a emisor).</p>
 
     <h3>🧠 MOSFET vs. BJT: los transistores de la IA</h3>
     <p>Existen dos grandes familias de transistores. El que acabamos de describir (con Base, Colector y Emisor) es un <strong>BJT</strong> (Transistor Bipolar de Unión), que se controla con corriente. Pero los chips de IA usan otro tipo: el <strong>MOSFET</strong> (Transistor de Efecto de Campo de Semiconductor de Óxido Metálico).</p>
@@ -128,18 +129,21 @@
 
     <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
     <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si decides hacer el montaje físico, trabaja siempre con 3 V, 5 V o 9 V. Nunca uses voltajes de pared (110 V o 220 V). Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si decides hacer el montaje físico, trabaja siempre con 3 V, 5 V o 9 V (con resistencia limitadora para LEDs). <strong>NUNCA</strong> uses 9 V directos en chips lógicos 74xx sin un regulador 7805. Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el LED y la resistencia.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
       <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
 
+    <h3>📅 Semana 1: Análisis de los Casos 1 y 2</h3>
     <h3>🧠 Caso 1: La alarma de puerta</h3>
     <p>Imagina que estás diseñando una alarma que debe sonar cuando alguien abra la puerta de un almacén. ¿Qué tipo de interruptor usarías? ¿Qué pasaría si alguien corta el cable de la alarma?</p>
     <p><em>Pista: Si usas un interruptor NC, al cortar el cable el circuito se abre y la alarma suena. ¡Es el estado seguro!</em></p>
     <h3>🧠 Caso 2: La máquina industrial</h3>
     <p>En una fábrica, hay una prensa que debe detenerse si alguien abre la puerta. ¿Usarías un interruptor NO o NC para la seguridad? ¿Qué pasa si el cable se corta?</p>
     <p><em>Pista: Se usa NC. Si el cable se corta, el circuito se abre y la máquina se detiene.</em></p>
+    
+    <h3>📅 Semana 2: Análisis del Caso 3 y Cierre</h3>
     <h3>🧠 Caso 3: El marcapasos</h3>
     <p>Si la batería se agota, el dispositivo no puede detenerse del todo. ¿Qué tipo de "fallo" es más seguro en un marcapasos?</p>
     <p><em>Pista: El "fallo" seguro es entrar en un modo de emergencia que mantenga el corazón latiendo, aunque sea a un ritmo fijo y no óptimo.</em></p>

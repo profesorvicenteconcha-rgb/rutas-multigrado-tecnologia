@@ -37,7 +37,7 @@
       <a href="img/protoboard_real_830.png" target="_blank" rel="noopener">
         <img src="img/protoboard_real_830.png" alt="Fotografía de una protoboard real de 830 puntos" />
       </a>
-      <figcaption>Fig. 1: Una protoboard real. Observa los agujeros, los rieles (rojo y azul) en los bordes y el canal central. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 1:</strong> Una protoboard real. Observa los agujeros, los rieles (rojo y azul) en los bordes y el canal central. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
   </section>
 
@@ -51,11 +51,15 @@
       <li><strong>Canal central (el río):</strong> es la zanja del medio. Separa eléctricamente la parte de arriba de la de abajo. Sirve para colocar los chips (circuitos integrados) sin que sus patas se crucen.</li>
     </ul>
     
+    <div class="highlight-box box-g6" style="margin-top: 1rem;">
+      <p><strong>💡 ¿Todas las protoboards son iguales?</strong> No. Las <strong>medianas</strong> (400 puntos) y las <strong>pequeñas</strong> suelen tener los rieles de energía continuos (de lado a lado). Las <strong>grandes</strong> (830 puntos) suelen tener los rieles partidos por la mitad. En el taller veremos cómo trabajar con ambas.</p>
+    </div>
+
     <figure class="figura-ruta figura-ruta--amplia">
       <a href="img/circuito_basico_3V.png" target="_blank" rel="noopener">
-        <img src="img/circuito_basico_3V.png" alt="Circuito básico en protoboard mediana con una pila de 3V, resistencia y LED" />
+        <img src="img/circuito_basico_3V.png" alt="Circuito básico en protoboard con una fuente de energía, resistencia y LED" />
       </a>
-      <figcaption>Fig. 2: Un circuito con pila de 3V. Observa que la resistencia puede ir antes o después del LED. Lo importante es que esté en el mismo camino de la corriente. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 2:</strong> Un circuito básico. Observa que la resistencia puede ir antes o después del LED. Lo importante es que esté en el mismo camino de la corriente. (La fuente de la imagen es una pila de 3 V, pero en el taller usaremos un portapilas de 4,5 V). <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
     
     <div class="highlight-box box-g6">
@@ -66,12 +70,21 @@
   <!-- CARD 3: EL LED Y SU POLARIDAD -->
   <section class="card slate">
     <h2>💡 El LED: un componente con dueño</h2>
-    <p>El LED (Diodo Emisor de Luz) es el componente que nos avisa visualmente si la corriente está pasando. Pero tiene un secreto: <strong>tiene polaridad</strong>. Es decir, tiene un lado positivo (ánodo) y un lado negativo (cátodo). Si lo conectas al revés, simplemente no encenderá, porque su naturaleza de diodo bloquea el paso de la corriente en ese sentido. Eso sí: nunca lo conectes sin una resistencia, porque se quemaría.</p>
+    <p>El LED (Diodo Emisor de Luz) es el componente que nos avisa visualmente si la corriente está pasando. Pero tiene un secreto: <strong>tiene polaridad</strong>. Es decir, tiene un lado positivo (ánodo) y un lado negativo (cátodo). Si lo conectas al revés, simplemente no encenderá, porque su naturaleza de diodo bloquea el paso de la corriente en ese sentido. Eso sí: <strong>nunca lo conectes sin una resistencia</strong>, porque se quemaría. Y tampoco lo conectes al revés a una fuente de 4,5 V sin resistencia, porque podría dañarse internamente.</p>
     <ul>
       <li><strong>Ánodo (Pata larga):</strong> Es el lado positivo. Debe conectarse hacia la fuente de energía (el riel rojo).</li>
       <li><strong>Cátodo (Pata corta):</strong> Es el lado negativo. Debe conectarse hacia la tierra (el riel azul).</li>
     </ul>
     <p>Además, un LED no puede conectarse directamente a la pila, porque se quemaría. Siempre necesita un "guardián" que limite la corriente: la <strong>resistencia</strong>.</p>
+
+    <div class="highlight-box box-g6" style="margin-top: 1.5rem;">
+      <p>
+        <strong>📌 Para concluir:</strong> la protoboard reemplaza la cinta adhesiva por conexiones firmes; el LED tiene polaridad y necesita una resistencia limitadora; y el cortocircuito ocurre cuando la energía fluye sin control.
+      </p>
+      <p style="margin-top: 0.6rem;">
+        <strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué crees que los ingenieros prefieren usar una protoboard en lugar de unir los cables con cinta adhesiva? ¿Qué ventajas tiene la protoboard para probar un diseño antes de soldarlo?
+      </p>
+    </div>
   </section>
 
   <!-- TALLER -->
@@ -84,9 +97,9 @@
     <ul>
       <li>Protoboard mediana (400 puntos) o grande (830 puntos).</li>
       <li>1 LED (de cualquier color).</li>
-      <li>1 Resistencia de 330Ω (franjas: naranja, naranja, marrón, dorado).</li>
+      <li>1 Resistencia de 330 Ω (franjas: naranja, naranja, marrón, dorado).</li>
       <li>Cables (jumpers) macho-macho.</li>
-      <li>Fuente de energía: portapilas de 3 pilas AA (4.5V) o pila de 3V (CR2032).</li>
+      <li>Fuente de energía: portapilas de 3 pilas AA (4,5 V) o pila de 3 V (CR2032).</li>
       <li><strong>Opcional:</strong> Multímetro para verificar conexiones.</li>
     </ul>
 
@@ -97,7 +110,7 @@
       <ul>
         <li><strong>Gafas de protección:</strong> Si necesitas cortar o recortar las patas del LED o de la resistencia, debes usar gafas de seguridad. Las esquirlas de metal pueden saltar a tus ojos.</li>
         <li><strong>Cabello y ropa:</strong> Si tienes el cabello largo, recógelo. Evita mangas sueltas o collares que puedan arrastrar los componentes o cables.</li>
-        <li><strong>Manejo de la corriente:</strong> Usa <strong>solo</strong> pilas de 3V o 5V. <strong>Nunca</strong> uses voltajes de pared (110V o 220V). Si usas una pila de 9V, no la conectes directamente al LED: necesitas una resistencia.</li>
+        <li><strong>Manejo de la corriente:</strong> Usa solo fuentes de alimentación seguras: portapilas de 2 o 3 pilas AA (3 V o 4,5 V), pila de botón de 3 V (CR2032) o un cargador USB de 5 V. <strong>Nunca</strong> uses voltajes de pared (110 V o 220 V). Si usas una pila de 9 V, no la conectes directamente al LED: necesitas una resistencia limitadora.</li>
         <li><strong>Supervisión:</strong> El uso de herramientas de corte y el manejo de la energía se realizarán siempre bajo la supervisión directa del docente.</li>
         <li><strong>Prevención de cortocircuitos:</strong> Antes de encender, verifica que el cable del polo positivo (+) no esté tocando directamente el polo negativo (-) sin pasar por la resistencia y el LED.</li>
       </ul>
@@ -115,16 +128,22 @@
       <a href="img/taller_paso_a_paso_1.png" target="_blank" rel="noopener">
         <img src="img/taller_paso_a_paso_1.png" alt="Montaje final: portapilas de 3 AA, protoboard grande con cables de alimentación, resistencia y LED encendido" />
       </a>
-      <figcaption>Fig. 3: El objetivo final del taller. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 3:</strong> El objetivo final del taller. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
 
+    <p>Para llevar la energía de un extremo al otro de la placa, usaremos <strong>cables puente (jumpers)</strong>. Fíjate bien en el proceso:</p>
+
     <ol>
-      <li><strong>Conecta la energía:</strong> Lleva el cable rojo de la pila al riel rojo (+, arriba), y el negro al riel azul (-, arriba).</li>
+      <li><strong>Conecta la energía principal:</strong> Lleva el cable rojo de la pila al riel rojo (+, arriba), y el negro al riel azul (-, arriba).</li>
       <li>
-        <strong>El puente largo:</strong> Observa que el riel rojo de arriba no está conectado con el de abajo. Para llevar la energía, usa un cable (jumper) para unir el riel rojo superior con el inferior. 
-        <br><em>⚠️ En las protoboards de 830 puntos (como la de la imagen), los rieles están partidos por la mitad. Por eso necesitas un puente.</em>
+        <strong>El puente rojo (positivo):</strong> Observa que el riel rojo de arriba no está conectado con el de abajo. Toma un jumper largo y une el riel rojo superior con el riel rojo inferior. 
       </li>
-      <li><strong>El puente corto:</strong> Si necesitas llevar energía de un lado a otro dentro del mismo riel, usas puentes cortos.</li>
+      <li>
+        <strong>El puente azul (negativo):</strong> Haz lo mismo con el riel azul. Toma otro jumper largo y une el riel azul superior con el riel azul inferior.
+      </li>
+      <li>
+        <strong>El puente corto (opcional):</strong> Si necesitas llevar energía de la mitad izquierda a la mitad derecha del mismo riel, usa un jumper corto para unir ambos lados.
+      </li>
     </ol>
 
     <!-- INFOGRAFÍA DEL RIEL PARTIDO -->
@@ -132,8 +151,19 @@
       <a href="img/riel_partido.png" target="_blank" rel="noopener">
         <img src="img/riel_partido.png" alt="Infografía que explica la trampa del riel partido en protoboards grandes y cómo solucionarlo con puentes" />
       </a>
-      <figcaption>Fig. 4: La trampa del riel partido. Si usas una protoboard grande, debes colocar puentes para unir los rieles. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 4:</strong> La trampa del riel partido (solo en protoboards grandes). Si usas una protoboard grande, debes colocar puentes para unir los rieles. Si usas una mediana, los rieles ya están unidos. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
+
+    <div class="highlight-box" style="border-left-color: #f59e0b; background: #fffbeb; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Por qué los rieles están partidos a la mitad?</strong><br>
+        En las protoboards grandes (de 830 puntos), los rieles rojo y azul están divididos en dos mitades que no se tocan entre sí. Esto no es un error de fábrica: es una característica de diseño. 
+        <br><br>
+        Esta división permite que, en proyectos avanzados, puedas conectar <strong>dos fuentes de energía diferentes</strong> en la misma placa (por ejemplo, 5 V a la izquierda para los chips y 9 V a la derecha para un motor), compartiendo siempre el mismo riel azul (la <strong>tierra común</strong> o GND).
+        <br><br>
+        Por eso, para este taller básico, debes colocar los <strong>dos puentes largos</strong> (uno rojo y uno azul) para unir la energía de arriba con la de abajo. Y si usas una protoboard mediana (como la del portal), los rieles ya vienen unidos de fábrica y no necesitas estos puentes largos, solo los cortos si quieres extenderte a los lados.
+      </p>
+    </div>
 
     <h3>📅 Semana 2: Insertando el LED</h3>
     <p><strong>Objetivo:</strong> Montar el circuito completo sin hacer cortocircuitos.</p>
@@ -145,7 +175,7 @@
       <a href="img/taller_paso_a_paso_semana2.png" target="_blank" rel="noopener">
         <img src="img/taller_paso_a_paso_semana2.png" alt="Protoboard con la resistencia y el LED insertados correctamente, mostrando las conexiones a los rieles" />
       </a>
-      <figcaption>Fig. 5: La posición exacta de los componentes. Observa cómo la resistencia se cruza horizontalmente y el LED está conectado a su salida mediante un cable corto. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 5:</strong> La posición exacta de los componentes. Observa cómo la resistencia se cruza horizontalmente y el LED está conectado a su salida mediante un cable corto. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
 
     <ol>
@@ -153,7 +183,7 @@
       <li><strong>La resistencia:</strong> Inserta una pata de la resistencia en la columna <strong>10</strong> (fila "E") y la otra pata en la columna <strong>14</strong> (fila "E"). Queda acostada horizontalmente.</li>
       <li><strong>El puente de la resistencia al LED (rojo):</strong> Conecta un cable (jumper) corto de la columna <strong>14</strong> (fila "D") a la columna <strong>16</strong> (fila "D"). Queda acostado horizontalmente.</li>
       <li><strong>El LED:</strong> Inserta la pata larga (ánodo) en la columna <strong>16</strong> (fila "C") y la pata corta (cátodo) en la columna <strong>17</strong> (fila "C").</li>
-      <li><strong>Conexión del LED a tierra (negro):</strong> Conecta un cable desde la columna <strong>17</strong> (fila "E") al riel negro (negativo) inferior. <em>(En la imagen, este cable es el que baja verticalmente por la columna 17).</em></li>
+      <li><strong>Conexión del LED a tierra (negro):</strong> Conecta un cable desde la columna <strong>17</strong> (fila "E") al riel azul (negativo) inferior. <em>(En la imagen, este cable es el que baja verticalmente por la columna 17).</em></li>
       <li><strong>Prueba:</strong> Si todo está bien, el LED encenderá. Si no, revisa la polaridad o si los cables están flojos.</li>
     </ol>
 
@@ -189,7 +219,6 @@
   <!-- REPASO VISUAL -->
   <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
   <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g6); background: #fff8e1; padding: 2rem;">
-    <!-- [PENDIENTE: Infografía en preparación] -->
     <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
     <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Tablero Mágico. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
   </div>
@@ -250,9 +279,9 @@
 
   <!-- INFO FAMILIA -->
   <section class="info-familia">
-    <h3>🏡 Orientación para padres y cuidadores</h3>
+    <h3>🏡 La ciudad en una tabla de plástico</h3>
     <p>
-      Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique cómo usar la protoboard usando la analogía de la ciudad (las autopistas de energía y los edificios). No se requiere firma.
+      Si esta semana su hija o hijo le cuenta sobre "autopistas de energía" y "edificios", está aprendiendo a usar la protoboard. ¿Sabían que la mayoría de los aparatos que usamos a diario tienen circuitos internos que no vemos? Una buena conversación puede empezar con una pregunta: ¿qué aparatos de la casa tienen circuitos y cuáles no? No hay tarea ni firma; la idea es que compartan lo que descubrieron juntos.
     </p>
   </section>
 

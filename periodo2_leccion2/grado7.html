@@ -33,6 +33,10 @@
     <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
       <p><strong>💡 Idea clave:</strong> la protoboard es un mapa urbano. Los rieles son las autopistas de energía; las columnas son los edificios donde viven los componentes.</p>
     </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> los rieles son las autopistas de energía y las columnas son los edificios donde los componentes se encuentran. Entender esta geografía es el primer paso para no equivocarse al conectar.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué parte de la ciudad te parece más útil para recordar la función de los rieles?</p>
+    </div>
   </section>
 
   <!-- CARD 2: EL CUELLO DE BOTELLA -->
@@ -43,12 +47,20 @@
     <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
       <p><strong>💡 Idea clave:</strong> el cuello de botella se elimina cuando cada componente tiene su propio camino (su propia resistencia).</p>
     </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> compartir una sola resistencia entre varios LEDs crea un cuello de botella: la corriente se reparte, los LEDs se atenúan y la resistencia se calienta.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué otros sistemas de tu vida diaria tienen un cuello de botella cuando muchos usuarios comparten un solo recurso?</p>
+    </div>
   </section>
 
   <!-- CARD 3: LA RESILIENCIA -->
   <section class="card slate">
     <h2>🛡️ La resiliencia de la ciudad</h2>
     <p>Si una ciudad tiene varias rutas para llegar a un destino, un accidente en una vía no detiene toda la ciudad. Lo mismo pasa en un circuito: si cada rama tiene su propia resistencia, un fallo en una rama no afecta a las demás. A eso se le llama <strong>resiliencia</strong>: la capacidad de seguir funcionando aunque una parte falle.</p>
+    <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> un circuito resiliente es aquel que sigue funcionando aunque una de sus ramas falle. Esto se logra cuando cada componente tiene su propio camino.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué un sistema con muchas ramas independientes es más confiable que un sistema donde todo depende de un solo punto?</p>
+    </div>
   </section>
 
   <!-- TALLER -->
@@ -60,32 +72,64 @@
     <ul>
       <li>Protoboard.</li>
       <li>3 LEDs.</li>
-      <li>3 resistencias de 330Ω.</li>
+      <li>3 resistencias de 330 Ω.</li>
+      <li>1 resistencia de 1 kΩ (Marrón, Negro, Rojo) para el cuello de botella.</li>
       <li>Cables (jumpers).</li>
-      <li>Fuente de 4.5V o 5V.</li>
+      <li>Fuente de 4,5 V (portapilas de 3 pilas AA) o cargador USB de 5 V.</li>
     </ul>
 
+    <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
     <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V. Nunca uses voltajes de pared (110V o 220V). Si debes cortar cables, usa gafas de protección y hazlo sobre la mesa. Supervisión constante del docente.</p>
+      <p><strong>⚠️ Seguridad — Elementos de Protección Personal (EPP):</strong> si vas a cortar cables, usa gafas de protección y hazlo sobre la mesa. Recoge el cabello largo y evita mangas sueltas o accesorios colgantes.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Fuentes de alimentación seguras:</strong> usa portapilas de 3 pilas AA (4,5 V), pila de botón de 3 V (CR2032) o cargador USB de 5 V. Nunca uses voltajes de pared (110 V o 220 V). Si usas una pila de 9 V, no la conectes directamente a los LEDs: necesitas resistencia limitadora.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si una resistencia se calienta demasiado o huele a quemado, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
 
     <h3>📅 Semana 1: El cuello de botella</h3>
     <p><strong>Objetivo:</strong> Observar qué pasa cuando varios LEDs comparten una sola resistencia.</p>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/tres_led_una_resistencia_compartida.png" target="_blank" rel="noopener">
+        <img src="img/tres_led_una_resistencia_compartida.png" alt="Montaje de tres LEDs en paralelo con una única resistencia compartida de 990 ohmios en el riel negativo" />
+      </a>
+      <figcaption><strong>Fig. 1:</strong> El montaje del cuello de botella. La simulación muestra una resistencia de 990 Ω. En el mundo real, como no existen comercialmente, usaremos una de <strong>1 kΩ</strong> (Marrón-Negro-Rojo) para lograr el mismo efecto de sobrecarga. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
     <ol>
       <li>Conecta la energía a los rieles (rojo y azul).</li>
-      <li>Conecta una sola resistencia de 330Ω al riel rojo.</li>
-      <li>Conecta tres LEDs en paralelo, todos alimentados desde esa única resistencia.</li>
+      <li>Coloca la resistencia de 1 kΩ en el riel negativo (como muestra la imagen).</li>
+      <li>Conecta tres LEDs en paralelo, todos apuntando al mismo punto de tierra.</li>
       <li>Observa: ¿Los LEDs brillan con la misma intensidad que si estuvieran solos? ¿La resistencia se calienta?</li>
     </ol>
 
     <h3>📅 Semana 2: La solución (una resistencia por LED)</h3>
     <p><strong>Objetivo:</strong> Rediseñar el circuito para eliminar el cuello de botella.</p>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/tres_led_con_su_resistencia_limitadora.png" target="_blank" rel="noopener">
+        <img src="img/tres_led_con_su_resistencia_limitadora.png" alt="Montaje de tres LEDs en paralelo, cada uno con su propia resistencia limitadora de 330 ohmios" />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> La solución. Cada LED tiene su propia resistencia de 330 Ω, eliminando el cuello de botella. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
     <ol>
       <li>Retira la resistencia compartida.</li>
-      <li>Coloca una resistencia individual para cada LED.</li>
+      <li>Coloca una resistencia individual de 330 Ω para cada LED.</li>
       <li>Compara la intensidad de los LEDs y la temperatura de las resistencias.</li>
       <li>Reflexiona: ¿por qué el nuevo diseño es mejor?</li>
     </ol>
+
+    <!-- IMAGEN DEL MONTAJE FÍSICO FINAL (ESCALABILIDAD) -->    <!-- CIERRE DEL TALLER (ESCALABILIDAD SIN COMPONENTES EXTERNOS) -->
+    <h3>🌟 El principio de escalabilidad</h3>
+    <p>En el taller montaste 3 LEDs. ¿Qué pasaría si mañana necesitas montar 10 LEDs en un proyecto más grande? El principio no cambia: <strong>cada componente debe tener su propio camino y su propia resistencia</strong>. Si entiendes la lógica de las ramas independientes, puedes escalar el sistema a cualquier cantidad de componentes sin crear cuellos de botella.</p>
+    
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/taller_4_leds.png" target="_blank" rel="noopener">
+        <img src="img/taller_4_leds.png" alt="Montaje completo en protoboard con portapilas de 3 pilas AA, interruptor DIP y cuatro LEDs con resistencias individuales" />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> El principio aplicado a mayor escala (4 LEDs). Observa que la lógica es idéntica: un camino independiente para cada LED. <strong>Nota:</strong> El componente azul es un interruptor DIP, que mantiene la posición que se le puso (encendido). Por ahora, solo fíjate en los LEDs y sus resistencias. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
   </section>
 
   <!-- CÁPSULA HISTÓRICA -->
@@ -98,8 +142,8 @@
   <!-- DATO CURIOSO STEAM -->
   <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8; margin-top: 1rem;">
     <p>
-      <strong>🔬 Dato curioso STEAM: La ciudad que respira.</strong> 
-      En Singapur, el sistema de semáforos y el flujo del tráfico se gestionan con sensores que envían datos a un centro de control. Los ingenieros usan conceptos de <strong>redes y paralelos</strong> para que, si un sensor falla, los demás sigan funcionando y la ciudad no se detenga. La electrónica, la ingeniería civil y la ciencia de datos se unen para que una ciudad sea resiliente.
+      <strong>🔬 Dato curioso STEAM: La red que no se cae.</strong> 
+      En muchas ciudades del Valle del Cauca, los semáforos están conectados a un centro de control que recibe datos de sensores en cada esquina. Si un sensor falla, los demás siguen funcionando porque cada uno tiene su propio "camino" de datos. Esa es la misma idea de la resiliencia que acabas de aprender: la electrónica, la ingeniería civil y la ciencia de datos se unen para que una ciudad no se detenga cuando algo falla.
     </p>
   </div>
 
@@ -133,7 +177,10 @@
   <div class="highlight-box" style="border-left-color: var(--c-g7); background: #eaf4f8;">
     <p>
       <strong>🧠 Conexión con la IA: la resiliencia de los datos.</strong> 
-      Una IA que entrena modelos necesita que los datos fluyan sin cuellos de botella. Si un canal de datos falla, el sistema debe tener otras rutas (ramas) para seguir funcionando. La resiliencia que aprendiste en la ciudad electrónica es la misma que se busca en los centros de datos que entrenan la IA.
+      <strong>Resiliencia</strong> es la capacidad de un sistema para seguir funcionando cuando una parte falla. Una IA que entrena modelos necesita que los datos fluyan sin <strong>cuellos de botella</strong> (puntos donde todo el tráfico se concentra). Si un canal de datos falla, el sistema debe tener otras rutas (ramas) para seguir funcionando. La resiliencia que aprendiste en la ciudad electrónica es la misma que se busca en los centros de datos que entrenan la IA.
+    </p>
+    <p style="margin-top: 0.6rem;">
+      <strong>Pregunta:</strong> ¿Por qué crees que un centro de datos necesita muchas rutas de comunicación en lugar de una sola?
     </p>
   </div>
 
@@ -146,7 +193,7 @@
       <li><strong>El cuello de botella:</strong> ¿Qué pasa cuando varios LEDs comparten una sola resistencia? ¿Por qué es un problema?</li>
       <li><strong>La solución:</strong> ¿Cómo se elimina el cuello de botella? ¿Qué ventaja tiene darle a cada componente su propio camino?</li>
       <li><strong>La resiliencia:</strong> ¿Qué significa que un circuito sea resiliente? ¿Cómo se relaciona con la independencia de las ramas?</li>
-      <li><strong>La ciudad que respira (Dato STEAM):</strong> ¿Cómo usan las ciudades los sensores y las ramas independientes para evitar trancones?</li>
+      <li><strong>La red que no se cae (Dato STEAM):</strong> ¿Cómo usan las ciudades los sensores y las ramas independientes para evitar trancones?</li>
       <li><strong>La conexión con la IA:</strong> ¿Por qué los sistemas de IA necesitan rutas alternativas para los datos?</li>
     </ul>
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
@@ -157,10 +204,17 @@
     </ul>
   </section>
 
-  <!-- INFO FAMILIA -->
+  <!-- INFO FAMILIA (R-FAM-03) -->
   <section class="info-familia">
-    <h3>🏡 Orientación para padres y cuidadores</h3>
-    <p>Esta ruta incluye actividades prácticas en casa, pero ninguna requiere que usted firme nada. Pídale a su hijo/a que le explique la analogía de la ciudad y por qué es importante que cada LED tenga su propia resistencia. No se requiere firma.</p>
+    <h3>🏡 La ciudad que no colapsa</h3>
+    <p>
+      Si esta semana su hija o hijo le cuenta sobre "autopistas", "edificios" y
+      "cuellos de botella", está aprendiendo a pensar en los circuitos como una
+      ciudad: para que todo funcione, la energía necesita caminos independientes.
+      Una buena conversación puede empezar con una pregunta: ¿qué pasa en casa
+      cuando todos quieren usar el mismo baño al mismo tiempo? No hay tarea ni
+      firma; la idea es que compartan lo que descubrieron juntos.
+    </p>
   </section>
 
   <!-- NAVEGACIÓN -->
