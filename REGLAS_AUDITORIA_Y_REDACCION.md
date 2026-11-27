@@ -163,6 +163,19 @@ Las reglas se agrupan por familia (R-JSON, R-HTML, R-NAV, R-CIE, R-FIG, R-AUD, R
 >
 > **R-DID-02 (andamiaje preventivo).** Si un componente del kit (ej. pulsador de 4 patas) requiere una conexión específica (diagonal) que se explicará a fondo en un grado posterior, se debe incluir una nota preventiva breve en los grados anteriores que lo usen, para evitar frustración técnica.
 
+### R-EDIT-01 (Normas ortotipográficas)
+
+* **Regla:** Los valores numéricos con decimales deben emplear la coma como separador decimal (p. ej., `4,5 V`). Asimismo, debe existir siempre un espacio entre el valor numérico y el símbolo de la unidad correspondiente (p. ej., `3 V`, `110 V`, `330 Ω`).
+* **Restricción:** Se prohíbe el uso de punto decimal en textos en español o la omisión del espacio entre la cifra y la unidad (p. ej., `4.5V`, `3V`, `330Ω`).
+* **Criterio de verificación:** Revisar todas las magnitudes físicas, especificaciones de componentes y notas técnicas en los HTML, guías y documentos curriculares antes de su publicación.
+
+---
+
+### R-EDIT-02 (Revisión de duplicidad)
+
+* **Regla:** Al redactar los mensajes dirigidos al acompañamiento familiar, se debe verificar que el texto del portal general (`index.html`, recordatorio transversal) y el de cada ruta específica (`gradoX.html`, invitación contextualizada) no compartan la misma estructura sintáctica, gancho inicial ni frase de cierre.
+* **Restricción:** Se evita copiar y adaptar superficialmente el mismo bloque entre la portada del periodo y las páginas de grado; ambos mensajes deben operar de manera complementaria, no repetitiva.
+* **Criterio de verificación:** Contrastar lado a lado el bloque familiar de `index.html` frente al de cada `gradoX.html` para confirmar que aportan enfoques distintos (marco general frente a detonante específico de conversación).
 ---
 
 ## 12. Checklist de Auditoría por Lección

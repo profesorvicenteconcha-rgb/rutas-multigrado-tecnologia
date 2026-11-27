@@ -84,36 +84,7 @@
     </div>
   </section>
 
-  <!-- CARD 3: PROPIEDAD DEL INVERSO (COMPLEMENTO) Y CONSISTENCIA LÓGICA -->
-  <section class="card slate">
-    <h2>⚖️ Propiedad del Inverso (Complemento): señales opuestas y consistencia</h2>
-    <p>
-      Al comparar un montaje Pull-Down con uno Pull-Up, observamos cómo una señal <strong>A</strong> y su señal negada <strong>Ā</strong> se complementan. En el Álgebra de Boole, la <strong>Propiedad del Inverso (Complemento)</strong> formaliza qué ocurre cuando operamos una señal junto con su inverso:
-    </p>
-    <ul>
-      <li><strong>Con OR (A + Ā = 1):</strong> entre una señal y su opuesta, al menos una siempre vale 1, por lo que la salida es constantemente <strong>1</strong>.</li>
-      <li><strong>Con AND (A · Ā = 0):</strong> una señal y su opuesta nunca valen 1 al mismo tiempo, por lo que la salida es constantemente <strong>0</strong>.</li>
-    </ul>
-    <p>
-      <strong>En situaciones cotidianas (noveno):</strong> pensar en <strong>A + Ā = 1</strong> es como la frase <em>"está de día <strong>O</strong> está de noche"</em>: en condiciones normales, al menos una de las dos se cumple (<strong>1</strong>). En cambio, <strong>A · Ā = 0</strong> equivale a pedir que algo esté <em>encendido <strong>Y</strong> apagado al mismo tiempo</em>: como no pueden darse ambos estados a la vez, el resultado siempre es <strong>0</strong>.
-    </p>
-    <p>
-      <strong>En el montaje con Pull-Down y Pull-Up:</strong> si comparas una señal directa con su opuesta y notas que ambas marcan el mismo valor (por ejemplo, ambas en <strong>0</strong>), esa contradicción lógica es una pista inmediata de que hay un cable suelto, mal contacto o una señal sin definir en el circuito.
-    </p>
-
-    <figure class="figura-ruta figura-ruta--media">
-      <a href="img/propiedad_inverso.png" target="_blank" rel="noopener">
-        <img src="img/propiedad_inverso.png" alt="Esquema de la Propiedad del Inverso o Complemento: A + A negada = 1 con OR y A · A negada = 0 con AND" />
-      </a>
-      <figcaption>Fig. 3: Propiedad del Inverso (Complemento) implementada con compuertas OR y AND. <em>(Toca la imagen para ampliarla)</em></figcaption>
-    </figure>
-
-    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa;">
-      <p>
-        <strong>🔍 Aplicación práctica:</strong> en sistemas de control con líneas complementarias (una señal directa y su inversa), verificar que ambas sean opuestas permite detectar si un cable se soltó o quedó en alta impedancia.
-      </p>
-    </div>
-  </section>
+  
 
   <!-- CARD 4: EL PRINCIPIO GIGO EN HARDWARE E IA -->
   <section class="card">
