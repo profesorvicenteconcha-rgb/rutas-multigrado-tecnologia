@@ -57,16 +57,18 @@
 
     <figure class="figura-ruta figura-ruta--amplia">
         <a href="img/jurado_sistema.png" target="_blank" rel="noopener">
-            <div style="background: #f0fdfa; border: 2px dashed var(--c-g9); border-radius: 10px; padding: 2rem; text-align: center;">
-            <p style="color: var(--c-g9); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
-            <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la ilustración del jurado y su equivalente electrónico.</p>
-            </div>
+            <img src="img/jurado_sistema.png" alt="Ilustración de tres jueces votando, conectados a un engranaje de lógica, que a su vez se conecta a un circuito con interruptores, una compuerta lógica y un LED encendido" />
         </a>
         <figcaption>
             <strong>Fig. 1:</strong> Del jurado humano al sistema electrónico. Tres entradas, una regla, una salida.
             <em>(Toca la imagen para ampliarla)</em>
-    </figcaption>
-</figure>
+        </figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> un sistema es más que la suma de sus partes. La lógica combinacional nos permite articular decisiones simples para resolver un problema complejo.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué otros sistemas de tu vida diaria toman decisiones a partir de la combinación de varias señales (por ejemplo, un semáforo o una alarma)?</p>
+    </div>
   </section>
 
   <!-- CARD 2: LAS PIEZAS DEL SISTEMA -->
@@ -107,15 +109,19 @@
     </div>
 
     <figure class="figura-ruta figura-ruta--amplia">
-        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
-            <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
-            <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irán los símbolos de AND, OR y NOT en ambos estilos.</p>
-        </div>
+        <a href="img/compuertas_basicas_not_and_or.png" target="_blank" rel="noopener">
+            <img src="img/compuertas_basicas_not_and_or.png" alt="Símbolos de las compuertas NOT, AND y OR en estilo americano (ANSI) y estilo europeo (IEC)" />
+        </a>
         <figcaption>
             <strong>Fig. 2:</strong> Las compuertas básicas. En electrónica se usan dos convenciones para dibujarlas: <strong>ANSI</strong> (americana) e <strong>IEC</strong> (europea). Ambas representan lo mismo.
             <em>(Toca la imagen para ampliarla)</em>
         </figcaption>
     </figure>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> las compuertas AND, OR y NOT son los ladrillos de la lógica digital. Entender sus tablas de verdad es entender cómo "piensan" las máquinas.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> Si tuvieras que diseñar un sistema de alarma que suene si se abre una puerta Y se rompe una ventana, ¿qué compuerta usarías?</p>
+    </div>
   </section>
 
   <!-- CARD 3: EL SISTEMA DE VOTACIÓN -->
@@ -130,6 +136,17 @@
     <div class="formula">
       LED = (A Y B) O (A Y C) O (B Y C)
     </div>
+    
+    <!-- ⬇️ AQUÍ va la imagen del Circuito ⬇️ -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <img src="img/circuito-jurado-and-or.png" 
+            alt="Circuito lógico del jurado: tres compuertas AND conectadas a dos compuertas OR">
+      <figcaption>
+        Fig. 3: Implementación física del sistema de mayoría. 
+        Las tres compuertas AND identifican cada pareja de jurados; 
+        las compuertas OR combinan sus salidas para decidir.
+      </figcaption>
+    </figure>
 
     <h3>📊 La tabla de verdad del sistema</h3>
     <p>
@@ -169,6 +186,11 @@
         que necesite confirmar una decisión con varias señales.
       </p>
     </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> la tabla de verdad nos permite predecir el comportamiento de un sistema lógico antes de conectarlo, asegurando que cumpla con las reglas de decisión diseñadas.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué es más seguro diseñar un sistema en papel (con su tabla de verdad) antes de armarlo físicamente en la protoboard?</p>
+    </div>
   </section>
 
   <!-- TALLER -->
@@ -184,18 +206,18 @@
       <li>Protoboard.</li>
       <li>3 pulsadores (los jurados A, B y C).</li>
       <li>1 LED.</li>
-      <li>Resistencia de 330Ω (para el LED) y tres de 10kΩ (para los pulsadores).</li>
+      <li>Resistencia de 330 Ω (para el LED) y tres de 10 kΩ (para los pulsadores).</li>
       <li>Chip 7408 (compuertas AND).</li>
       <li>Chip 7432 (compuertas OR).</li>
       <li>Cables puente.</li>
-      <li>Portapilas de 3 pilas AA (4.5V) o cargador USB de 5V.</li>
+      <li>Portapilas de 3 pilas AA (4,5 V) o cargador USB de 5 V.</li>
     </ul>
 
     <!-- BLOQUE DE SEGURIDAD UNIFICADO (R-SEG-01) -->
     <div class="nota-seguridad">
       <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si hay que cortar cables, hazlo sobre la mesa y usa gafas de seguridad para proteger tus ojos. Recoge el cabello largo y evita mangas sueltas o accesorios colgantes.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Protección de los chips (ESD):</strong> antes de tocar los chips 7408 y 7432, descarga la estática de tu cuerpo tocando un objeto metálico grande (un escritorio metálico, una tubería). Los chips son sensibles a la electricidad estática y una chispa invisible puede dañarlos. No toques las patitas del chip con los dedos.</p>
-      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de energizar, verifica con el multímetro en modo continuidad que no haya cortocircuitos entre pines vecinos. No uses pilas de 9V sin regulador: los chips 7408 y 7432 operan a 5V.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de energizar, verifica con el multímetro en modo continuidad que no haya cortocircuitos entre pines vecinos. No uses pilas de 9 V sin regulador: los chips 7408 y 7432 operan a 5 V.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si un chip se calienta, desconecta la alimentación inmediatamente y avisa al docente. Si hay humo, desconecta la fuente y ventila el área. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
       <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
@@ -294,8 +316,8 @@
   <!-- DATO CURIOSO STEAM -->
   <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
     <p>
-      <strong>🔬 Dato curioso STEAM: La ciudad que se controla con compuertas.</strong>
-      En Singapur, el sistema de semáforos y el flujo del tráfico se gestionan con miles de compuertas lógicas que toman decisiones de "si pasa esto, entonces aquello". Un pequeño chip decide cuánto tiempo se queda en verde un semáforo basándose en los sensores de las calles. La matemática (lógica de compuertas), la física (sensores) y la ingeniería urbana se unen para evitar trancones. ¿Sabías que la lógica que aprendes aquí controla ciudades enteras?
+      <strong>🔬 Dato curioso STEAM: La lógica que endulza el Valle.</strong>
+      En los ingenios azucareros del Valle del Cauca, grandes calderas procesan la caña. Para evitar accidentes, tienen sensores de presión y temperatura. Si un solo sensor se activa, no pasa nada (puede ser un error). Pero si <strong>dos sensores diferentes</strong> detectan una anomalía al mismo tiempo, un sistema de compuertas lógicas activa la válvula de emergencia. Es exactamente el mismo "sistema de mayoría" que acabas de aprender, pero a escala industrial. La matemática, la física y la ingeniería se unen para proteger a los trabajadores.
     </p>
   </div>
 
@@ -354,7 +376,7 @@
       <li><strong>Los chips 7408 y 7432:</strong> ¿Qué función cumple cada chip en el sistema de votación? ¿Por qué se necesitan dos chips diferentes?</li>
       <li><strong>La tabla de verdad:</strong> ¿Qué papel cumple la tabla de verdad en el diseño de un sistema? ¿Cómo se verifica que el sistema funciona correctamente?</li>
       <li><strong>La historia de Shannon:</strong> ¿Por qué se dice que la tesis de Claude Shannon unió la lógica y la electricidad? ¿Qué impacto tuvo eso en la tecnología moderna?</li>
-      <li><strong>La ciudad con compuertas (Dato STEAM):</strong> ¿Cómo utilizan las ciudades como Singapur la lógica de compuertas para controlar el tráfico? ¿Cómo se combinan los sensores, la lógica y la ingeniería urbana?</li>
+      <li><strong>La lógica que endulza el Valle (Dato STEAM):</strong> ¿Cómo utilizan los ingenios azucareros la lógica de compuertas para proteger a sus trabajadores?</li>
       <li><strong>La conexión con la IA:</strong> Si una IA combina millones de operaciones simples para "decidir", ¿qué tipo de decisiones crees que podría tomar? ¿Crees que esas decisiones podrían ser más complejas que las de un solo interruptor?</li>
     </ul>
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>

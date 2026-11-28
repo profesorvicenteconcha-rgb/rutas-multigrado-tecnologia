@@ -22,14 +22,14 @@
   <header class="header">
     <span class="badge" style="background: var(--c-g8);">Grado 8° • Mirada Estructural</span>
     <h1 style="margin-top: 0.6rem;">🟣 El arte de soldar</h1>
-    <div class="sub">¿Cómo diseño mi placa y genero el archivo Gerber?</div>
+    <div class="sub">Optimización lógica y diseño de placas (PCB)</div>
   </header>
 
   <!-- Card 1: Diseño en aplicativo y Gerber -->
   <section class="card purple">
     <h2>💻 Del esquema al archivo Gerber en el aplicativo</h2>
     <p>
-      Diseñar una PCB en un aplicativo como <strong>EasyEDA</strong> es un proceso paso a paso:
+      Diseñar una PCB en un aplicativo como <strong>EasyEDA</strong> (un software de automatización de diseño electrónico o <strong>EDA</strong>) es un proceso paso a paso:
     </p>
     <ol>
       <li><strong>Esquema eléctrico:</strong> dibujas tu circuito con símbolos (resistencias, LEDs, compuertas o chips) y defines sus conexiones lógicas.</li>
@@ -39,11 +39,10 @@
 
     <figure class="figura-ruta figura-ruta--amplia">
       <a href="img/diseno_easyeda.png" target="_blank" rel="noopener">
-        <img src="img/diseno_easyeda.png" alt="Captura de pantalla de un diseño de PCB en EasyEDA mostrando pistas, componentes y vista de la placa." />
+        <img src="img/diseno_easyeda.png" alt="Captura de pantalla de un software de diseño electrónico mostrando dos chips conectados por pistas de cobre rojas y azules." />
       </a>
       <figcaption>
-        Fig. 1: Diseño de PCB en un aplicativo. Observa cómo se organizan los componentes y se trazan las pistas de cobre antes de generar el archivo Gerber.
-        <em>(Toca la imagen para ampliarla)</em>
+        <strong>Fig. 1:</strong> Diseño de PCB en un aplicativo (EDA). Observa cómo se ubican los chips en el centro y cómo las pistas rojas y azules (diferentes capas de cobre) trazan las conexiones. <em>(Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
 
@@ -51,6 +50,11 @@
       <p>
         <strong>💡 Idea clave:</strong> Un buen diseño en el aplicativo evita errores antes de pensar en hardware físico: comprobar conexiones, ancho de pista y tolerancias ahorra tiempo y fallos.
       </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el diseño en el aplicativo es el puente entre la idea lógica y el hardware físico. Un archivo Gerber bien generado garantiza que la fábrica entienda exactamente qué placa construir.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué ventajas tiene usar un software de diseño antes de intentar soldar los componentes en una placa física?</p>
     </div>
   </section>
 
@@ -66,10 +70,15 @@
       <li><strong>Tolerancias:</strong> los componentes reales tienen un margen de variación respecto a su valor nominal (por ejemplo, ±5%), por lo que el diseño debe contemplar ese margen de funcionamiento.</li>
     </ul>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5; margin-top: 1rem;">
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
       <p>
         <strong>💡 Puente hacia la IA:</strong> diseñar con precisión y verificar reglas antes de construir es fundamental tanto en electrónica como en los sistemas de IA, donde los errores de base se amplifican al escalar.
       </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> la soldadura SMD requiere precisión milimétrica. El uso correcto del flux, la cantidad exacta de estaño y el respeto por las tolerancias aseguran que el circuito funcione como fue diseñado.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué crees que un exceso de estaño puede arruinar un circuito de componentes SMD?</p>
     </div>
   </section>
 
@@ -78,42 +87,74 @@
     <p>
       Por dificultades logísticas no se requiere esperar a que lleguen placas enviadas a fábricas durante el periodo; el trabajo central se enfoca en usar aplicativos para diseñar la placa y generar el archivo <strong>Gerber</strong>. Quienes deseen o cuenten con medios podrán enviar su Gerber por su cuenta para implementarlo en una tarjeta física.
     </p>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el objetivo del periodo es dominar la herramienta de diseño (EasyEDA) y la exportación de archivos, que son las habilidades base de cualquier ingeniero electrónico moderno.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> Si tuvieras la oportunidad de enviar tu archivo Gerber a una fábrica, ¿qué placa te gustaría diseñar y para qué serviría?</p>
+    </div>
   </section>
 
   <section class="taller-electroscopio">
-    <h2>🔬 Taller: Diseñando en el aplicativo y generando tu archivo Gerber</h2>
-    <p>Vas a estructurar un circuito sencillo en un aplicativo de diseño y a exportar su archivo <strong>Gerber</strong>, revisando criterios de pistas, tolerancias y soldadura.</p>
+    <h2>🔬 Taller: De la optimización lógica al diseño de la placa</h2>
+    <p>En este taller aplicarás el Álgebra de Boole para simplificar circuitos y luego usarás ese diseño para crear tu archivo Gerber. <strong>Este taller se desarrolla en dos semanas.</strong></p>
 
     <h3>🧰 Materiales</h3>
     <ul>
       <li>Computadora con acceso a internet y aplicativo de diseño de PCB (como EasyEDA).</li>
       <li>Bitácora o cuaderno para registrar tus decisiones de diseño y tolerancias.</li>
-      <li>Opcional (solo con supervisión docente y en espacio ventilado): cautín, estaño, flux, lupa y placa o componente de práctica.</li>
+      <li><strong>Opcional para simulación o montaje físico:</strong> chips 7408 (AND) y 7432 (OR), LEDs, resistencias de 330 Ω y 10 kΩ, pulsadores y cables.</li>
+      <li><strong>Opcional para soldadura:</strong> cautín, estaño, flux, lupa y placa de práctica (solo con supervisión docente y en espacio ventilado).</li>
     </ul>
 
-    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee; margin-top: 1rem;">
-      <p>
-        <strong>⚠️ Seguridad y protección:</strong>
-      </p>
-      <ul style="margin-top: 0.6rem; margin-bottom: 0;">
-        <li style="margin-bottom: 0.4rem;">
-          <strong>Soldador:</strong> Si realizas práctica de soldadura con supervisión docente, sujétalo como un lápiz, no toques la punta caliente y trabaja en un lugar ventilado y a bajo voltaje (3V o 5V).
-        </li>
-        <li>
-          <strong>Estática:</strong> Descarga la electricidad estática tocando una superficie metálica conectada a tierra o usando <strong>pulsera antiestática</strong> antes de manipular componentes sensibles.
-        </li>
-      </ul>
+    <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
+    <div class="nota-seguridad">
+      <p><strong>⚠️ Seguridad — Elementos de Protección Personal (EPP):</strong> si vas a realizar práctica de soldadura, usa gafas de protección, recoge el cabello largo y evita mangas sueltas. El uso del cautín siempre debe ser supervisado por el docente.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Protección contra la estática (ESD):</strong> antes de manipular componentes sensibles (como los SMD), descarga la estática de tu cuerpo tocando un objeto metálico grande o usando una pulsera antiestática.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Química y ventilación:</strong> el flux y el estaño emiten vapores cuando se calientan. Mantén tu rostro alejado del área de soldadura, no inhales el humo directamente y asegúrate de trabajar en un lugar bien ventilado.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Fuentes de alimentación:</strong> si haces pruebas de circuitos, usa solo fuentes de 3 V o 5 V (portapilas de 3 pilas AA de 4,5 V o cargador USB).</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato. Si te quemas con el cautín, lava la zona con agua fría durante 10 minutos y reporta al docente.</p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
 
-    <h3>🛠️ Procedimiento</h3>
+    <h3>📅 Semana 1: Optimización lógica con Álgebra de Boole</h3>
+    <p><strong>Objetivo:</strong> Analizar cómo la factorización permite usar menos compuertas para lograr la misma función.</p>
+    <p>Observa las siguientes dos imágenes. Ambas muestran circuitos lógicos con tres entradas (A, B y C) y una salida (LED), pero usan compuertas diferentes. En matemáticas, esto se conoce como la <strong>Propiedad Distributiva</strong>, que en el Álgebra de Boole nos permite factorizar expresiones para ahorrar componentes.</p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Por qué optimizar antes de diseñar la placa?</strong> Al reducir el número de compuertas mediante la factorización, logramos pistas más cortas en la PCB, menor consumo de energía, menor costo de fabricación y, sobre todo, menos puntos de falla. ¡La matemática te ayuda a construir hardware más confiable!
+      </p>
+    </div>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/distribucion_producto_suma.png" target="_blank" rel="noopener">
+        <img src="img/distribucion_producto_suma.png" alt="Circuito lógico con dos compuertas AND y una OR, aplicando la factorización P = A(B+C)." />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> Distribución del producto respecto a la suma. El circuito implementa la ecuación P = (A · B) + (A · C), que factorizada es P = A · (B + C). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/distribucion_suma_producto.png" target="_blank" rel="noopener">
+        <img src="img/distribucion_suma_producto.png" alt="Circuito lógico con dos compuertas OR y una AND, aplicando la factorización P = A + (B*C)." />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> Distribución de la suma respecto al producto. El circuito implementa la ecuación P = (A + B) · (A + C), que factorizada es P = A + (B · C). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
     <ol>
-      <li>Abre el aplicativo de diseño y arma el esquema de un circuito básico (por ejemplo, LED, resistencia limitadora y pulsador).</li>
+      <li>Analiza la Fig. 2. Si A está cerrado, ¿qué pasa con el LED? ¿Depende de B y C?</li>
+      <li>Analiza la Fig. 3. Si A está abierto, ¿qué pasa con el LED? ¿Depende de B y C?</li>
+      <li>Registra en tu bitácora: ¿por qué la factorización ayuda a ahorrar componentes en un diseño de PCB?</li>
+    </ol>
+
+    <h3>📅 Semana 2: Diseño del esquema y archivo Gerber</h3>
+    <p><strong>Objetivo:</strong> Llevar uno de los circuitos lógicos de la Semana 1 al aplicativo EasyEDA y exportar el Gerber.</p>
+    <ol>
+      <li>Abre el aplicativo de diseño y arma el esquema del circuito que elegiste (Fig. 2 o Fig. 3) usando compuertas lógicas.</li>
       <li>Pasa al diseño de la placa, ubica los componentes con orden y traza las pistas de cobre cuidando separaciones y anchos.</li>
       <li>Revisa en tu bitácora el rango de tolerancia de los componentes elegidos y cómo se comportaría el circuito.</li>
       <li>Genera y descarga el archivo <strong>Gerber</strong> desde el aplicativo.</li>
     </ol>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5; margin-top: 1.5rem;">
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
       <p><strong>🚀 Del esquema al Gerber:</strong> Has dado un paso clave de ingeniería al estructurar una placa en el aplicativo y obtener su archivo Gerber listo para revisión o fabricación opcional.</p>
     </div>
   </section>
@@ -126,15 +167,28 @@
     <span class="fuente">Fuentes: historia del diseño electrónico asistido por computadora (EDA).</span>
   </section>
 
-  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
-  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f3e5f5; padding: 2rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
-    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Arte de Soldar. Mientras tanto, repasa los pasos del diseño y la generación del Gerber.</p>
+  <!-- DATO CURIOSO STEAM -->
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1rem;">
+    <p>
+      <strong>🔬 Dato curioso STEAM: El arte invisible de las placas.</strong>
+      ¿Sabías que el diseño de una PCB es una forma de arte? Los ingenieros trazan las pistas de cobre como si fueran las calles de una ciudad, buscando la ruta más corta y eficiente para que la corriente fluya sin interferencias. Esta mezcla de matemáticas (Álgebra de Boole), ingeniería (diseño de circuitos), tecnología (software EasyEDA) y arte (el trazado estético de las pistas) es un ejemplo perfecto de STEAM. En talleres de electrónica de Guacarí y Palmira, reparar o diseñar placas requiere exactamente esta combinación de habilidades.
+    </p>
   </div>
+
+  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
+  
+  <figure class="figura-ruta figura-ruta--amplia">
+    <a href="img/infografia_grado8_soldadura.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado8_soldadura.png" alt="Infografía vertical optimizada para móviles sobre el arte de soldar, mostrando los pasos del diseño de PCB, el uso del flux y el estaño, y la generación del archivo Gerber." />
+    </a>
+    <figcaption>
+      <strong>Fig. 4:</strong> Repaso visual: El arte de soldar. Una síntesis de los pasos para diseñar, optimizar y preparar tu placa. <em>(Toca la imagen para ampliarla)</em>
+    </figcaption>
+  </figure>
 
   <section class="podcast-section podcast-g8">
     <div class="podcast-header">
-      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
+      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 6</span>
       <h3>El arte de soldar</h3>
     </div>
     <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y en 6 minutos descubrirás:</p>
@@ -148,7 +202,7 @@
     </div>
   </section>
 
-  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f3e5f5;">
+  <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
     <p>
       <strong>🧠 Conexión con la IA: precisión en la base física.</strong> Los sistemas de IA se ejecutan sobre hardware complejo —como las <strong>GPUs</strong> (por ejemplo, las de <strong>NVIDIA</strong>) y las <strong>TPUs</strong> de Google— montado en placas de alta densidad. Cuando el diseño lógico y físico se planifica con cuidado y se verifican sus parámetros, el sistema completo gana estabilidad y confiabilidad.
     </p>
@@ -162,9 +216,9 @@
 
     <p><strong>Sobre lo que aprendiste:</strong></p>
     <ul>
-      <li>¿Qué pasos sigues en un aplicativo como EasyEDA para pasar del esquema a generar el archivo <strong>Gerber</strong>?</li>
-      <li>¿Por qué son importantes el flux, la cantidad adecuada de estaño y el respeto por las <strong>tolerancias</strong>?</li>
-      <li>¿Cómo se conectan el diseño cuidadoso del hardware (incluyendo placas para GPUs y TPUs) con la confiabilidad tecnológica?</li>
+      <li><strong>El diseño en software:</strong> ¿Qué pasos sigues en un aplicativo como EasyEDA para pasar del esquema a generar el archivo <strong>Gerber</strong>?</li>
+      <li><strong>La soldadura SMD:</strong> ¿Por qué son importantes el flux, la cantidad adecuada de estaño y el respeto por las <strong>tolerancias</strong>?</li>
+      <li><strong>El hardware de la IA:</strong> ¿Cómo se conectan el diseño cuidadoso del hardware (incluyendo placas para GPUs y TPUs) con la confiabilidad tecnológica?</li>
     </ul>
 
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
@@ -175,7 +229,15 @@
     </ul>
   </section>
 
-  <nav class="nav-estaciones" style="border-left-color: var(--c-g8); background: #f3e5f5;">
+  <!-- INFO FAMILIA (R-FAM-03) -->
+  <section class="info-familia">
+    <h3>🏡 El arte de las conexiones invisibles</h3>
+    <p>
+      Esta semana su hija o hijo ha estado diseñando circuitos en el computador, pensando en cómo las pistas de cobre reemplazan a los cables. Una buena conversación para la casa: si abrimos un control remoto o un celular viejo, ¿qué creen que encontraremos adentro? ¿Se animarían a mirar una placa de cerca con una lupa? No hay tarea ni firma; solo el gusto de descubrir juntos cómo está hecha la tecnología que usamos.
+    </p>
+  </section>
+
+  <nav class="nav-estaciones" style="border-left-color: var(--c-g8); background: #f5f3ff;">
     <p style="margin-bottom: 0.8rem;"><strong>🏁 ¡Has completado la mirada estructural de grado 8°!</strong> Aprendiste a estructurar tu placa en el aplicativo y generar su archivo Gerber. Explora las demás miradas de esta sexta lección:</p>
     <div class="nav-estaciones-links">
       <a href="grado6.html"  class="btn-estacion">🟠 Mirada curiosa (Grado 6°)</a>
@@ -191,12 +253,12 @@
     <h2>🗓️ Línea de tiempo del Segundo Periodo — Grado 8°</h2>
     <p>Recorre las lecciones vistas en grado 8° durante este periodo para repasar o conectar conceptos:</p>
     <ol style="line-height: 1.7;">
-      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado8.html">Fundamentos de electricidad y circuitos (Grado 8°)</a></li>
-      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado8.html">Interruptores, pulsadores y control lógico (Grado 8°)</a></li>
-      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado8.html">Compuertas lógicas básicas y álgebra booleana inicial (Grado 8°)</a></li>
-      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado8.html">Estabilidad de señal: resistencias Pull-Up y Pull-Down (Grado 8°)</a></li>
-      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado8.html">Propiedad del Inverso (Complemento) (Grado 8°)</a></li>
-      <li><strong>Lección 6 (Actual):</strong> <a href="#top">El arte de soldar (Grado 8°)</a></li>
+      <li><strong>Lección 1:</strong> <a href="../periodo2_leccion1/grado8.html">El mapa del interruptor</a></li>
+      <li><strong>Lección 2:</strong> <a href="../periodo2_leccion2/grado8.html">El cableado perfecto</a></li>
+      <li><strong>Lección 3:</strong> <a href="../periodo2_leccion3/grado8.html">Compuertas lógicas y Álgebra de Boole</a></li>
+      <li><strong>Lección 4:</strong> <a href="../periodo2_leccion4/grado8.html">Resistencias Pull-Up y Pull-Down</a></li>
+      <li><strong>Lección 5:</strong> <a href="../periodo2_leccion5/grado8.html">La propiedad del inverso (complemento)</a></li>
+      <li><strong>Lección 6 (Actual):</strong> <a href="#top">El arte de soldar</a></li>
     </ol>
   </section>
 

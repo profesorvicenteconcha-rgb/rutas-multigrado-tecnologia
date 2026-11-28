@@ -35,6 +35,10 @@
     <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
       <p><strong>💡 ¿Cuál usar?</strong> En este curso usaremos preferentemente el <strong>estilo europeo (IEC)</strong>, porque es el estándar internacional y el que se encuentra en la mayoría de planos y manuales modernos.</p>
     </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> la simbología es el idioma universal de la electrónica. Conocer el estándar IEC y el ANSI te permite leer planos de cualquier parte del mundo.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué crees que es importante que exista un estándar internacional para dibujar componentes electrónicos?</p>
+    </div>
   </section>
 
   <section class="card">
@@ -65,6 +69,10 @@
       </svg>
       <figcaption><strong>Fig. 1:</strong> Los tipos básicos de interruptor. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> los términos "polo" y "tiro" nos permiten clasificar los interruptores según cuántos caminos pueden controlar y cuántas posiciones tienen.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> Si tuvieras que diseñar un circuito para encender dos lámparas al mismo tiempo con un solo interruptor, ¿qué tipo de interruptor usarías?</p>
+    </div>
   </section>
 
   <section class="card slate">
@@ -75,10 +83,14 @@
       <li><strong>Contacto normalmente abierto (NO):</strong> en reposo no está conectado al común.</li>
       <li><strong>Contacto normalmente cerrado (NC):</strong> en reposo sí está conectado al común.</li>
     </ul>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el estado de reposo de un interruptor depende de si su contacto es NO (abierto por defecto) o NC (cerrado por defecto).</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué tipo de contacto usarías para una alarma que debe sonar cuando se abre una puerta (es decir, en reposo no debe sonar)?</p>
+    </div>
   </section>
 
   <section class="card purple">
-    <h2>🔍 El secreto de las 4 patas del pulsador</h2>
+    <h2>🔍 xxx El secreto de las 4 patas del pulsador</h2>
     <p>Los pulsadores que usarás en tu kit tienen <strong>cuatro patas</strong>. Pero no te dejes engañar: internamente solo hay <strong>dos cables conectados</strong>.</p>
     <figure class="figura-ruta figura-ruta--media">
       <a href="img/anatomia_pulsador.png" target="_blank" rel="noopener">
@@ -87,10 +99,17 @@
       <figcaption><strong>Fig. 2:</strong> La anatomía de un pulsador de 4 patas. Observa cómo las patas 1 y 2 están unidas por dentro, al igual que la 3 y la 4. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
     <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
-      <p><strong>⚠️ Error clásico:</strong> si conectas tus cables a las patas <strong>1 y 2</strong>, el circuito estará <em>siempre cerrado</em>, ¡incluso sin presionar el botón!</p>
+      <p><strong>⚠️ Error clásico:</strong> si conectas tus cables a las patas <strong>1 y 3</strong> ó <strong>2 y 4</strong>, el circuito estará <em>siempre cerrado</em>, ¡incluso sin presionar el botón!</p>
     </div>
     <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
       <p><strong>✅ Regla de oro:</strong> conecta siempre en <strong>diagonal</strong>.</p>
+    </div>
+    <div class="highlight-box">
+      <p>💡 <strong>Nota sobre Tinkercad:</strong> en el simulador Tinkercad las patas se etiquetan de forma diferente: 1a y 1b están en un lado, 2a y 2b en el otro. El principio es el mismo: conecta siempre patas de lados opuestos (por ejemplo, 1b con 2a).</p>
+  </div>
+    <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> los pulsadores de 4 patas parecen tener 4 conexiones, pero internamente tienen 2. Por eso se conectan en diagonal (pata 1 y 4, o 2 y 3).</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué pasaría si conectas los cables en las patas 1 y 2 de un pulsador de 4 patas?</p>
     </div>
   </section>
 
@@ -104,17 +123,17 @@
     <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
     <ul>
       <li>Protoboard y cables puente.</li>
-      <li>Fuente de voltaje seguro: portapilas de 3 pilas AA (4.5 V), cargador USB de 5 V o fuente regulada de laboratorio a 5 V (nota: no existen pilas comerciales individuales de 5 V).</li>
+      <li>Fuente de voltaje seguro: portapilas de 3 pilas AA (4,5 V), cargador USB de 5 V o fuente regulada de laboratorio a 5 V (nota: no existen pilas comerciales individuales de 5 V).</li>
       <li>Un LED.</li>
-      <li>Una resistencia de 330Ω.</li>
+      <li>Una resistencia de 330 Ω.</li>
       <li>Un pulsador de 4 patas.</li>
     </ul>
 
     <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
     <div class="nota-seguridad">
       <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si vas a cortar cables, usa gafas de protección y hazlo sobre la mesa. Recoge el cabello largo y evita mangas sueltas o accesorios colgantes.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Fuentes de alimentación seguras:</strong> no busques "pilas de 5V" (no existen en el comercio). Para este taller usa: <strong>portapilas de 3 pilas AA (4,5 V)</strong>, una <strong>pila de botón de 3 V (CR2032)</strong> o un <strong>cargador USB de 5 V</strong>. Nunca uses voltajes de pared (110 V o 220 V).</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el LED y la resistencia. Un cortocircuito calienta la fuente y puede dañarla.</p>
-      <p style="margin-top: 0.6rem;"><strong>⚠️ Voltaje seguro:</strong> trabaja siempre con 3 V o 5 V. No toques cables con corriente.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
       <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
@@ -160,10 +179,13 @@
   </div>
 
   <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
-  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g8); background: #f5f3ff; padding: 2rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
-    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Interruptor. Mientras tanto, repasa los conceptos principales con las imágenes del taller.</p>
-  </div>
+  
+  <figure class="figura-ruta figura-ruta--amplia">
+    <a href="img/infografia_grado8.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado8.png" alt="Infografía: El mapa del interruptor. Tipos y conexión. Incluye el estándar IEC, los tipos SPST, SPDT y DPDT, los contactos internos (Común, NO, NC) y la regla de oro para conectar el pulsador en diagonal." />
+    </a>
+    <figcaption><strong>Fig. 4:</strong> Repaso visual: El mapa del interruptor. Una síntesis de la simbología, los tipos de interruptores, sus contactos y la conexión correcta del pulsador. <em>(Toca la imagen para ampliarla)</em></figcaption>
+  </figure>
 
   <section class="podcast-section podcast-g8">
     <div class="podcast-header">
@@ -189,19 +211,13 @@
     </p>
   </section>
 
+  <!-- CONEXIÓN CON LA IA (AUTOCONTENIDA) -->
   <div class="highlight-box" style="border-left-color: var(--c-g8); background: #f5f3ff;">
     <p>
-      <strong>🧠 Conexión con la IA: contactos que se combinan.</strong> Como viste
-      en esta misma lección, un <strong>contacto</strong> es un punto metálico
-      que se abre o se cierra. Un interruptor <strong>SPST</strong> tiene dos
-      contactos; un <strong>SPDT</strong> tiene tres. Un solo contacto solo
-      puede decir "pasa" o "no pasa". Pero un SPDT puede elegir entre dos
-      caminos. Una IA también combina muchas señales simples para tomar una
-      decisión.
+      <strong>🧠 Conexión con la IA: contactos que se combinan.</strong> Un <strong>contacto</strong> es un punto metálico que se abre o se cierra. Un interruptor <strong>SPST</strong> tiene dos contactos; un <strong>SPDT</strong> tiene tres. Un solo contacto solo puede decir "pasa" o "no pasa". Pero un SPDT puede elegir entre dos caminos. Una IA también combina muchas señales simples para tomar una decisión.
     </p>
     <p style="margin-top: 0.6rem;">
-      <strong>Pregunta:</strong> ¿por qué un solo contacto no puede elegir
-      entre dos caminos, y en cambio un SPDT sí puede?
+      <strong>Pregunta:</strong> ¿por qué un solo contacto no puede elegir entre dos caminos, y en cambio un SPDT sí puede?
     </p>
   </div>
 
@@ -225,7 +241,7 @@
     </ul>
   </section>
 
-  <!-- INFO FAMILIA (R-FAM-03) -->
+  <!-- INFO FAMILIA -->
   <section class="info-familia">
     <h3>🏡 El secreto de las cuatro patas</h3>
     <p>
