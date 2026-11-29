@@ -128,7 +128,7 @@
   <section class="card">
     <h2>🗳️ El sistema de votación</h2>
     <p>
-      La regla es "mayoría de tres": el concursante pasa si <strong>A y B</strong>
+      Ya conocemos las piezas individuales (las compuertas). Ahora veamos cómo se articulan para crear nuestro <strong>sistema de votación por mayoría</strong>. La regla es: el concursante pasa si <strong>A y B</strong>
       votan verde, o si <strong>A y C</strong> votan verde, o si
       <strong>B y C</strong> votan verde. En lenguaje lógico:
     </p>
@@ -137,12 +137,12 @@
       LED = (A Y B) O (A Y C) O (B Y C)
     </div>
     
-    <!-- ⬇️ AQUÍ va la imagen del Circuito ⬇️ -->
+    <!-- IMAGEN DEL CIRCUITO -->
     <figure class="figura-ruta figura-ruta--amplia">
       <img src="img/circuito-jurado-and-or.png" 
             alt="Circuito lógico del jurado: tres compuertas AND conectadas a dos compuertas OR">
       <figcaption>
-        Fig. 3: Implementación física del sistema de mayoría. 
+        <strong>Fig. 3:</strong> Implementación física del sistema de mayoría. 
         Las tres compuertas AND identifican cada pareja de jurados; 
         las compuertas OR combinan sus salidas para decidir.
       </figcaption>
@@ -201,6 +201,12 @@
       encenderá cuando al menos dos de los tres pulsadores estén presionados.
     </p>
 
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>
+        <strong>🧱 Analogía del LEGO:</strong> Construir un sistema lógico es como armar un LEGO. Primero aprendes a conectar dos piezas (una compuerta AND), luego aprendes a unir grupos de piezas (la compuerta OR). Si intentas armar todo el "castillo" el primer día, te puedes complicar. Si armas una torre simple (Semana 1) y la semana siguiente la integras al castillo completo (Semana 2), tendrás éxito.
+      </p>
+    </div>
+
     <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
     <ul>
       <li>Protoboard.</li>
@@ -241,21 +247,32 @@
     <h4>Semana 1: entender las piezas y empezar a montar</h4>
     <ul>
       <li>
+        <strong>Actividad de enganche vivencial (El jurado humano):</strong> Antes de tocar cables, el docente invita a tres estudiantes al frente para ser los "jurados". El resto del grupo será el "LED". Un jurado levanta una tarjeta verde (1) o roja (0). 
+        <br><em>Regla:</em> El grupo (LED) debe ponerse de pie y decir "¡Encendido!" solo si al menos dos jurados levantan la tarjeta verde. Si un estudiante del grupo se equivoca, pierde. Hagan varias rondas cambiando a los jurados. Al final, un estudiante anotará en el tablero cada caso (ej. Verde, Rojo, Verde = Encendido). Esto conecta su cuerpo con la lógica antes de ver el circuito.
+      </li>
+      <li>
         <strong>Diseño en papel:</strong> dibuja el circuito del sistema de
         votación. Identifica dónde va cada compuerta AND y dónde la OR.
       </li>
       <li>
-        <strong>Montaje de una AND:</strong> coloca el chip 7408 en la
-        protoboard (a caballo sobre el canal central). Conecta dos pulsadores a
-        una compuerta AND y verifica su tabla de verdad.
+        <strong>Montaje de una AND:</strong> coloca el chip 74HC08 (o 7408) en la protoboard (a caballo sobre el canal central). Para poder fijar las entradas en 0 o 1 y probar la tabla de verdad sin complicaciones, usaremos un <strong>interruptor DIP</strong> en lugar de pulsadores. Conecta los dos primeros switches a las entradas de la compuerta AND.
       </li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/montaje_and_74hc08.png" target="_blank" rel="noopener">
+        <img src="img/montaje_and_74hc08.png" alt="Montaje en protoboard de una compuerta AND 74HC08, un interruptor DIP, resistencias pull-down, un LED y un diodo de protección." />
+      </a>
+      <figcaption>
+        <strong>Fig. 4:</strong> El montaje de la "torre simple" (Semana 1). Observa que usamos un <strong>interruptor DIP</strong> para enviar las señales 1 (ON) o 0 (OFF) a las entradas del chip. El LED solo encenderá cuando ambos switches del DIP estén en ON. 
+        <br><br>
+        <em>⚠️ ¿En el mundo real? Si usas pulsadores en lugar del DIP, debes presionar ambos al mismo tiempo para encender el LED. Si enciende al presionar solo uno, revisa que los cables no se estén tocando. (Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+    
+    <ul>
       <li>
-        <strong>Comprobación previa con multímetro:</strong> antes de encender,
-        usa el multímetro en modo continuidad para verificar que el nodo (b2-b6)
-        está conectado y que el LED no está en corto. <em>(Pista: en el
-        multímetro, busca el símbolo que parece ondas de sonido 🔊 o el símbolo
-        de un diodo ➡️|).</em> Solo cuando <strong>ambos</strong> pulsadores
-        están presionados, el LED debe encender.
+        <strong>Comprobación previa con multímetro:</strong> antes de encender, usa el multímetro en modo continuidad para verificar que el LED no está en corto y que las resistencias pull-down están bien conectadas a tierra. <em>(Pista: en el multímetro, busca el símbolo que parece ondas de sonido 🔊 o el símbolo de un diodo ➡️|).</em>
       </li>
     </ul>
 
@@ -273,13 +290,52 @@
       <li>
         <strong>Tabla de verdad completa:</strong> prueba las ocho
         combinaciones y anota cuáles encienden el LED. Compara con la tabla de
-        la Card 3.
-      </li>
-      <li>
-        <strong>Cierre en la bitácora:</strong> responde: ¿Qué descubrí hoy?
-        ¿Qué me costó más? ¿Para qué me sirve?
+        verdad que analizamos anteriormente en la lección.
       </li>
     </ul>
+
+    <!-- FORMATO DE REGISTRO DE TABLA DE VERDAD -->
+    <h3>📝 Formato de registro: Mi tabla de verdad</h3>
+    <p>Copia esta tabla en tu bitácora y llénala a medida que haces las pruebas en tu protoboard:</p>
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Prueba #</th>
+            <th>Pulsador A (0/1)</th>
+            <th>Pulsador B (0/1)</th>
+            <th>Pulsador C (0/1)</th>
+            <th>¿LED encendido? (Sí/No)</th>
+            <th>¿Coincide con la teoría?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>7</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>8</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TROUBLESHOOTING -->
+    <h3>🛠️ ¿El LED no enciende? Guía de diagnóstico</h3>
+    <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
+      <p>Si al presionar los pulsadores el LED no responde, sigue estos pasos en orden:</p>
+      <ol style="margin-bottom: 0;">
+        <li><strong>¿Hay energía en los rieles?</strong> Mide con el multímetro entre VCC (5 V) y GND (tierra).</li>
+        <li><strong>¿El chip 7408 tiene energía?</strong> Verifica que la pata 14 esté en positivo y la pata 7 en negativo (revisa el datasheet o la guía).</li>
+        <li><strong>¿Hay falsos contactos?</strong> Revisa que todos los cables puente (jumpers) estén firmemente insertados y no en filas equivocadas.</li>
+        <li><strong>¿Llegan señales a las AND?</strong> Prueba cada pulsador solo, midiendo en las entradas del chip 7408.</li>
+        <li><strong>¿Sale señal de las AND?</strong> Mide la salida del chip 7408 (solo debe dar 1 cuando ambas entradas son 1).</li>
+        <li><strong>¿Llega señal a la OR?</strong> Verifica el cable entre la salida de las AND y la entrada del 7432.</li>
+        <li><strong>¿Sale señal de la OR?</strong> Mide la salida del chip 7432 y su conexión al LED (recuerda revisar la polaridad del LED).</li>
+      </ol>
+    </div>
 
     <p style="font-size: 0.88rem; color: var(--text-soft); margin-top: 1rem;">
       <strong>⚠️ Recuerda:</strong> nunca conectes la alimentación hasta haber
@@ -316,17 +372,31 @@
   <!-- DATO CURIOSO STEAM -->
   <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
     <p>
-      <strong>🔬 Dato curioso STEAM: La lógica que endulza el Valle.</strong>
-      En los ingenios azucareros del Valle del Cauca, grandes calderas procesan la caña. Para evitar accidentes, tienen sensores de presión y temperatura. Si un solo sensor se activa, no pasa nada (puede ser un error). Pero si <strong>dos sensores diferentes</strong> detectan una anomalía al mismo tiempo, un sistema de compuertas lógicas activa la válvula de emergencia. Es exactamente el mismo "sistema de mayoría" que acabas de aprender, pero a escala industrial. La matemática, la física y la ingeniería se unen para proteger a los trabajadores.
+      <strong>🔬 Dato curioso STEAM: La lógica que protege nuestra región.</strong>
+      La lógica de "mayoría" que acabas de aprender se usa en las industrias más importantes del Valle del Cauca:
+    </p>
+    <ul style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+      <li><strong>En un ingenio azucarero:</strong> Una caldera de alta presión tiene sensores de temperatura, presión y flujo de vapor. Si <em>un solo</em> sensor se activa, podría ser un error de calibración. Pero si <strong>al menos dos</strong> sensores detectan una anomalía al mismo tiempo, el sistema de compuertas lógicas activa automáticamente la válvula de emergencia para evitar una explosión.</li>
+      <li><strong>En una planta de procesamiento de pollos:</strong> Para garantizar la calidad, el producto pasa por tres cámaras de inspección (tamaño, color y temperatura). Para evitar desperdiciar un pollo bueno por un error de una sola cámara, el sistema solo rechaza el producto si <strong>al menos dos de las tres cámaras</strong> lo marcan como defectuoso. ¡Es exactamente el mismo circuito de votación!</li>
+    </ul>
+    <p style="margin-top: 0.5rem;">
+      La matemática (lógica de Boole), la física (sensores) y la ingeniería industrial se unen para proteger a los trabajadores y garantizar la calidad de los productos que consumimos a diario.
     </p>
   </div>
 
-  <!-- REPASO VISUAL -->
+    <!-- REPASO VISUAL -->
   <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
-  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g9); background: #f0fdfa; padding: 2rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
-    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Jurado de las Compuertas. Mientras tanto, repasa los conceptos con la tabla de verdad y los esquemas del taller.</p>
-  </div>
+  
+  <figure class="figura-ruta figura-ruta--amplia">
+    <a href="img/infografia_grado9.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado9.png" alt="Infografía sobre el jurado de las compuertas. Explica la lógica combinacional, las compuertas AND, OR y la tabla de verdad del sistema de votación por mayoría." />
+    </a>
+    <figcaption>
+      <strong>Fig. 4:</strong> Infografía de síntesis — El Jurado de las Compuertas. Articula la idea de sistema, las compuertas básicas, la regla de mayoría y su aplicación industrial. <em>(Toca la imagen para ampliarla)</em>
+    </figcaption>
+  </figure>
+
+  
 
   <!-- PODCAST -->
   <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g9), #115e59);">
@@ -339,7 +409,7 @@
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏆</span><span><strong>El jurado:</strong> por qué la mayoría de tres es una regla poderosa.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚙️</span><span><strong>Las piezas:</strong> AND, OR y NOT, las compuertas que combinan señales.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Shannon:</strong> el hombre que unió la lógica y los circuitos.</span></li>
-    </ul>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏭</span><span><strong>Las calderas:</strong> por qué un ingenio azucarero usa este sistema para evitar falsas alarmas de explosión.</span></li>    </ul>
     <div class="podcast-player">
       <audio controls preload="metadata">
         <source src="audio/grado9.mp3" type="audio/mpeg" />
@@ -379,6 +449,13 @@
       <li><strong>La lógica que endulza el Valle (Dato STEAM):</strong> ¿Cómo utilizan los ingenios azucareros la lógica de compuertas para proteger a sus trabajadores?</li>
       <li><strong>La conexión con la IA:</strong> Si una IA combina millones de operaciones simples para "decidir", ¿qué tipo de decisiones crees que podría tomar? ¿Crees que esas decisiones podrían ser más complejas que las de un solo interruptor?</li>
     </ul>
+    
+    <!-- TRANSPOSICIÓN DIDÁCTICA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g9); background: #f0fdfa; margin-top: 1rem;">
+      <p><strong>👩‍🏫 Transposición didáctica (Ejercicio para tu rol docente):</strong></p>
+      <p>Imagina que debes enseñar este sistema de votación a estudiantes de grado 6° (quienes apenas están viendo cómo prender un LED). ¿Qué analogía usarías? ¿Qué material concreto (pelotas, luces, tarjetas) emplearías para que ellos entiendan que "se necesita que al menos dos estén de acuerdo"? Escribe tu propuesta en 5 líneas en tu bitácora.</p>
+    </div>
+
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
     <ul>
       <li>¿Qué descubriste hoy que no sabías antes?</li>
