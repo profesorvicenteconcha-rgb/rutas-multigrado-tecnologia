@@ -32,6 +32,11 @@
     <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
       <p><strong>💡 Idea clave:</strong> para automatizar, hace falta un interruptor que se accione con electricidad en lugar de con la mano. Ese componente existe desde 1947 y se llama <strong>transistor</strong>.</p>
     </div>
+    
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el límite de la velocidad humana nos obliga a buscar componentes que puedan conmutar millones de veces por segundo para procesar información.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué tareas de tu vida diaria podrían automatizarse si existiera un interruptor que no necesitara que un humano lo presione?</p>
+    </div>
   </section>
 
   <section class="card">
@@ -49,30 +54,71 @@
     </ul>
     <p>Es como una <strong>válvula hidráulica</strong>: un pequeño esfuerzo en la palanca (base) permite controlar el paso de un caudal enorme (colector a emisor).</p>
 
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/transistor_bjt.png" target="_blank" rel="noopener">
+        <img src="img/transistor_bjt.png" alt="Símbolo y estructura de un transistor BJT NPN mostrando el Colector, la Base y el Emisor." />
+      </a>
+      <figcaption><strong>Fig. 1:</strong> El transistor BJT. Observa sus tres terminales: el Colector por donde entra la corriente, el Emisor por donde sale, y la Base que actúa como el "botón" de control. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
     <h3>🧠 MOSFET vs. BJT: los transistores de la IA</h3>
     <p>Existen dos grandes familias de transistores. El que acabamos de describir (con Base, Colector y Emisor) es un <strong>BJT</strong> (Transistor Bipolar de Unión), que se controla con corriente. Pero los chips de IA usan otro tipo: el <strong>MOSFET</strong> (Transistor de Efecto de Campo de Semiconductor de Óxido Metálico).</p>
     <p>La diferencia es clave: el MOSFET se controla con <strong>voltaje</strong> (no con corriente) y gasta <strong>casi cero energía</strong> cuando está apagado o encendido (solo gasta energía en el instante en que cambia de estado). Esa es la razón por la que podemos meter miles de millones de transistores en un solo chip sin que se derritan.</p>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el transistor funciona como una válvula eléctrica. El MOSFET es la evolución que permite empaquetar miles de millones de ellos en los chips modernos sin sobrecalentamiento.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué ventaja tiene un MOSFET sobre un BJT si queremos construir un chip con millones de transistores?</p>
+    </div>
   </section>
 
   <section class="card slate">
-    <h2>🧲 El relé: un puente entre dos mundos</h2>
-    <p>Antes de que existieran los transistores, ya existía otro interruptor automático: el <strong>relé</strong>.</p>
+    <h2>🧲 El relé: el hermano electromecánico del transistor</h2>
+    <p>Antes de que existieran los transistores, ya existía otro interruptor automático: el <strong>relé</strong>. A diferencia del transistor (que es 100% electrónico), el relé es <strong>electromecánico</strong>.</p>
     <h3>🔍 ¿Cómo funciona?</h3>
     <ol>
       <li>Una pequeña corriente pasa por una <strong>bobina</strong> y crea un campo magnético.</li>
-      <li>Ese campo magnético <strong>atrae una pieza metálica móvil</strong>.</li>
-      <li>La armadura, al moverse, <strong>cierra o abre un contacto</strong> eléctrico.</li>
-      <li>Cuando la corriente desaparece, el campo magnético se apaga y el contacto vuelve a su posición original.</li>
+      <li>Ese campo magnético <strong>atrae físicamente una pieza metálica móvil</strong> (como un imán atrayendo un clavo).</li>
+      <li>La armadura, al moverse, <strong>cierra o abre un contacto</strong> eléctrico (escuchas un "clic").</li>
+      <li>Cuando la corriente desaparece, el campo magnético se apaga y un resorte devuelve el contacto a su posición original.</li>
     </ol>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/esquema_rele.png" target="_blank" rel="noopener">
+        <img src="img/esquema_rele.png" alt="Esquema de un relé electromagnético mostrando la bobina, el contacto móvil y los terminales." />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> La anatomía de un relé. Una pequeña corriente en la bobina genera un campo magnético que atrae un contacto móvil, cerrando el circuito de alta potencia. <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
+    <p>Entonces, <strong>¿en qué se diferencia del transistor?</strong></p>
     <div class="tabla-scroll">
       <table>
-        <thead><tr><th>Ventajas</th><th>Desventajas</th></tr></thead>
+        <thead><tr><th>Característica</th><th>Transistor</th><th>Relé</th></tr></thead>
         <tbody>
-          <tr><td>Puede controlar corrientes muy altas.</td><td>Es más lento que el transistor.</td></tr>
-          <tr><td>Aísla eléctricamente el circuito de control.</td><td>Tiene partes móviles y se desgasta.</td></tr>
-          <tr><td>Es muy robusto.</td><td>Produce ruido eléctrico al conmutar.</td></tr>
+          <tr><td><strong>Partes móviles</strong></td><td>No tiene (estado sólido).</td><td>Sí (contactos y armadura).</td></tr>
+          <tr><td><strong>Velocidad</strong></td><td>Millones por segundo (nanosegundos).</td><td>Lento (milisegundos).</td></tr>
+          <tr><td><strong>Desgaste</strong></td><td>Casi nulo.</td><td>Se desgasta por el movimiento.</td></tr>
+          <tr><td><strong>Tamaño</strong></td><td>Microscópico.</td><td>Grande (relativamente).</td></tr>
+          <tr><td><strong>Uso industrial</strong></td><td>Electrónica, computación, IA.</td><td>Control de motores y alta potencia.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <p style="font-size: 0.92rem; color: var(--text-mid); margin-top: 1rem;">
+      <em>* Nota técnica: una bobina de relé consume mucha más corriente (aprox. 70 mA) que un LED (aprox. 20 mA) o un chip lógico. Por eso, en los circuitos con relés, se suele usar una fuente de mayor capacidad (como una pila de 9 V) exclusivamente para la bobina.</em>
+    </p>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>
+        <strong>💡 ¿Sabías que existen varios tipos de relés?</strong><br>
+        El relé que describimos arriba es el <strong>Electromecánico (EMR)</strong>, el clásico que hace "clic". Pero en la industria moderna también se usa el <strong>Relé de Estado Sólido (SSR)</strong>, que no tiene partes móviles porque está construido con transistores y otros semiconductores. 
+        <br><br>
+        La diferencia es la misma que hay entre un interruptor de luz de tu casa y la pantalla táctil de tu celular: ambos encienden y apagan, pero uno usa piezas físicas que se mueven y el otro usa electrónica pura.
+      </p>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> aunque ambos permiten que una señal pequeña controle una corriente grande, el transistor reemplazó al relé en la computación por su velocidad y tamaño microscópico. Sin embargo, el relé sigue siendo el rey en la industria para manejar corrientes muy altas con total aislamiento.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué crees que una máquina industrial que mueve un motor de 220 V preferiría usar un relé en lugar de un transistor?</p>
     </div>
   </section>
 
@@ -84,15 +130,28 @@
       <li><strong>Falla activa (peligrosa):</strong> el sistema se queda <em>encendido</em> cuando debería apagarse.</li>
       <li><strong>Falla inerte (segura):</strong> el sistema se <em>apaga</em> cuando algo falla.</li>
     </ul>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/falla_activa_inerte.png" target="_blank" rel="noopener">
+        <img src="img/falla_activa_inerte.png" alt="Diagrama que compara una falla activa (el sistema se queda encendido por error) con una falla inerte (el sistema se apaga de forma segura)." />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> Falla activa vs. Falla inerte. Un buen diseño busca siempre que, ante un fallo, el sistema quede en el estado más seguro (apagado o en modo de emergencia). <em>(Toca la imagen para ampliarla)</em></figcaption>
+    </figure>
+
     <div class="tabla-scroll">
       <table>
         <thead><tr><th>Sistema</th><th>Estado seguro</th></tr></thead>
         <tbody>
           <tr><td><strong>Semáforo</strong></td><td>Apagado (mejor que quedarse en verde).</td></tr>
-          <tr><td><strong>Máquina industrial</strong></td><td>Detenida.</td></tr>
+          <tr><td><strong>Máquina empacadora (planta de pollos)</strong></td><td>Detenida inmediatamente.</td></tr>
           <tr><td><strong>Marcapasos</strong></td><td>Modo de emergencia.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> un diseño "a prueba de fallos" (fail-safe) garantiza que, si un componente se rompe o el cable se corta, el sistema pase automáticamente a su estado más seguro para proteger a las personas.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué se dice que un semáforo que se apaga por completo ante una falla es más seguro que uno que se queda en verde?</p>
     </div>
   </section>
 
@@ -104,52 +163,46 @@
       <li>Una <strong>GPU</strong> de entrenamiento de IA contiene aún más.</li>
       <li>Cada uno se enciende y se apaga millones de veces por segundo.</li>
     </ul>
-    <!-- CIERRE / CONCLUSIÓN DE LA TARJETA -->
-    <div class="highlight-box box-g10" style="margin-top: 1.5rem; border-left-color: var(--c-g10); background: #f0fdf4;">
-      <p>
-        <strong>📌 Para concluir:</strong> el transistor permitió reemplazar los grandes tubos de vacío por un interruptor microscópico controlado por electricidad, sentando las bases del hardware moderno y de los procesadores que hoy entrenan modelos de IA.
-      </p>
-      <p style="margin-top: 0.6rem;">
-        <strong>❓ Pregunta para tu bitácora:</strong> si un transistor gasta energía principalmente al cambiar de estado (encendido/apagado), ¿qué implicaciones tiene esto para el diseño de los chips que funcionan a altísimas velocidades?
-      </p>
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> el transistor permitió reemplazar los grandes tubos de vacío por un interruptor microscópico controlado por electricidad, sentando las bases del hardware moderno y de los procesadores que hoy entrenan modelos de IA.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> si un transistor gasta energía principalmente al cambiar de estado (encendido/apagado), ¿qué implicaciones tiene esto para el diseño de los chips que funcionan a altísimas velocidades?</p>
     </div>
   </section>
 
   <section class="taller-electroscopio">
     <h2>🔬 Taller: Análisis de un sistema a prueba de fallos</h2>
-    <p>Vas a analizar cómo se diseñan los sistemas que deben ser seguros incluso cuando fallan.</p>
+    <p>Vas a analizar cómo se diseñan los sistemas que deben ser seguros incluso cuando fallan. <strong>Este taller se desarrolla en dos semanas (Aula Invertida, 1 hora semanal).</strong></p>
+    
     <div class="highlight-box">
-      <p><strong>💡 Dos formas de hacer este taller:</strong> puedes hacerlo completamente como un análisis escrito (sin materiales).</p>
+      <p><strong>💡 Modalidad de trabajo:</strong> este taller es de análisis escrito (no necesitas montar circuitos físicos). Solo necesitas tu bitácora y lápiz. Si tienes los materiales y la supervisión del docente, puedes hacer el montaje físico opcional del Caso 2.</p>
     </div>
-
-    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
-    <p style="color: #0d47a1;">
-      <strong>Este taller es de análisis escrito.</strong> No necesitas montar circuitos físicos. Solo necesitas tu cuaderno de bitácora, un lápiz y una calculadora (o el celular). Si tu docente decide hacer el montaje físico de alguno de los casos, necesitarás una protoboard, cables, una pila de 9V y los componentes del caso elegido (un pulsador, un LED y una resistencia de 330Ω).
-    </p>
 
     <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
     <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si decides hacer el montaje físico, trabaja siempre con 3 V, 5 V o 9 V (con resistencia limitadora para LEDs). <strong>NUNCA</strong> uses 9 V directos en chips lógicos 74xx sin un regulador 7805. Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
-      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el LED y la resistencia.</p>
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si decides hacer el montaje físico, trabaja siempre con fuentes seguras de 5 V (cargador USB o regulador 7805). Si usas una pila de 9 V, úsala solo para el relé o motores, nunca directamente en LEDs sin resistencia o chips lógicos. Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
+      <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el componente.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
       <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
 
     <h3>📅 Semana 1: Análisis de los Casos 1 y 2</h3>
-    <h3>🧠 Caso 1: La alarma de puerta</h3>
-    <p>Imagina que estás diseñando una alarma que debe sonar cuando alguien abra la puerta de un almacén. ¿Qué tipo de interruptor usarías? ¿Qué pasaría si alguien corta el cable de la alarma?</p>
-    <p><em>Pista: Si usas un interruptor NC, al cortar el cable el circuito se abre y la alarma suena. ¡Es el estado seguro!</em></p>
-    <h3>🧠 Caso 2: La máquina industrial</h3>
-    <p>En una fábrica, hay una prensa que debe detenerse si alguien abre la puerta. ¿Usarías un interruptor NO o NC para la seguridad? ¿Qué pasa si el cable se corta?</p>
-    <p><em>Pista: Se usa NC. Si el cable se corta, el circuito se abre y la máquina se detiene.</em></p>
     
-    <h3>📅 Semana 2: Análisis del Caso 3 y Cierre</h3>
+    <h3>🧠 Caso 1: La alarma de puerta</h3>
+    <p>Imagina que estás diseñando una alarma que debe sonar cuando alguien abra la puerta de un almacén. ¿Qué tipo de interruptor usarías (NO o NC)? ¿Qué pasaría si un ladrón corta el cable de la alarma para desactivarla?</p>
+    <p><em>Pista: Si usas un interruptor NC (Normalmente Cerrado), el circuito está completo y la alarma en silencio. Si abren la puerta o cortan el cable, el circuito se abre y la alarma suena. ¡El fallo es seguro!</em></p>
+    
+    <h3>🧠 Caso 2: La planta procesadora de pollos (y el ingenio)</h3>
+    <p>En una planta procesadora de pollos del Valle del Cauca, hay una máquina empacadora de alta velocidad. Si un operario abre la compuerta de seguridad para limpiar un atasco, la cuchilla debe detenerse inmediatamente para no causarle una lesión grave. ¿Usarías un interruptor NO o NC para el sensor de la compuerta? ¿Qué pasa si el cable que va al interruptor se corta por la vibración constante de la máquina?</p>
+    <p><em>Pista: Se usa NC (Normalmente Cerrado). Si el cable se corta, el circuito se abre y la máquina se detiene de inmediato. Si usaras un NO, el corte de cable haría que la máquina siga funcionando (falla activa), lo cual podría ser mortal. En los ingenios azucareros ocurre exactamente lo mismo con las prensas de caña.</em></p>
+    
+    <h3>📅 Semana 2: Análisis del Caso 3 y Síntesis</h3>
+    
     <h3>🧠 Caso 3: El marcapasos</h3>
-    <p>Si la batería se agota, el dispositivo no puede detenerse del todo. ¿Qué tipo de "fallo" es más seguro en un marcapasos?</p>
-    <p><em>Pista: El "fallo" seguro es entrar en un modo de emergencia que mantenga el corazón latiendo, aunque sea a un ritmo fijo y no óptimo.</em></p>
+    <p>Un marcapasos regula los latidos del corazón. Si la batería se agota o un componente falla, el dispositivo no puede detenerse del todo (el paciente moriría). ¿Qué tipo de "fallo" es más seguro en un marcapasos?</p>
+    <p><em>Pista: El "fallo" seguro es entrar en un modo de emergencia que mantenga el corazón latiendo a un ritmo fijo y seguro, aunque no sea el ritmo óptimo para hacer deporte.</em></p>
     
     <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
-      <p><strong>🚀 De la seguridad al diseño:</strong> Los principios de seguridad que acabas de analizar son los que se aplican al diseñar las placas de los sistemas críticos. Un diseñador debe prever qué pasa si un componente falla y asegurarse de que el sistema quede en el estado más seguro.</p>
+      <p><strong>🚀 Del análisis al diseño profesional:</strong> Los principios de seguridad que acabas de analizar son los que se aplican al diseñar las placas de los sistemas críticos. Un ingeniero debe prever qué pasa si un componente falla y asegurarse de que el sistema quede en el estado más seguro.</p>
     </div>
   </section>
 
@@ -185,14 +238,17 @@
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>El límite humano:</strong> por qué no podemos pulsar botones a la velocidad que necesita un chip.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>A prueba de fallos:</strong> cómo diseñar sistemas que se apaguen de forma segura.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Los chips de IA:</strong> miles de millones de interruptores microscópicos pensando al mismo tiempo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔌</span><span><strong>El transistor (BJT vs. MOSFET):</strong> cómo una corriente diminuta controla una corriente enorme, y por qué el MOSFET permite meter miles de millones de interruptores en un chip sin que se derrita.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧲</span><span><strong>El relé y su diferencia con el transistor:</strong> cómo un campo magnético cierra un circuito con un "clic", y por qué la industria pesada sigue prefiriéndolo sobre el transistor.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>La historia: Bardeen, Brattain y Shockley (1947):</strong> los tres físicos de los laboratorios Bell que inventaron el interruptor sin dedos y ganaron el Nobel en 1956.</span></li>
     </ul>
     <div class="podcast-player">
       <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
     </div>
     <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
-      <a href="audio/grado10.mp3" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      <a href="audio/grado10.mp3" target="_blank" rel="noopener" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
       &nbsp;·&nbsp;
-      <a href="pdf/grado10.pdf" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+      <a href="pdf/grado10.pdf" target="_blank" rel="noopener" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
     </p>
   </section>
 
@@ -213,12 +269,18 @@
     <ul>
       <li><strong>El límite de la velocidad humana:</strong> ¿Por qué el interruptor mecánico no es suficiente para la computación moderna? ¿Qué componente lo reemplazó y por qué?</li>
       <li><strong>El transistor (BJT vs. MOSFET):</strong> ¿Cuál es la diferencia entre un transistor BJT y un MOSFET? ¿Por qué el MOSFET es clave para los chips de IA (como las GPU)?</li>
-      <li><strong>El relé:</strong> ¿Qué ventajas y desventajas tiene el relé frente al transistor? ¿En qué situaciones usarías uno u otro?</li>
+      <li><strong>El relé vs. el transistor:</strong> ¿Qué ventajas tiene el relé frente al transistor? ¿Por qué el transistor reemplazó al relé en la computación pero no en la maquinaria pesada?</li>
       <li><strong>El principio de seguridad:</strong> ¿Qué significa "a prueba de fallos"? ¿Cuál es la diferencia entre una "falla activa" y una "falla inerte"?</li>
       <li><strong>Los casos de análisis:</strong> ¿Por qué se usa un interruptor NC en la alarma de puerta y en la máquina industrial? ¿Qué pasaría si se usara un NO?</li>
-      <li><strong>La geometría de los chips (Dato STEAM):</strong> ¿Cómo se relacionan las matemáticas y el arte con el diseño interno de un procesador? ¿Por qué es tan complejo?</li>
       <li><strong>La conexión con la IA:</strong> Si los chips de IA tienen miles de millones de transistores que conmutan millones de veces por segundo, ¿qué desafío energético crees que enfrenta la industria? ¿Cómo se podría mitigar?</li>
     </ul>
+
+    <!-- TRANSPOSICIÓN DIDÁCTICA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+      <p><strong>👩‍🏫 Transposición didáctica (Ejercicio para tu rol docente):</strong></p>
+      <p>Imagina que debes explicar el concepto de "falla segura" a estudiantes de grado 6°. ¿Qué ejemplo cotidiano usarías? ¿Cómo les explicarías que un sistema que se apaga solo es más seguro que uno que se queda encendido? Escribe tu respuesta en 4 líneas.</p>
+    </div>
+
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
     <ul>
       <li>¿Qué descubriste hoy que no sabías antes?</li>

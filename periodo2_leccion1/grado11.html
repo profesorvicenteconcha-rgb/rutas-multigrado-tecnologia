@@ -27,7 +27,7 @@
 
   <!-- CARD 1: EL LÍMITE DE LA FUERZA BRUTA -->
   <section class="card" style="border-left-color: var(--c-g11);">
-    <h2>🧮 Cuando probar todo deja de ser una opción</h2>
+    <h2>🧮 Cuando comprobar todo deja de ser una opción</h2>
     <p>
         Una <strong>tabla de verdad</strong> permite comprobar el funcionamiento de
         un circuito: se escriben todas las combinaciones posibles de las entradas y
@@ -44,7 +44,7 @@
       años</strong> en terminar. El universo tiene 13.800 millones de años.
     </p>
     <p>
-      Ahí está el límite de la <strong>fuerza bruta</strong>: probar todo
+      Ahí está el límite de la <strong>fuerza bruta</strong>: comprobar todo
       funciona hasta que el problema crece. Y los sistemas reales crecen. Un
       procesador moderno tiene miles de millones de transistores. Un sistema de
       IA tiene millones de parámetros. La fuerza bruta no alcanza.
@@ -62,16 +62,19 @@
 
     <figure class="figura-ruta figura-ruta--amplia">
       <a href="img/limite_fuerza_bruta.png" target="_blank" rel="noopener">
-        <div style="background: #fef2f2; border: 2px dashed var(--c-g11); border-radius: 10px; padding: 2rem; text-align: center;">
-          <p style="color: var(--c-g11); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
-          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la gráfica de la explosión combinatoria.</p>
-        </div>
+        <img src="img/limite_fuerza_bruta.png" alt="Infografía que muestra el crecimiento exponencial de las combinaciones en una tabla de verdad. De izquierda a derecha: 2 variables con 4 casos, 3 variables con 8 casos, y 64 variables con más de 18 trillones de casos, ilustrando que probar por fuerza bruta es inviable en sistemas complejos."
       </a>
       <figcaption>
         <strong>Fig. 1:</strong> La explosión combinatoria. Cada variable adicional duplica el número de casos a probar. La fuerza bruta deja de ser viable.
         <em>(Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
+
+    <!-- CIERRE DE TARJETA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> la fuerza bruta (comprobar todos los casos) funciona para problemas pequeños, pero es imposible de aplicar en sistemas reales con muchas variables. Necesitamos un método matemático para garantizar resultados.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué el crecimiento exponencial de las combinaciones hace que la tabla de verdad deje de ser útil para diseñar procesadores o sistemas de IA?</p>
+    </div>
   </section>
 
   <!-- CARD 2: LOS 5 AXIOMAS DE HUNTINGTON -->
@@ -181,6 +184,12 @@
         <em>(Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
+
+    <!-- CIERRE DE TARJETA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> los 5 axiomas de Huntington son las reglas universales del álgebra de Boole. Cualquier circuito lógico, por complejo que sea, obedece a estas cinco verdades fundamentales.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> Si los axiomas son "verdades que se aceptan sin demostración", ¿por qué crees que son tan útiles para demostrar cómo funcionan las compuertas lógicas?</p>
+    </div>
   </section>
 
   <!-- CARD 3: TRADUCIR REGLAS A ECUACIONES -->
@@ -211,8 +220,8 @@
       todos los casos posibles, no solo en los que probamos.
     </p>
 
-    <!-- CIERRE / CONCLUSIÓN DE LA TARJETA (R-HTML-08) -->
-    <div class="highlight-box box-g11" style="margin-top: 1.5rem; border-left-color: var(--c-g11); background: #fef2f2;">
+    <!-- CIERRE DE TARJETA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
       <p>
         <strong>📌 Para concluir:</strong> las compuertas y las propiedades del Álgebra de Boole permiten expresar reglas de decisión con precisión y lograr la misma función usando menos componentes.
       </p>
@@ -281,6 +290,12 @@
         <em>(Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
+
+    <!-- CIERRE DE TARJETA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
+      <p><strong>📌 Para concluir:</strong> comprobar (probar casos) es útil para validar un diseño, pero solo la demostración (usando axiomas) garantiza que un sistema funcionará en el 100% de los casos posibles, incluso en aquellos que nunca podremos probar físicamente.</p>
+      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué un ingeniero de sistemas críticos (como un marcapasos) preferiría una demostración formal antes que una prueba empírica?</p>
+    </div>
   </section>
 
   <!-- TALLER -->
@@ -298,12 +313,12 @@
       <li>Guía PDF.</li>
       <li>Tabla impresa de los 5 axiomas de Huntington.</li>
       <li>Computadora con navegador (para consultar el HTML y el podcast).</li>
-      <li><strong>Opcional (para la práctica física):</strong> protoboard, chips 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), cables, cargador USB de 5V.</li>
+      <li><strong>Opcional (para la práctica física):</strong> protoboard, chips 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), cables, cargador USB de 5 V.</li>
     </ul>
 
     <!-- BLOQUE DE SEGURIDAD UNIFICADO (R-SEG-01) -->
     <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> usa solo 3V o 5V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9V sin regulador: los chips 74xx operan a 5V. Si hay que cortar cables, hazlo sobre la mesa y usa gafas de seguridad para proteger tus ojos.</p>
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> usa solo 3 V o 5 V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9 V sin regulador: los chips 74xx operan a 5 V. Si hay que cortar cables, hazlo sobre la mesa y usa gafas de seguridad para proteger tus ojos.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Protección de los chips (ESD):</strong> antes de tocar los chips, descarga la estática de tu cuerpo tocando un objeto metálico grande. Los chips son sensibles a la electricidad estática. No toques sus patitas con los dedos.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de energizar, verifica con el multímetro en modo continuidad que no haya cortocircuitos entre pines vecinos.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si un chip se calienta, desconecta la alimentación inmediatamente y avisa al docente. Si hay humo, desconecta la fuente y ventila el área. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
@@ -440,10 +455,15 @@
 
   <!-- REPASO VISUAL -->
   <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
-  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g11); background: #fef2f2; padding: 2rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
-    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Límite de la Fuerza Bruta. Mientras tanto, repasa los conceptos con la tabla de axiomas y los ejemplos del taller.</p>
-  </div>
+  
+  <figure class="figura-ruta figura-ruta--amplia">
+    <a href="img/infografia_grado11.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado11.png" alt="Infografía vertical sobre el límite de la fuerza bruta, los 5 axiomas de Huntington y la diferencia entre comprobar y demostrar." />
+    </a>
+    <figcaption>
+      <strong>Fig. 4:</strong> Repaso visual: El límite de la fuerza bruta. Una síntesis de los axiomas y la Verificación Formal de Modelos. <em>(Toca la imagen para ampliarla)</em>
+    </figcaption>
+  </figure>
 
   <!-- PODCAST -->
   <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
@@ -453,9 +473,12 @@
     </div>
     <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre por qué los axiomas son la herramienta que la fuerza bruta no puede reemplazar:</p>
     <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>El límite:</strong> por qué 2<sup>64</sup> combinaciones son imposibles de probar.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>El límite de la fuerza bruta:</strong> por qué el crecimiento exponencial hace imposible comprobar todos los casos.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>Los axiomas:</strong> las 5 reglas que garantizan que un circuito funciona siempre.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>Comprobar vs. demostrar:</strong> la diferencia que separa a un técnico de un ingeniero.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>Comprobar vs. demostrar:</strong> por qué probar mil casos no equivale a demostrar uno solo.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔤</span><span><strong>Traducir reglas a ecuaciones:</strong> cómo una regla del mundo real se convierte en un circuito que un chip puede ejecutar.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>La historia de Huntington (1904):</strong> el matemático que puso reglas formales al álgebra binaria.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>Rayos cósmicos vs. lógica perfecta:</strong> cuando la física le gana a las matemáticas.</span></li>
     </ul>
     <div class="podcast-player">
       <audio controls preload="metadata">
@@ -463,6 +486,11 @@
         Tu navegador no soporta el reproductor de audio.
       </audio>
     </div>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; text-align: center;">
+      <a href="audio/grado11.mp3" target="_blank" rel="noopener" download style="color: #fff; text-decoration: underline;">⬇️ Descargar audio</a>
+      &nbsp;·&nbsp;
+      <a href="pdf/grado11.pdf" target="_blank" rel="noopener" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
+    </p>
   </section>
 
   <!-- BLOQUE IA (R-HTML-07 autocontenido) -->
@@ -488,6 +516,13 @@
       <li><strong>El diseño de interruptores (Dato STEAM):</strong> ¿Qué pasa cuando un rayo cósmico altera un bit? ¿Por qué la física puede afectar la lógica perfecta?</li>
       <li><strong>La conexión con la IA:</strong> Si los modelos de IA se basan en millones de operaciones lógicas, ¿qué desafío representa para la IA que los componentes físicos (el hardware) puedan fallar por causas naturales?</li>
     </ul>
+    
+    <!-- TRANSPOSICIÓN DIDÁCTICA -->
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+      <p><strong>👩‍🏫 Transposición didáctica (Ejercicio para tu rol docente):</strong></p>
+      <p>Imagina que debes explicar el concepto de "axioma" y la lógica del 1 + 1 = 1 a estudiantes de grado 8°. ¿Qué analogía usarías? ¿Cómo les explicarías que una verdad matemática puede ser diferente a la aritmética normal? Escribe tu propuesta en 5 líneas.</p>
+    </div>
+
     <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
     <ul>
       <li>¿Qué descubriste hoy que no sabías antes?</li>
@@ -498,7 +533,7 @@
 
   <!-- INFO FAMILIA (R-FAM-03) -->
   <section class="info-familia">
-    <h3>🏡 La certeza que no depende de probar todo</h3>
+    <h3>🏡 La certeza que no depende de comprobar todo</h3>
     <p>
       En algún momento de la semana, su hija o hijo se enfrentó a una pregunta
       incómoda: ¿cómo estar seguros de que algo funciona si no podemos probarlo

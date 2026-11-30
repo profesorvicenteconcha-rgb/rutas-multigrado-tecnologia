@@ -210,9 +210,10 @@
     <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
     <ul>
       <li>Protoboard.</li>
-      <li>3 pulsadores (los jurados A, B y C).</li>
+      <li>Conmutador DIP switch de 4 canales (usarás 3 de los 4 interruptores para los jurados A, B y C) ó tres pulsadores.</li>
       <li>1 LED.</li>
-      <li>Resistencia de 330 Ω (para el LED) y tres de 10 kΩ (para los pulsadores).</li>
+      <li>Resistencia de 330 Ω (para el LED) y tres de 10 kΩ (para los microinterruptores DIP).</li>
+      <li>Diodo 1N4007</li>
       <li>Chip 7408 (compuertas AND).</li>
       <li>Chip 7432 (compuertas OR).</li>
       <li>Cables puente.</li>
@@ -269,42 +270,68 @@
         <em>⚠️ ¿En el mundo real? Si usas pulsadores en lugar del DIP, debes presionar ambos al mismo tiempo para encender el LED. Si enciende al presionar solo uno, revisa que los cables no se estén tocando. (Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
-    
+
     <ul>
       <li>
         <strong>Comprobación previa con multímetro:</strong> antes de encender, usa el multímetro en modo continuidad para verificar que el LED no está en corto y que las resistencias pull-down están bien conectadas a tierra. <em>(Pista: en el multímetro, busca el símbolo que parece ondas de sonido 🔊 o el símbolo de un diodo ➡️|).</em>
       </li>
-    </ul>
+      <li>
+        <strong>Pregunta de reflexión en tu bitácora:</strong> ¿Por qué la salida de la primera compuerta AND se conecta a una entrada de la cuarta compuerta? Explica con tus palabras qué señal pasa por esa conexión y qué ocurre en el circuito.
+      </li>
+    </ul>    
 
-    <h4>Semana 2: completar el sistema y verificar</h4>
+    <h4>Semana 2: Completar el sistema y verificar</h4>
+    <p>
+      En la Semana 1 comprobaste que la primera compuerta AND funciona. Ahora vamos a integrar el resto del sistema paso a paso.
+    </p>
+    
     <ul>
       <li>
-        <strong>Montaje de la OR:</strong> coloca el chip 7432 y conéctalo con
-        las salidas de las compuertas AND.
-      </li>
-      <li>
-        <strong>Los tres jurados:</strong> conecta los tres pulsadores (A, B,
-        C). Cada uno debe llegar a dos compuertas AND diferentes, para que
-        cualquier pareja pueda activar la salida.
-      </li>
-      <li>
-        <strong>Tabla de verdad completa:</strong> prueba las ocho
-        combinaciones y anota cuáles encienden el LED. Compara con la tabla de
-        verdad que analizamos anteriormente en la lección.
+        <strong>Paso 1: Prueba las salidas de las AND con un LED de prueba.</strong> Antes de conectar el segundo chip (la OR), verifica que las tres compuertas AND estén dando la señal correcta. Para ello, retira el LED final y usa un <strong>LED con su resistencia como "punta de pruebas"</strong>. Conecta el cátodo a tierra (GND) y toca con el ánodo cada una de las salidas de las AND (patas 3, 6 y 8 del 74HC08) mientras mueves los switches del DIP. Si las tres encienden en los momentos correctos, ¡tus AND están perfectas!
       </li>
     </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/led_punta_pruebas.png" target="_blank" rel="noopener">
+        <img src="img/led_punta_pruebas.png" alt="Uso de un LED con resistencia como punta de pruebas para verificar las salidas del chip AND en la protoboard." />
+      </a>
+      <figcaption>
+        <strong>Fig. 5:</strong> Comprobando las salidas de las AND. Usa un LED con resistencia como "punta de pruebas" para verificar que cada compuerta AND está entregando la señal correcta antes de instalar el chip OR. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+
+    <ul>
+      <li>
+        <strong>Paso 2: Montaje de la OR.</strong> Ahora coloca el chip 7432 (o 74HC32) en la protoboard. Conecta las salidas de las tres compuertas AND a las entradas de las compuertas OR (según el diagrama del circuito que analizamos en la Fig. 3). Las compuertas OR se encargan de "unir" los votos: si cualquier pareja de jurados activa su AND, la señal pasará por la OR.
+      </li>
+      <li>
+        <strong>Paso 3: Conexión final del LED.</strong> Conecta el ánodo del LED final (con su resistencia de 330 Ω) a la salida de la última compuerta OR, y el cátodo a tierra (GND). 
+      </li>
+      <li>
+        <strong>Paso 4: Tabla de verdad completa.</strong> Mueve los switches del DIP para probar las ocho combinaciones posibles. Anota en tu bitácora cuáles encienden el LED y compara con la tabla de verdad teórica.
+      </li>
+    </ul>
+
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/montaje_jurado_completo.png" target="_blank" rel="noopener">
+        <img src="img/montaje_jurado_completo.png" alt="Montaje final en protoboard del sistema de votación por mayoría, con los chips AND y OR, el DIP de entrada, el diodo de protección y el LED de salida." />
+      </a>
+      <figcaption>
+        <strong>Fig. 6:</strong> El montaje final del "castillo" (Semana 2). Observa cómo los dos chips se conectan entre sí mediante cables puente, y cómo el LED final se conecta a la salida de la compuerta OR. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
 
     <!-- FORMATO DE REGISTRO DE TABLA DE VERDAD -->
     <h3>📝 Formato de registro: Mi tabla de verdad</h3>
-    <p>Copia esta tabla en tu bitácora y llénala a medida que haces las pruebas en tu protoboard:</p>
+    <p>Copia esta tabla en tu bitácora y llénala a medida que mueves los switches del DIP en tu protoboard:</p>
     <div class="tabla-scroll">
       <table>
         <thead>
           <tr>
             <th>Prueba #</th>
-            <th>Pulsador A (0/1)</th>
-            <th>Pulsador B (0/1)</th>
-            <th>Pulsador C (0/1)</th>
+            <th>Switch A (0/1)</th>
+            <th>Switch B (0/1)</th>
+            <th>Switch C (0/1)</th>
             <th>¿LED encendido? (Sí/No)</th>
             <th>¿Coincide con la teoría?</th>
           </tr>
@@ -325,15 +352,15 @@
     <!-- TROUBLESHOOTING -->
     <h3>🛠️ ¿El LED no enciende? Guía de diagnóstico</h3>
     <div class="highlight-box" style="border-left-color: #dc2626; background: #ffebee;">
-      <p>Si al presionar los pulsadores el LED no responde, sigue estos pasos en orden:</p>
+      <p>Si al mover los switches del DIP el LED no responde, sigue estos pasos en orden:</p>
       <ol style="margin-bottom: 0;">
         <li><strong>¿Hay energía en los rieles?</strong> Mide con el multímetro entre VCC (5 V) y GND (tierra).</li>
-        <li><strong>¿El chip 7408 tiene energía?</strong> Verifica que la pata 14 esté en positivo y la pata 7 en negativo (revisa el datasheet o la guía).</li>
+        <li><strong>¿Los chips tienen energía?</strong> Verifica que la pata 14 de ambos chips esté en positivo y la pata 7 en negativo.</li>
         <li><strong>¿Hay falsos contactos?</strong> Revisa que todos los cables puente (jumpers) estén firmemente insertados y no en filas equivocadas.</li>
-        <li><strong>¿Llegan señales a las AND?</strong> Prueba cada pulsador solo, midiendo en las entradas del chip 7408.</li>
-        <li><strong>¿Sale señal de las AND?</strong> Mide la salida del chip 7408 (solo debe dar 1 cuando ambas entradas son 1).</li>
-        <li><strong>¿Llega señal a la OR?</strong> Verifica el cable entre la salida de las AND y la entrada del 7432.</li>
-        <li><strong>¿Sale señal de la OR?</strong> Mide la salida del chip 7432 y su conexión al LED (recuerda revisar la polaridad del LED).</li>
+        <li><strong>¿Llegan señales a las AND?</strong> Usa el LED de pruebas para verificar las entradas del chip 74HC08.</li>
+        <li><strong>¿Sale señal de las AND?</strong> Mide la salida de las AND con el LED de pruebas (solo debe encender cuando su pareja de switches está en ON).</li>
+        <li><strong>¿Llega señal a la OR?</strong> Verifica el cable entre la salida de las AND y la entrada del chip OR.</li>
+        <li><strong>¿Sale señal de la OR?</strong> Mide la salida de la OR y revisa la polaridad del LED final.</li>
       </ol>
     </div>
 
@@ -392,7 +419,7 @@
       <img src="img/infografia_grado9.png" alt="Infografía sobre el jurado de las compuertas. Explica la lógica combinacional, las compuertas AND, OR y la tabla de verdad del sistema de votación por mayoría." />
     </a>
     <figcaption>
-      <strong>Fig. 4:</strong> Infografía de síntesis — El Jurado de las Compuertas. Articula la idea de sistema, las compuertas básicas, la regla de mayoría y su aplicación industrial. <em>(Toca la imagen para ampliarla)</em>
+      <strong>Fig. 7:</strong> Infografía de síntesis — El Jurado de las Compuertas. Articula la idea de sistema, las compuertas básicas, la regla de mayoría y su aplicación industrial. <em>(Toca la imagen para ampliarla)</em>
     </figcaption>
   </figure>
 
@@ -409,7 +436,7 @@
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏆</span><span><strong>El jurado:</strong> por qué la mayoría de tres es una regla poderosa.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚙️</span><span><strong>Las piezas:</strong> AND, OR y NOT, las compuertas que combinan señales.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>Shannon:</strong> el hombre que unió la lógica y los circuitos.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏭</span><span><strong>Las calderas:</strong> por qué un ingenio azucarero usa este sistema para evitar falsas alarmas de explosión.</span></li>    </ul>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏭</span><span><strong>Las calderas industriales:</strong> por qué un ingenio azucarero usa este sistema para evitar falsas alarmas de explosión.</span></li>    </ul>
     <div class="podcast-player">
       <audio controls preload="metadata">
         <source src="audio/grado9.mp3" type="audio/mpeg" />
