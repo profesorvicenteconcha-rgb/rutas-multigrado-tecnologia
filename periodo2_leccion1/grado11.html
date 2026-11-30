@@ -39,7 +39,7 @@
       Pero, ¿qué pasa si un sistema tiene <strong>64 variables</strong>? El
       número de combinaciones posibles no es 64. Es
       <strong>2<sup>64</sup></strong>, un número de veinte cifras
-      (aproximadamente 18.446.744.073.709.551.616). Si pudieras probar una
+      (aproximadamente 18.446.744.073.709.551.616). Si pudieras comprobar una
       combinación por segundo, tardarías <strong>más de 584 mil millones de
       años</strong> en terminar. El universo tiene 13.800 millones de años.
     </p>
@@ -52,7 +52,7 @@
 
     <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
       <p>
-        <strong>💡 La pregunta que cambia todo:</strong> si no puedes probar
+        <strong>💡 La pregunta que cambia todo:</strong> si no puedes comprobar
         todos los casos, ¿cómo puedes estar <strong>seguro</strong> de que un
         sistema funciona? La respuesta es una sola: <strong>demostrando</strong>
         que funciona, con reglas que se cumplen siempre, no con ejemplos que se
@@ -62,7 +62,7 @@
 
     <figure class="figura-ruta figura-ruta--amplia">
       <a href="img/limite_fuerza_bruta.png" target="_blank" rel="noopener">
-        <img src="img/limite_fuerza_bruta.png" alt="Infografía que muestra el crecimiento exponencial de las combinaciones en una tabla de verdad. De izquierda a derecha: 2 variables con 4 casos, 3 variables con 8 casos, y 64 variables con más de 18 trillones de casos, ilustrando que probar por fuerza bruta es inviable en sistemas complejos."
+        <img src="img/limite_fuerza_bruta.png" alt="Infografía que muestra el crecimiento exponencial de las combinaciones en una tabla de verdad. De izquierda a derecha: 2 variables con 4 casos, 3 variables con 8 casos, y 64 variables con más de 18 trillones de casos, ilustrando que probar por fuerza bruta es inviable en sistemas complejos.">
       </a>
       <figcaption>
         <strong>Fig. 1:</strong> La explosión combinatoria. Cada variable adicional duplica el número de casos a probar. La fuerza bruta deja de ser viable.
@@ -80,21 +80,9 @@
   <!-- CARD 2: LOS 5 AXIOMAS DE HUNTINGTON -->
   <section class="card">
     <h2>📐 Los 5 axiomas: las reglas del juego</h2>
-    <p>
-      Un <strong>axioma</strong> es una verdad que se acepta sin demostración y
-      que sirve como punto de partida para demostrar todo lo demás. En lógica
-      digital, los axiomas son las reglas mínimas que cualquier sistema binario
-      debe cumplir. Si un circuito las cumple, podemos <strong>demostrar</strong>
-      sus propiedades sin probar cada combinación.
-    </p>
-    <p>
-      En 1904, el matemático estadounidense <strong>Edward V. Huntington</strong>
-      formuló un conjunto de axiomas que describen el comportamiento del álgebra
-      binaria. Son cinco, y con ellos se puede construir toda la lógica digital.
-      Antes de verlos, una aclaración: <strong><span style="text-decoration: overline;">A</span></strong> (se lee "A barra" o "A complemento") es
-      el <strong>complemento</strong> de A. Si A = 0, entonces <span style="text-decoration: overline;">A</span> = 1; si A = 1,
-      entonces <span style="text-decoration: overline;">A</span> = 0.
-    </p>
+    <p>Un axioma es una verdad que se acepta sin demostración y que sirve como punto de partida para demostrar todo lo demás. En lógica digital, los axiomas son las reglas mínimas que cualquier sistema binario debe cumplir. Si un circuito las cumple, podemos demostrar sus propiedades sin probar cada combinación.</p>
+    
+    <p>En 1904, el matemático estadounidense Edward V. Huntington formuló un conjunto de axiomas que describen el comportamiento del álgebra binaria. Son cinco, y con ellos se puede construir toda la lógica digital. Antes de verlos, una aclaración: Ā (se lee "A barra" o "A complemento") es el complemento de A. Si A = 0, entonces Ā = 1; si A = 1, entonces Ā = 0.</p>
 
     <div class="tabla-scroll">
       <table>
@@ -109,86 +97,88 @@
         <tbody>
           <tr>
             <td>1</td>
-            <td><strong>Cerradura</strong></td>
+            <td>Cerradura</td>
             <td>A + B siempre es 0 o 1</td>
             <td>A · B siempre es 0 o 1</td>
           </tr>
           <tr>
             <td>2</td>
-            <td><strong>Identidad</strong></td>
+            <td>Identidad</td>
             <td>A + 0 = A</td>
             <td>A · 1 = A</td>
           </tr>
           <tr>
             <td>3</td>
-            <td><strong>Conmutativa</strong></td>
+            <td>Conmutativa</td>
             <td>A + B = B + A</td>
             <td>A · B = B · A</td>
           </tr>
           <tr>
             <td>4</td>
-            <td><strong>Distributiva</strong></td>
-            <td>A · (B + C) = A·B + A·C</td>
+            <td>Distributiva</td>
             <td>A + (B·C) = (A+B) · (A+C)</td>
+            <td>A · (B+C) = A·B + A·C</td>
           </tr>
           <tr>
             <td>5</td>
-            <td><strong>Complemento</strong></td>
-            <td>A + <span style="text-decoration: overline;">A</span> = 1</td>
-            <td>A · <span style="text-decoration: overline;">A</span> = 0</td>
+            <td>Complemento</td>
+            <td>A + Ā = 1</td>
+            <td>A · Ā = 0</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 0.5rem;">
-      <p>
-        <strong>📌 Nota sobre la distributiva:</strong> en álgebra de Boole,
-        <strong>ambas</strong> distributivas se cumplen. En álgebra ordinaria
-        (con números), solo la primera. Esa es una de las diferencias clave
-        entre la lógica y la aritmética: en lógica, la suma se distribuye sobre
-        el producto, y el producto se distribuye sobre la suma.
-      </p>
-    </div>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/axioma1_cerradura.png" target="_blank" rel="noopener">
+        <img src="img/axioma1_cerradura.png" alt="Diagrama del Axioma 1 de Cerradura. Parte (a): compuerta OR mostrando que A + B siempre produce 0 o 1. Parte (b): compuerta AND mostrando que A · B siempre produce 0 o 1." />
+      </a>
+      <figcaption><strong>Fig. 2:</strong> Axioma 1 — Cerradura. (a) Forma OR: la suma lógica siempre produce 0 o 1. (b) Forma AND: el producto lógico siempre produce 0 o 1. (Toca la imagen para ampliarla)</figcaption>
+    </figure>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 0.5rem;">
-      <p>
-        <strong>💡 ¿Por qué 1 + 1 = 1 en lógica?</strong> Porque la suma lógica
-        (OR) no es aritmética. Significa "si al menos una entrada es 1, la
-        salida es 1". No se acumula. Si A = 1 y B = 1, entonces A + B = 1,
-        porque la salida ya estaba encendida con la primera entrada. En
-        aritmética, 1 + 1 = 2; en lógica, 1 + 1 = 1. Son dos operaciones
-        distintas con el mismo símbolo.
-      </p>
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/axioma2_identidad.png" target="_blank" rel="noopener">
+        <img src="img/axioma2_identidad.png" alt="Diagrama del Axioma 2 de Identidad. Parte (a): compuerta OR con entradas A y Tierra (0), mostrando A + 0 = A. Parte (b): compuerta AND con entradas A y Vcc (1), mostrando A · 1 = A." />
+      </a>
+      <figcaption><strong>Fig. 3:</strong> Axioma 2 — Identidad. (a) Forma OR: sumar 0 no cambia el valor. (b) Forma AND: multiplicar por 1 no cambia el valor. (Toca la imagen para ampliarla)</figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/axioma3_conmutativa.png" target="_blank" rel="noopener">
+        <img src="img/axioma3_conmutativa.png" alt="Diagrama del Axioma 3 Conmutativa. Parte (a): dos compuertas OR mostrando que A + B = B + A. Parte (b): dos compuertas AND mostrando que A · B = B · A." />
+      </a>
+      <figcaption><strong>Fig. 4:</strong> Axioma 3 — Conmutativa. (a) Forma OR: el orden no altera la suma. (b) Forma AND: el orden no altera el producto. (Toca la imagen para ampliarla)</figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/axioma4_distributiva.png" target="_blank" rel="noopener">
+        <img src="img/axioma4_distributiva.png" alt="Diagrama del Axioma 4 Distributiva. Parte (a): circuitos mostrando A · (B + C) = (A · B) + (A · C). Parte (b): circuitos mostrando A + (B · C) = (A + B) · (A + C)." />
+      </a>
+      <figcaption><strong>Fig. 5:</strong> Axioma 4 — Distributiva. (a) AND distribuye sobre OR. (b) OR distribuye sobre AND (exclusiva del álgebra de Boole). (Toca la imagen para ampliarla)</figcaption>
+    </figure>
+
+    <figure class="figura-ruta figura-ruta--media">
+      <a href="img/axioma5_complemento.png" target="_blank" rel="noopener">
+        <img src="img/axioma5_complemento.png" alt="Diagrama del Axioma 5 Complemento. Parte (a): compuerta OR con entradas A y Ā (A negada), mostrando A + Ā = 1. Parte (b): compuerta AND con entradas A y Ā, mostrando A · Ā = 0." />
+      </a>
+      <figcaption><strong>Fig. 6:</strong> Axioma 5 — Complemento. (a) Forma OR: A o su negación siempre es verdad. (b) Forma AND: A y su negación al mismo tiempo siempre es falso. (Toca la imagen para ampliarla)</figcaption>
+    </figure>
+
+    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe; margin-top: 1rem;">
+      <p>📌 <strong>Nota sobre la distributiva:</strong> en álgebra de Boole, ambas distributivas se cumplen. En álgebra ordinaria (con números), solo la primera. Esa es una de las diferencias clave entre la lógica y la aritmética: en lógica, la suma se distribuye sobre el producto, y el producto se distribuye sobre la suma.</p>
     </div>
 
     <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
-      <p>
-        <strong>💡 Lo que estos axiomas permiten:</strong> si un circuito
-        cumple los cinco, podemos <strong>demostrar</strong> que una compuerta
-        NOT funciona para <em>cualquier</em> entrada posible, sin necesidad de
-        probarla con 0 y con 1 por separado. La demostración cubre todos los
-        casos de una sola vez. Eso es lo que la tabla de verdad no puede hacer.
-      </p>
+      <p>💡 <strong>¿Por qué 1 + 1 = 1 en lógica?</strong> Porque la suma lógica (OR) no es aritmética. Significa "si al menos una entrada es 1, la salida es 1". No se acumula. Si A = 1 y B = 1, entonces A + B = 1, porque la salida ya estaba encendida con la primera entrada. En aritmética, 1 + 1 = 2; en lógica, 1 + 1 = 1. Son dos operaciones distintas con el mismo símbolo.</p>
     </div>
 
-    <figure class="figura-ruta figura-ruta--amplia">
-      <a href="img/axiomas_huntington.png" target="_blank" rel="noopener">
-        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
-          <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
-          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irán los 5 axiomas con su representación en compuertas.</p>
-        </div>
-      </a>
-      <figcaption>
-        <strong>Fig. 2:</strong> Los 5 axiomas de Huntington. Cada uno tiene una forma con suma lógica (OR) y otra con producto lógico (AND).
-        <em>(Toca la imagen para ampliarla)</em>
-      </figcaption>
-    </figure>
+    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
+      <p>💡 <strong>Lo que estos axiomas permiten:</strong> si un circuito cumple los cinco, podemos demostrar que una compuerta NOT funciona para cualquier entrada posible, sin necesidad de probarla con 0 y con 1 por separado. La demostración cubre todos los casos de una sola vez. Eso es lo que la tabla de verdad no puede hacer.</p>
+    </div>
 
-    <!-- CIERRE DE TARJETA -->
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
-      <p><strong>📌 Para concluir:</strong> los 5 axiomas de Huntington son las reglas universales del álgebra de Boole. Cualquier circuito lógico, por complejo que sea, obedece a estas cinco verdades fundamentales.</p>
-      <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> Si los axiomas son "verdades que se aceptan sin demostración", ¿por qué crees que son tan útiles para demostrar cómo funcionan las compuertas lógicas?</p>
+    <div class="highlight-box box-g11" style="margin-top: 1.5rem; border-left-color: var(--c-g11); background: #fef2f2;">
+      <p>📌 <strong>Para concluir:</strong> los 5 axiomas de Huntington son las reglas universales del álgebra de Boole. Cualquier circuito lógico, por complejo que sea, obedece a estas cinco verdades fundamentales.</p>
+      <p>❓ <strong>Pregunta para tu bitácora:</strong> Si los axiomas son "verdades que se aceptan sin demostración", ¿por qué crees que son tan útiles para demostrar cómo funcionan las compuertas lógicas?</p>
     </div>
   </section>
 
@@ -201,21 +191,20 @@
       un ejemplo:
     </p>
     <p>
-      <em>"Un usuario puede pagar si firma el contrato Y tiene evidencia de
-      pago, O si hay una orden judicial."</em>
+      <em>"El sistema de riego de un cultivo se activa si la tierra está seca Y la temperatura es alta, O si el agricultor presiona el botón manual."</em>
     </p>
     <p>
       Eso se traduce a una ecuación lógica:
     </p>
 
     <div class="formula">
-      Pago = (Firma Y Evidencia) O OrdenJudicial
+      Riego = (TierraSeca Y TempAlta) O BotonManual
     </div>
 
     <p>
       Y esa ecuación se implementa con compuertas: una AND para
-      <em>Firma Y Evidencia</em>, una OR para combinar ese resultado con
-      <em>OrdenJudicial</em>. La regla del mundo real se convierte en un
+      <em>TierraSeca Y TempAlta</em>, una OR para combinar ese resultado con
+      <em>BotonManual</em>. La regla del mundo real se convierte en un
       circuito. Y los axiomas garantizan que el circuito se comportará igual en
       todos los casos posibles, no solo en los que probamos.
     </p>
@@ -280,13 +269,10 @@
 
     <figure class="figura-ruta figura-ruta--amplia">
       <a href="img/comprobar_vs_demostrar.png" target="_blank" rel="noopener">
-        <div style="background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center;">
-          <p style="color: var(--text-mid); font-weight: 700; margin: 0;">📸 Imagen en preparación</p>
-          <p style="color: var(--text-mid); font-size: 0.9rem; margin: 0.5rem 0 0;">Aquí irá la comparación visual entre comprobar y demostrar.</p>
-        </div>
+        <img src="img/comprobar_vs_demostrar.png" alt="Comparación visual entre comprobar (probar casos individuales) y demostrar (usar axiomas para garantizar todos los casos)." />
       </a>
       <figcaption>
-        <strong>Fig. 3:</strong> Comprobar vs. demostrar. La tabla de verdad comprueba casos. Los axiomas demuestran propiedades.
+        <strong>Fig. 7:</strong> Comprobar vs. demostrar. La tabla de verdad comprueba casos. Los axiomas demuestran propiedades.
         <em>(Toca la imagen para ampliarla)</em>
       </figcaption>
     </figure>
@@ -361,6 +347,9 @@
         <strong>Cierre:</strong> asignar la lectura del HTML y el podcast.
         Responder en la bitácora: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para
         qué me sirve?
+      </li>
+      <li>
+        <strong>Preparación para la próxima semana:</strong> los axiomas que acabas de aprender no son solo teoría. La próxima semana los verás "cobrar vida" dentro de un chip lógico (el 7404) cuando lo montes en la protoboard.
       </li>
     </ul>
 
@@ -461,7 +450,7 @@
       <img src="img/infografia_grado11.png" alt="Infografía vertical sobre el límite de la fuerza bruta, los 5 axiomas de Huntington y la diferencia entre comprobar y demostrar." />
     </a>
     <figcaption>
-      <strong>Fig. 4:</strong> Repaso visual: El límite de la fuerza bruta. Una síntesis de los axiomas y la Verificación Formal de Modelos. <em>(Toca la imagen para ampliarla)</em>
+      <strong>Fig. 8:</strong> Repaso visual: El límite de la fuerza bruta. Una síntesis de los axiomas y la Verificación Formal de Modelos. <em>(Toca la imagen para ampliarla)</em>
     </figcaption>
   </figure>
 
@@ -492,6 +481,15 @@
       <a href="pdf/grado11.pdf" target="_blank" rel="noopener" download style="color: #fff; text-decoration: underline;">📄 Descargar guía (transcripción)</a>
     </p>
   </section>
+
+  <!-- GLOSARIO PREVIO A LA IA -->
+  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
+    <p><strong>🔑 Para entender la IA, primero definamos dos términos:</strong></p>
+    <ul style="margin-bottom: 0;">
+      <li><strong>VFM (Verificación Formal de Modelos):</strong> Técnica matemática que usa axiomas para demostrar que un sistema es seguro en todos los casos posibles.</li>
+      <li><strong>Modelo de IA:</strong> Un programa que aprende patrones de datos. A diferencia de un circuito, un modelo de IA a veces es una "caja negra" (no sabemos exactamente por qué toma una decisión).</li>
+    </ul>
+  </div>
 
   <!-- BLOQUE IA (R-HTML-07 autocontenido) -->
   <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
