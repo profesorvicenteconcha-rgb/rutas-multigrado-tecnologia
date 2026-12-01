@@ -10,6 +10,12 @@
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
 <main class="container" id="contenido-principal">
 
+      <!-- 👇 AQUÍ van los botones de lectura 👇 -->
+      <div class="lector-controls" style="...">
+        <button id="btn-leer">🔊 Escuchar</button>
+        <button id="btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
+
   <nav class="top-nav-bar">
     <a href="index.html" class="btn-back">← Volver al portal</a>
     <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -28,6 +34,12 @@
   <!-- CARD 1: EL LÍMITE DE LA FUERZA BRUTA -->
   <section class="card" style="border-left-color: var(--c-g11);">
     <h2>🧮 Cuando comprobar todo deja de ser una opción</h2>
+    
+    <!-- 👇 Pregunta integrada, sin título separado 👇 -->
+    <p style="font-style: italic; color: var(--c-g11); font-weight: 600; margin-bottom: 1rem;">
+      ¿Cómo podemos estar seguros de que un circuito funciona sin probar todos los casos?
+    </p>
+    
     <p>
         Una <strong>tabla de verdad</strong> permite comprobar el funcionamiento de
         un circuito: se escriben todas las combinaciones posibles de las entradas y
