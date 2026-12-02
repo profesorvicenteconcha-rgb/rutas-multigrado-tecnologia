@@ -1178,3 +1178,8 @@ table tbody tr:nth-child(even) {
 .nav-intro-g9 { background-color: #f0fdfa; border-left-color: var(--c-g9); }
 .nav-intro-g10 { background-color: #f0fdf4; border-left-color: var(--c-g10); }
 .nav-intro-g11 { background-color: #fef2f2; border-left-color: var(--c-g11); }
+
+.neg {
+  text-decoration: overline;
+  font-weight: 600;
+}

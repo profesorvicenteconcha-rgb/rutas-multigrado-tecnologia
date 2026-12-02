@@ -1,305 +1,443 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Principio de Dualidad — Grado 11°</title>
-  <link rel="stylesheet" href="../css/styles.css" />
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
-<main class="container" id="contenido-principal">
-
-  <nav class="top-nav-bar">
-    <a href="index.html" class="btn-back">← Volver al portal</a>
-    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
-      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
-      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
-    </div>
-  </nav>
-
-  <header class="header">
-    <span class="badge" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
-    <h1 style="margin-top: 0.6rem;">🔴 El Principio de Dualidad</h1>
-    <div class="sub">El cierre matemático del periodo</div>
-  </header>
-
-  <!-- CARD 1: INTRODUCCIÓN AL PRINCIPIO DE DUALIDAD -->
-  <section class="card" style="border-left-color: var(--c-g11);">
-    <h2>🧮 El Principio de Dualidad</h2>
-    <p>El Principio de Dualidad es una herramienta matemática que permite obtener nuevos teoremas a partir de otros ya conocidos, simplemente intercambiando operaciones y valores. Es la base para simplificar circuitos y ahorrar chips.</p>
-    <p>Los circuitos que encienden un LED pueden ser muy simples o muy complejos. Un ingeniero experto no se conforma con que el circuito funcione: busca que funcione con el <strong>menor número de componentes posible</strong>. Para lograrlo, usa las matemáticas. En esta lección, explorarás cómo la dualidad se aplica a las Leyes de DeMorgan y cómo puedes usarla para traducir reglas humanas a ecuaciones lógicas, optimizando así el hardware que controla la luz.</p>
-    
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
-      <p>
-        <strong>📐 Nota de notación lógica:</strong> Al traducir reglas cotidianas a expresiones booleanas, define claramente cada variable proposicional (por ejemplo, <em>A</em>, <em>E</em>, <em>M</em>) y los operadores <strong>Y</strong> (conjunción: <code>·</code> o <code>∧</code>), <strong>O</strong> (disyunción: <code>+</code> o <code>∨</code>) y <strong>NO</strong> (negación: <code>¬</code> o barra superior <span style="text-decoration: overline;">A</span>), usando paréntesis para respetar la prioridad de las operaciones antes de aplicar leyes como DeMorgan o dualidad.
-      </p>
+  
+  <div class="container">
+    <div class="top-nav-bar">
+      <a href="index.html" class="btn-back">← Volver al portal</a>
+      <a href="pdf/grado11.pdf" class="btn-download-top">📄 Guía PDF</a>
     </div>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
-      <p><strong>💡 Idea clave:</strong> Si tienes una ecuación lógica válida, puedes obtener su "dual" intercambiando AND por OR, y 0 por 1. El resultado también es válido.</p>
-    </div>
-  </section>
+    <header class="header">
+      <span class="badge">Grado 11° • Mirada Experta</span>
+      <h1>🔴 El Principio de Dualidad</h1>
+      <p class="sub">El cierre matemático del periodo</p>
+    </header>
 
-  <!-- CARD 2: LAS REGLAS DE LA DUALIDAD -->
-  <section class="card">
-    <h2>🔁 Las 3 reglas de la dualidad</h2>
-    <p>Para obtener la forma dual de una expresión lógica, debes seguir estas tres reglas:</p>
-    <ol>
-      <li>Cambiar la operación <strong>SUM (OR, +)</strong> por <strong>PRODUCTO (AND, ·)</strong>, y viceversa.</li>
-      <li>Cambiar el valor <strong>0</strong> por <strong>1</strong>, y viceversa.</li>
-      <li>Mantener las variables y los complementos tal cual están. El complemento de A se escribe \(\bar{A}\).</li>
-    </ol>
-    <div class="highlight-box" style="border-left-color: #0ea5e9; background: #e0f2fe;">
-      <p><strong>📌 Ejemplo:</strong> La forma dual de <strong>A + 0 = A</strong> es <strong>A · 1 = A</strong>. Ambas son válidas en el álgebra de Boole.</p>
-    </div>
-  </section>
+    <main id="contenido-principal">
+      <!-- 👇 AQUÍ van los botones de lectura 👇 -->
+      <div class="lector-controls" style="...">
+        <button id="btn-leer">🔊 Escuchar</button>
+        <button id="btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
 
-  <!-- CARD 3: APLICANDO LA DUALIDAD A DEMORGAN -->
-  <section class="card slate">
-    <h2>📐 Aplicando la dualidad a DeMorgan</h2>
-    <p>Las Leyes de DeMorgan son un ejemplo clásico de dualidad. Observa cómo se escriben usando la barra superior para el complemento:</p>
-    <div class="formula">
-      \(\overline{A + B} = \bar{A} \cdot \bar{B}\)  <span style="font-size: 0.9em; color: var(--text-mid);">(Primera Ley)</span>
-    </div>
-    <div class="formula">
-      \(\overline{A \cdot B} = \bar{A} + \bar{B}\)  <span style="font-size: 0.9em; color: var(--text-mid);">(Segunda Ley)</span>
-    </div>
-    <p>Observa que si tomas la primera ley y aplicas las reglas de la dualidad (cambias + por ·, y · por +), obtienes la segunda ley. ¡Son duales entre sí!</p>
-  </section>
+      <!-- Tarjeta 1: Principio de Dualidad -->
+      <section class="card">
+        <h2>🧮 El Principio de Dualidad</h2>
+  
+        <p style="font-style: italic; color: var(--c-g11); font-weight: 600; margin-bottom: 1rem;">
+            ¿Cómo podemos usar el Principio de Dualidad para obtener teoremas gratis, simplificar circuitos y ahorrar chips?
+        </p>
+        <p>El Principio de Dualidad es una herramienta matemática que permite obtener nuevos teoremas a partir de otros ya conocidos, simplemente intercambiando operaciones y valores. Es la base para simplificar circuitos y ahorrar chips.</p>
+        
+        <p>Los circuitos que encienden un LED pueden ser muy simples o muy complejos. Un ingeniero experto no se conforma con que el circuito funcione: busca que funcione con el menor número de componentes posible. Para lograrlo, usa las matemáticas. En esta lección, explorarás cómo la dualidad se aplica a las Leyes de DeMorgan y cómo puedes usarla para traducir reglas humanas a ecuaciones lógicas, optimizando así el hardware que controla la luz.</p>
 
-  <!-- TALLER DISTRIBUIDO EN TRES SEMANAS -->
-  <section class="taller-electroscopio">
-    <h2>🔬 Taller: Traducción y Optimización</h2>
-    <p>En este taller, vas a aplicar la dualidad para simplificar expresiones y construir un circuito en Tinkercad o Falstad. <strong>Este taller se desarrolla en tres semanas.</strong></p>
-    
-    <h3>🧰 Materiales</h3>
-    <ul>
-      <li>Bitácora.</li>
-      <li>Acceso a un simulador online (Tinkercad o Falstad).</li>
-      <li>Tabla de los axiomas y leyes de DeMorgan.</li>
-    </ul>
+        <div class="highlight-box">
+          <p>📐 <strong>Nota de notación lógica:</strong> al traducir reglas cotidianas a expresiones booleanas, define claramente cada variable proposicional (por ejemplo, A, E, M) y los operadores Y (conjunción: · o ∧), O (disyunción: + o ∨) y NO (negación: ¬ o barra superior Ā), usando paréntesis para respetar la prioridad de las operaciones antes de aplicar leyes como DeMorgan o dualidad.</p>
+        </div>
 
-    <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad:</strong> Usa solo 3V o 5V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9V sin regulador: los chips 74xx operan a 5V.</p>
-    </div>
+        <div class="highlight-box">
+          <p>💡 <strong>Idea clave:</strong> si tienes una ecuación lógica válida, puedes obtener su "dual" intercambiando AND por OR, y 0 por 1. El resultado también es válido.</p>
+        </div>
 
-    <h3>📅 Semana 1: Fundamentación y traducción</h3>
-    <p><strong>Objetivo:</strong> Comprender el Principio de Dualidad y traducir una regla del lenguaje natural a una ecuación lógica.</p>
-    <ol>
-      <li><strong>Traduce una regla:</strong> Toma una regla de tu colegio (por ejemplo, "aprueba si asiste al 80% Y pasa el examen, O si tiene excusa médica") y conviértela a una ecuación lógica.</li>
-      <li><strong>Verifica la dualidad:</strong> Obtén la forma dual de tu ecuación aplicando las 3 reglas.</li>
-      <li><strong>Registra en tu bitácora:</strong> ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
-    </ol>
+        <div class="highlight-box box-g11">
+          <p>📌 <strong>Para concluir:</strong> el Principio de Dualidad es una "fábrica de teoremas": cada ecuación válida genera automáticamente otra ecuación válida, sin necesidad de demostrarla de nuevo.</p>
+          <p>❓ <strong>Pregunta para tu bitácora:</strong> si la dualidad produce teoremas "gratis", ¿por qué crees que los ingenieros no la usan para todo?</p>
+        </div>
+      </section>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
-      <p>
-        <strong>🧮 Pista extra — Cómo traducir una regla a una ecuación lógica:</strong>
-      </p>
-      <p>
-        Cuando una actividad te pida pasar una frase con condiciones a una ecuación lógica, primero ponle una letra a cada condición (por ejemplo: <strong>A</strong> = asiste al 80%, <strong>E</strong> = pasa el examen, <strong>M</strong> = tiene excusa médica, y <strong>P</strong> = aprueba).
-      </p>
-      <ul>
-        <li><strong>Y</strong> significa que se deben cumplir las dos condiciones a la vez (se suele escribir con <strong>·</strong>, <strong>AND</strong> o <strong>∧</strong>).</li>
-        <li><strong>O</strong> significa que basta con que se cumpla al menos una (se suele escribir con <strong>+</strong>, <strong>OR</strong> o <strong>∨</strong>).</li>
-        <li><strong>NO</strong> niega o invierte una condición (se suele escribir con una barra encima como <span style="text-decoration: overline;">A</span>, <strong>NOT</strong> o <strong>¬</strong>).</li>
-      </ul>
-      <p>
-        <strong>Ejemplo:</strong> <em>"Aprueba si asiste al 80% <strong>Y</strong> pasa el examen, <strong>O</strong> si tiene excusa médica"</em> se puede escribir como:<br />
-        <strong>P = (A · E) + M</strong> <em>(o también <strong>P = (A ∧ E) ∨ M</strong>)</em>.
-      </p>
-    </div>
+      <!-- Tarjeta 2: Las 3 reglas de la dualidad -->
+      <section class="card">
+        <h2>🔁 Las 3 reglas de la dualidad</h2>
+        <p>Para obtener la forma dual de una expresión lógica, debes seguir estas tres reglas:</p>
+        <ol>
+          <li>Cambiar la operación SUMA (OR, +) por PRODUCTO (AND, ·), y viceversa.</li>
+          <li>Cambiar el valor 0 por 1, y viceversa.</li>
+          <li>Mantener las variables y los complementos tal cual están. El complemento de A se escribe Ā.</li>
+        </ol>
 
-    <h3>📅 Semana 2: Simplificación y ahorro</h3>
-    <p><strong>Objetivo:</strong> Usar la dualidad y los axiomas para simplificar una ecuación y reducir el número de compuertas.</p>
-    <p>Partimos de la siguiente ecuación lógica (puedes usar esta misma o proponer una similar):</p>
-    <div class="formula">
-      \(F = A \cdot B + A \cdot \bar{B}\)
-    </div>
-    
-    <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1.5rem;">
-      <p>
-        <strong>📐 Recordatorio — Las propiedades que usarás en esta simplificación:</strong>
-      </p>
-      <ul>
-        <li>
-          <strong>Propiedad distributiva:</strong> \(A \cdot (B + C) = A \cdot B + A \cdot C\). En este caso, la usamos al revés: \(A \cdot B + A \cdot \bar{B} = A \cdot (B + \bar{B})\).
-        </li>
-        <li>
-          <strong>Axioma del complemento:</strong> \(B + \bar{B} = 1\). Cualquier variable sumada con su complemento da 1 (o 0, si se multiplica).
-        </li>
-        <li>
-          <strong>Axioma de identidad:</strong> \(A \cdot 1 = A\). Cualquier variable multiplicada por 1 queda igual.
-        </li>
-      </ul>
-      <p style="margin-top: 0.6rem; font-style: italic;">
-        Con estas tres propiedades, puedes simplificar cualquier expresión lógica. ¡Tenlas a mano!
-      </p>
-    </div>
-    <ol>
-      <li><strong>Simplifica paso a paso:</strong>
+        <div class="highlight-box">
+          <p>📌 <strong>Ejemplo:</strong> la forma dual de A + 0 = A es A · 1 = A. Ambas son válidas en el álgebra de Boole.</p>
+        </div>
+
+        <div class="highlight-box box-g11">
+          <p>📌 <strong>Para concluir:</strong> las tres reglas de la dualidad son mecánicas: se aplican sin pensar. Pero el resultado siempre es una ecuación válida, lo que las convierte en una herramienta poderosa para simplificar.</p>
+          <p>❓ <strong>Pregunta para tu bitácora:</strong> aplica las tres reglas a la ecuación A · 0 = 0. ¿Cuál es su dual? ¿Es válida?</p>
+        </div>
+      </section>
+
+      <figure class="figura-ruta figura-ruta--amplia">
+        <a href="img/reglas_dualidad.png" target="_blank" rel="noopener">
+            <img src="img/reglas_dualidad.png" alt="Infografía esquemática que muestra las tres reglas de la dualidad en álgebra de Boole. Fila 1: cambiar compuerta OR (+) por AND (·). Fila 2: cambiar 0 por 1. Fila 3: mantener las variables sin cambios. En la parte inferior, un ejemplo muestra la ecuación A + 0 = A y su dual A · 1 = A, ambas válidas." />
+        </a>
+        <figcaption><strong>Fig. 1:</strong> Las 3 Reglas de la Dualidad. Intercambiar OR por AND, 0 por 1, y mantener las variables genera una ecuación dual válida. (Toca la imagen para ampliarla)</figcaption>
+      </figure>
+
+      <!-- Tarjeta 3: Aplicando la dualidad a DeMorgan -->
+      <section class="card">
+        <h2>📐 Aplicando la dualidad a DeMorgan</h2>
+        <p>Las Leyes de DeMorgan son un ejemplo clásico de dualidad. Observa cómo se escriben usando la barra superior para el complemento:</p>
+
+        <div class="formula">
+          (A + B)̄ = Ā · B̄ &nbsp;&nbsp; (Primera Ley)
+        </div>
+        <div class="formula">
+          (A · B)̄ = Ā + B̄ &nbsp;&nbsp; (Segunda Ley)
+        </div>
+
+        <p>Observa que si tomas la primera ley y aplicas las reglas de la dualidad (cambias + por ·, y · por +), obtienes la segunda ley. ¡Son duales entre sí!</p>
+
+        <div class="highlight-box">
+          <p>💡 <strong>Por qué esto importa:</strong> en lugar de memorizar dos leyes, memorizas una y aplicas la dualidad para obtener la otra. Eso es exactamente lo que hace un ingeniero experto: no acumula conocimiento, lo organiza.</p>
+        </div>
+
+        <div class="highlight-box box-g11">
+          <p>📌 <strong>Para concluir:</strong> las Leyes de DeMorgan son duales entre sí. Conocer una es conocer las dos, gracias al Principio de Dualidad.</p>
+          <p>❓ <strong>Pregunta para tu bitácora:</strong> ¿puedes pensar en otra pareja de conceptos en matemáticas que sean "duales" entre sí (como suma y producto)?</p>
+        </div>
+      </section>
+
+      <figure class="figura-ruta figura-ruta--amplia">
+        <a href="img/demorgan_duales.png" target="_blank" rel="noopener">
+            <img src="img/demorgan_duales.png" alt="Comparativa lado a lado de las Leyes de DeMorgan como circuitos duales. Columna izquierda: Primera Ley muestra que (A + B) negado equivale a Ā AND B̄. Columna derecha: Segunda Ley muestra que (A · B) negado equivale a Ā OR B̄. Ambas columnas tienen marcas verdes de equivalencia." />
+        </a>
+        <figcaption><strong>Fig. 2:</strong> Leyes de DeMorgan: Circuitos Duales. La primera ley (OR negado = AND de negados) y la segunda ley (AND negado = OR de negados) son duales entre sí. (Toca la imagen para ampliarla)</figcaption>
+      </figure>
+
+      <section class="card">
+        <h2>📊 SOP vs. POS: Las dos caras de la misma moneda</h2>
+        <p>En álgebra de Boole, cualquier función lógica se puede expresar de dos maneras fundamentales. Son como dos idiomas distintos para describir exactamente el mismo circuito. Conocer ambos te permite elegir el más barato de construir.</p>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0;">
+            <!-- SOP -->
+            <div style="flex: 1; min-width: 280px; background: #f0fdf4; border-left: 4px solid var(--c-g10); padding: 1rem; border-radius: 8px;">
+            <h3 style="margin-top: 0; color: #166534; font-size: 1.05rem;">🟢 SOP: Suma de Productos</h3>
+            <p style="font-size: 0.94rem; color: #14532d; margin: 0 0 0.5rem;"><em>Sum of Products</em></p>
+            <p style="font-size: 0.94rem; color: #14532d;">Es una suma lógica (OR) de varios productos lógicos (AND).</p>
+            <div class="formula">F = (A · B) + (C · D)</div>
+            <p style="font-size: 0.9rem; color: #166534;"><strong>En hardware:</strong> Compuertas AND que alimentan una compuerta OR.</p>
+            <p style="font-size: 0.9rem; color: #166534;"><strong>Analogía:</strong> "El sistema se activa si (hay fuego Y hay humo) O (alguien presiona la alarma manual)".</p>
+            </div>
+
+            <!-- POS -->
+            <div style="flex: 1; min-width: 280px; background: #fef2f2; border-left: 4px solid var(--c-g11); padding: 1rem; border-radius: 8px;">
+            <h3 style="margin-top: 0; color: #7f1d1d; font-size: 1.05rem;">🔴 POS: Producto de Sumas</h3>
+            <p style="font-size: 0.94rem; color: #991b1b; margin: 0 0 0.5rem;"><em>Product of Sums</em></p>
+            <p style="font-size: 0.94rem; color: #991b1b;">Es un producto lógico (AND) de varias sumas lógicas (OR).</p>
+            <div class="formula">F = (A + B) · (C + D)</div>
+            <p style="font-size: 0.9rem; color: #7f1d1d;"><strong>En hardware:</strong> Compuertas OR que alimentan una compuerta AND.</p>
+            <p style="font-size: 0.9rem; color: #7f1d1d;"><strong>Analogía:</strong> "La alarma suena si (hay fuego O hay humo) Y (el sistema está armado)".</p>
+            </div>
+        </div>
+
+        <div class="highlight-box box-g11">
+            <p>💡 <strong>¿Por qué importa la diferencia?</strong> Por el <strong>ahorro de chips</strong>. A veces, una función expresada en SOP requiere 4 compuertas, pero su forma dual en POS requiere solo 2. El ingeniero experto calcula ambas formas y fabrica la que use menos componentes, ahorrando dinero, energía y espacio en la PCB.</p>
+        </div>
+
+        <figure class="figura-ruta figura-ruta--amplia">
+          <a href="img/sop_vs_pos.png" target="_blank" rel="noopener">
+            <img src="img/sop_vs_pos.png" alt="Diagrama comparativo de dos circuitos que implementan la misma función lógica. A la izquierda, circuito SOP (Suma de Productos) con estructura AND-OR: dos compuertas AND alimentan una OR, usando 3 compuertas en total. A la derecha, circuito POS (Producto de Sumas) con estructura OR-AND: cuatro compuertas OR alimentan una AND, usando 5 compuertas. Ambos producen la misma salida F, pero el SOP es más eficiente." />
+          </a>
+          <figcaption><strong>Fig. 3:</strong> SOP vs. POS: Dos formas, misma función. El circuito SOP (izquierda) usa 3 compuertas; el POS (derecha) usa 5. El ingeniero elige la forma más eficiente para ahorrar hardware. (Toca la imagen para ampliarla)</figcaption>
+        </figure>
+
+        <div class="highlight-box box-g11">
+            <p>📌 <strong>Para concluir:</strong> SOP y POS son formas duales. Gracias al Principio de Dualidad y a las Leyes de DeMorgan, podemos transformar una en la otra matemáticamente para optimizar el diseño físico.</p>
+            <p>❓ <strong>Pregunta para tu bitácora:</strong> Si tuvieras que diseñar un circuito para un marcapasos donde el espacio en la PCB es extremadamente limitado, ¿por qué te convenría calcular tanto la forma SOP como la POS antes de soldar los chips?</p>
+        </div>
+        </section>
+
+      <!-- Taller -->
+      <section class="card">
+        <h2>🔬 Taller: Traducción y Optimización</h2>
+        <p>En este taller, vas a aplicar la dualidad para simplificar expresiones y construir un circuito en Tinkercad o Falstad. Este taller se desarrolla en tres semanas.</p>
+
+        <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
         <ul>
-          <li>Primero, aplica la propiedad distributiva: \(F = A \cdot (B + \bar{B})\).</li>
-          <li>Luego, recuerda que \(B + \bar{B} = 1\) (axioma del complemento).</li>
-          <li>Finalmente, aplica la identidad: \(A \cdot 1 = A\).</li>
-          <li><strong>¡Acabas de reducir 4 compuertas a 0!</strong> (El LED se conecta directamente a A).</li>
+          <li>Bitácora.</li>
+          <li>Acceso a un simulador online (Tinkercad o Falstad).</li>
+          <li>Tabla de los axiomas y leyes de DeMorgan.</li>
+          <li><strong>Opcional (para la práctica física):</strong> protoboard, chips 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), cables, cargador USB de 5 V.</li>
         </ul>
-      </li>
-      <li><strong>Simula:</strong> Construye el circuito simplificado en Tinkercad. Compara el número de compuertas con el circuito original.</li>
-      <li><strong>Registra en tu bitácora:</strong> ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
-    </ol>
 
-    <h3>📅 Semana 3: Síntesis y evaluación</h3>
-    <p><strong>Objetivo:</strong> Consolidar los conceptos y reflexionar sobre la verificación formal en sistemas críticos.</p>
-    <ol>
-      <li><strong>Repaso general:</strong> resolución de dudas y síntesis de la dualidad.</li>
-      <li><strong>Evaluación formativa:</strong> quiz o taller escrito sobre la dualidad y la traducción de reglas.</li>
-      <li><strong>Reflexión:</strong> «¿Cómo le explicarías a un estudiante de primaria que la dualidad simplifica circuitos?».</li>
-      <li><strong>Conexión con la IA:</strong> la Verificación Formal de Modelos (VFM) en sistemas críticos. Ejemplo: los frenos de un vehículo autónomo.</li>
-      <li><strong>Metacognición final:</strong> «¿Qué descubrí hoy?», «¿Qué me costó más?», «¿Para qué me sirve?».</li>
-    </ol>
-  </section>
+        <!-- Bloque de seguridad -->
+        <div class="nota-seguridad">
+          <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> usa solo 3 V o 5 V si manipulas componentes. Verifica las conexiones antes de encender. No uses pilas de 9 V sin regulador: los chips 74xx operan a 5 V. Si hay que cortar cables, hazlo sobre la mesa y usa gafas de seguridad para proteger tus ojos.</p>
+          <p><strong>⚠️ Protección de los chips (ESD):</strong> antes de tocar los chips, descarga la estática de tu cuerpo tocando un objeto metálico grande. Los chips son sensibles a la electricidad estática. No toques sus patitas con los dedos.</p>
+          <p><strong>⚠️ Prevención de cortocircuitos:</strong> antes de energizar, verifica con el multímetro en modo continuidad que no haya cortocircuitos entre pines vecinos.</p>
+          <p><strong>⚠️ En caso de emergencia:</strong> si un chip se calienta, desconecta la alimentación inmediatamente y avisa al docente. Si hay humo, desconecta la fuente y ventila el área. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
+          <p style="margin-top: 0.8rem; font-size: 0.88rem; font-style: italic;">Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</p>
+        </div>
 
-  <!-- CÁPSULA HISTÓRICA -->
-  <section class="capsula-edison">
-    <h2>📜 Augustus DeMorgan: el matemático de las leyes duales</h2>
-    <p>Augustus DeMorgan (1806-1871) fue un matemático británico que formuló las leyes que llevan su nombre. Su trabajo complementó el álgebra de Boole y demostró que la lógica podía expresarse de forma dual: toda proposición tiene una proposición opuesta que también es válida.</p>
-    <p>Las Leyes de DeMorgan son la base de la simplificación de circuitos digitales y se siguen enseñando en todas las carreras de ingeniería del mundo.</p>
-    <span class="fuente">Fuentes: archivos históricos de la Royal Society y la historia del álgebra de Boole.</span>
-  </section>
+        <h3>📅 Semana 1: Fundamentación y traducción</h3>
+        <p><strong>Objetivo:</strong> comprender el Principio de Dualidad y traducir una regla del lenguaje natural a una ecuación lógica.</p>
+        <ul>
+          <li><strong>Traduce una regla:</strong> toma una regla de tu colegio (por ejemplo, "aprueba si asiste al 80% Y pasa el examen, O si tiene excusa médica") y conviértela a una ecuación lógica.</li>
+          <li><strong>Verifica la dualidad:</strong> obtén la forma dual de tu ecuación aplicando las 3 reglas.</li>
+          <li><strong>Cierre:</strong> registra en tu bitácora. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+        </ul>
 
-  <!-- DATO CURIOSO STEAM -->
-  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2; margin-top: 1rem;">
-    <p>
-      <strong>🔬 Dato curioso STEAM: El LED que diagnostica.</strong> 
-      Cuando una computadora moderna no enciende, la placa base no te muestra un mensaje: enciende un pequeño LED rojo al lado del componente que falló (CPU, RAM o disco). Ese LED es la aplicación más pura de la dualidad: encendido (1) o apagado (0). La lógica binaria que estás estudiando está presente incluso en el diagnóstico de tu propio computador.
-    </p>
-  </div>
+        <div class="highlight-box">
+          <p>🧮 <strong>Pista extra — Cómo traducir una regla a una ecuación lógica:</strong></p>
+          <p>Cuando una actividad te pida pasar una frase con condiciones a una ecuación lógica, primero ponle una letra a cada condición (por ejemplo: A = asiste al 80%, E = pasa el examen, M = tiene excusa médica, y P = aprueba).</p>
+          <ul>
+            <li><strong>Y</strong> significa que se deben cumplir las dos condiciones a la vez (se suele escribir con ·, AND o ∧).</li>
+            <li><strong>O</strong> significa que basta con que se cumpla al menos una (se suele escribir con +, OR o ∨).</li>
+            <li><strong>NO</strong> niega o invierte una condición (se suele escribir con una barra encima como Ā, NOT o ¬).</li>
+          </ul>
+          <p><strong>Ejemplo:</strong> "Aprueba si asiste al 80% Y pasa el examen, O si tiene excusa médica" se puede escribir como: P = (A · E) + M (o también P = (A ∧ E) ∨ M).</p>
+        </div>
 
-  <!-- REPASO VISUAL -->
-  <h3 style="color: var(--text-dark); margin-top: 2rem; text-align: center;">🗺️ Repaso visual</h3>
-  <div class="highlight-box" style="text-align: center; border-left-color: var(--c-g11); background: #fef2f2; padding: 2rem;">
-    <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>📸 Infografía en preparación</strong></p>
-    <p style="margin-bottom: 0;">Muy pronto encontrarás aquí el mapa visual del Principio de Dualidad.</p>
-  </div>
+        <h3>📅 Semana 2: Simplificación y ahorro</h3>
+        <p><strong>Objetivo:</strong> usar la dualidad y los axiomas para simplificar una ecuación y reducir el número de compuertas.</p>
+        <p>Partimos de la siguiente ecuación lógica (puedes usar esta misma o proponer una similar):</p>
 
-  <!-- PODCAST -->
-  <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
-    <div class="podcast-header">
-      <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 3</span>
-      <h3>El Principio de Dualidad</h3>
-    </div>
-    <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre cómo simplificar circuitos con la dualidad:</p>
-    <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔁</span><span><strong>Las 3 reglas:</strong> cómo obtener la forma dual de cualquier ecuación.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>DeMorgan:</strong> las leyes duales que simplifican circuitos.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Ahorro de chips:</strong> por qué la optimización es clave en la industria.</span></li>
-    </ul>
-    <div class="podcast-player">
-      <audio controls preload="metadata">
-        <source src="audio/grado11.mp3" type="audio/mpeg" />
-        Tu navegador no soporta el reproductor de audio.
-      </audio>
-    </div>
-    <p style="text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.92); margin-top: 0.85rem; font-style: italic;">💡 Ten tu cuaderno a mano: hay conceptos que querrás anotar.</p>
-  </section>
+        <div class="formula">
+          F = A · B + A · B̄
+        </div>
 
-  <!-- CONEXIÓN CON LA IA -->
-  <div class="highlight-box" style="border-left-color: var(--c-g11); background: #fef2f2;">
-    <p>
-      <strong>🧠 Conexión con la IA: la dualidad como base de la verificación.</strong> La dualidad es la base de la Verificación Formal (VFM) en sistemas críticos. Entender que un circuito se comporta de la misma manera en su forma "dual" es lo que permite a los ingenieros demostrar que un sistema de IA (como los frenos de un auto) nunca fallará en ciertas condiciones.
-    </p>
-    <p style="margin-top: 0.6rem;">
-      <strong>Pregunta:</strong> Si un ingeniero demuestra que un circuito es seguro en su forma original, ¿qué le dice la dualidad sobre su forma opuesta? ¿Por qué eso es valioso para la IA?
-    </p>
-  </div>
+        <div class="highlight-box">
+          <p>📐 <strong>Recordatorio — Las propiedades que usarás en esta simplificación:</strong></p>
+          <ul>
+            <li><strong>Propiedad distributiva:</strong> A · (B + C) = A · B + A · C. En este caso, la usamos al revés: A · B + A · B̄ = A · (B + B̄).</li>
+            <li><strong>Axioma del complemento:</strong> B + B̄ = 1. Cualquier variable sumada con su complemento da 1 (o 0, si se multiplica).</li>
+            <li><strong>Axioma de identidad:</strong> A · 1 = A. Cualquier variable multiplicada por 1 queda igual.</li>
+          </ul>
+          <p>Con estas tres propiedades, puedes simplificar cualquier expresión lógica. ¡Tenlas a mano!</p>
+        </div>
 
-  <!-- CIERRE METACOGNITIVO -->
-  <section class="cierre-metacognitivo">
-    <h3>🧠 Cierre: la dualidad como herramienta</h3>
-    <p><strong>Sobre lo que aprendiste:</strong></p>
-    <ul>
-      <li><strong>El Principio de Dualidad:</strong> ¿Qué es y cómo se aplica?</li>
-      <li><strong>Las Leyes de DeMorgan:</strong> ¿Cómo se relacionan con la dualidad?</li>
-      <li><strong>La optimización:</strong> ¿Por qué es importante simplificar circuitos en la industria?</li>
-      <li><strong>El LED de diagnóstico (Dato STEAM):</strong> Si un LED encendido significa 'fallo' y uno apagado significa 'todo bien', ¿cómo se aplica la dualidad a esa lectura?</li>
-      <li><strong>La conexión con la IA:</strong> ¿En qué situaciones de tu vida diaria podrías aplicar la idea de que 'toda regla tiene una regla opuesta' para simplificar un problema?</li>
-    </ul>
-    <p style="margin-top: 1rem;"><strong>Sobre tu proceso:</strong></p>
-    <ul>
-      <li>¿Qué descubriste hoy que no sabías antes?</li>
-      <li>¿Qué fue lo que más te costó entender o hacer?</li>
-      <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
-    </ul>
-  </section>
+        <p><strong>Simplifica paso a paso:</strong></p>
+        <ol>
+          <li>Primero, aplica la propiedad distributiva: F = A · (B + B̄).</li>
+          <li>Luego, recuerda que B + B̄ = 1 (axioma del complemento).</li>
+          <li>Finalmente, aplica la identidad: A · 1 = A.</li>
+        </ol>
+        <p>¡Acabas de reducir 4 compuertas a 0! (El LED se conecta directamente a A).</p>
 
-  <!-- INFO FAMILIA -->
-  <section class="info-familia">
-    <h3>🏡 Orientación para padres y cuidadores</h3>
-    <p>
-      En este grado, los estudiantes se preparan para cerrar su ciclo de Educación Media. El podcast que acompaña esta lección es un recurso valioso para escucharlo en casa o compartirlo con compañeros y amigos, generando conversaciones enriquecedoras sobre la simplificación de circuitos y la lógica digital.
-    </p>
-    <p style="margin-top: 0.6rem;">
-      Esta semana los estudiantes exploraron cómo simplificar circuitos usando matemáticas. En casa pueden conversar sobre situaciones donde 'hay más de una forma de resolver el mismo problema': ¿cómo organizan la cocina para que todo esté a la mano? ¿Qué pasaría si cambiaran el orden de las cosas? Esa conversación es la evidencia: no hay tarea, ni formato, ni nada que entregar. Solo pensar juntos.
-    </p>
-  </section>
+        <figure class="figura-ruta figura-ruta--amplia">
+            <a href="img/optimizacion_antes_despues.png" target="_blank" rel="noopener">
+                <img src="img/optimizacion_antes_despues.png" alt="Comparativa antes y después de la optimización de circuitos. Columna izquierda (ANTES): circuito con 4 compuertas (2 AND, 1 OR, 1 NOT) implementando F = A·B + A·B̄. Columna derecha (DESPUÉS): circuito simplificado donde la entrada A se conecta directamente a la salida F sin compuertas, implementando F = A. Una flecha roja entre ambas columnas indica el proceso de simplificación." />
+            </a>
+            <figcaption><strong>Fig. 4:</strong> Optimización: Antes y Después. Aplicando los axiomas, reducimos F = A·B + A·B̄ (4 compuertas) a F = A (cable directo), manteniendo la misma función lógica. (Toca la imagen para ampliarla)</figcaption>
+        </figure>
 
-  <!-- ============================================================
-       LÍNEA DE TIEMPO DE REPASO (Reemplaza la navegación habitual)
-       ============================================================ -->
-  <section class="cierre-metacognitivo" style="background: linear-gradient(135deg, #fef2f2, #fee2e2); border-left-color: var(--c-g11); margin-top: 3rem;">
-    <h3 style="color: #991b1b;">📅 Tu recorrido en este periodo</h3>
-    <p style="color: #7f1d1d;">
-      Has llegado al final de un viaje de 9 semanas. Este es el mapa de todo lo que construiste en el Grado 11°:
-    </p>
-    
-    <div style="position: relative; margin-top: 1.5rem; padding-left: 20px; border-left: 3px solid #dc2626;">
-      
-      <!-- Lección 1 -->
-      <div style="margin-bottom: 1.5rem; position: relative;">
-        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #dc2626; border: 3px solid #fff;"></div>
-        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 1: El límite de la fuerza bruta ✅</h4>
-        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Aprendiste por qué la tabla de verdad no es suficiente y conociste los 5 axiomas de Huntington.</p>
-        <a href="../periodo2_leccion1/grado11.html" style="font-size: 0.85rem; color: #dc2626; text-decoration: underline;">🔄 Repasar Lección 1 →</a>
-      </div>
+        <div class="reto-box" style="margin: 1.5rem 0;">
+            <h3 style="margin-top: 0; color: #92400e;">🏆 Reto: SOP vs. POS — El ingeniero decide</h3>
+            <p>Acabas de ver cómo una ecuación se puede simplificar. Ahora te toca a ti <strong>construir dos versiones del mismo circuito</strong> y decidir cuál es mejor.</p>
+            
+            <p><strong>Tabla de verdad del sistema:</strong> Un sensor de seguridad se activa (F = 1) cuando al menos dos de tres sensores (A, B, C) detectan movimiento.</p>
+            
+            <div class="tabla-scroll">
+                <table>
+                <thead>
+                    <tr><th>A</th><th>B</th><th>C</th><th>F</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                    <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+                    <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                </tbody>
+                </table>
+            </div>
 
-      <!-- Lección 2 -->
-      <div style="margin-bottom: 1.5rem; position: relative;">
-        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #dc2626; border: 3px solid #fff;"></div>
-        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 2: La unicidad del complemento ✅</h4>
-        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Comprendiste la Ley de Involución y cómo el buffer (7407) estabiliza las señales en hardware.</p>
-        <a href="../periodo2_leccion2/grado11.html" style="font-size: 0.85rem; color: #dc2626; text-decoration: underline;">🔄 Repasar Lección 2 →</a>
-      </div>
+            <p><strong>Tu misión:</strong> completa las siguientes tareas en tu bitácora.</p>
 
-      <!-- Lección 3 -->
-      <div style="position: relative;">
-        <div style="position: absolute; left: -29px; top: 0; width: 15px; height: 15px; border-radius: 50%; background: #991b1b; border: 3px solid #fff;"></div>
-        <h4 style="margin: 0; color: #991b1b; font-size: 1rem;">Lección 3: El Principio de Dualidad (Estás aquí) ✅</h4>
-        <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #7f1d1d;">Descubriste cómo obtener teoremas gratis, simplificar circuitos y ahorrar chips.</p>
-      </div>
-    </div>
+            <ol>
+                <li><strong>Construye la forma SOP (Suma de Productos):</strong>
+                <ul>
+                    <li>Identifica las filas donde F = 1.</li>
+                    <li>Para cada fila, escribe el producto (AND) de las variables: usa la variable si es 1, usa su complemento si es 0.</li>
+                    <li>Suma (OR) todos los productos.</li>
+                    <li>Escribe la ecuación SOP final: F = ...</li>
+                </ul>
+                </li>
+                <li><strong>Construye la forma POS (Producto de Sumas):</strong>
+                <ul>
+                    <li>Identifica las filas donde F = 0.</li>
+                    <li>Para cada fila, escribe la suma (OR) de las variables: usa el complemento si es 1, usa la variable si es 0.</li>
+                    <li>Multiplica (AND) todas las sumas.</li>
+                    <li>Escribe la ecuación POS final: F = ...</li>
+                </ul>
+                </li>
+                <li><strong>Compara y decide:</strong>
+                <ul>
+                    <li>Cuenta cuántas compuertas necesita la forma SOP (AND + OR + NOT).</li>
+                    <li>Cuenta cuántas compuertas necesita la forma POS.</li>
+                    <li>¿Cuál forma usa menos componentes? ¿Por qué crees que ocurre eso?</li>
+                </ul>
+                </li>
+            </ol>
 
-    <!-- ... dentro de la sección de línea de tiempo, después del ítem de L3 ... -->
-    <!-- BLOQUE DE RETORNO A LECCIONES SIN CONTENIDO PARA 11° -->
-    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed #fca5a5;">
-      <h4 style="color: #991b1b; font-size: 1rem; margin-bottom: 0.8rem;">📚 Lecciones siguientes del periodo</h4>
-      <p style="font-size: 0.9rem; color: #7f1d1d; margin-bottom: 1rem;">
-        Tu grado no tiene una lección propia en las próximas lecciones, pero puedes volver a los portales para explorar las miradas de otros grados o repasar los conceptos.
-      </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem;">
-        <a href="../periodo2_leccion4/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 4</a>
-        <a href="../periodo2_leccion5/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 5</a>
-        <a href="../periodo2_leccion6/index.html" class="btn-estacion" style="background: #fff; border-color: #fca5a5; color: #991b1b;">🔗 Portal de la Lección 6</a>
-      </div>
+            <div class="highlight-box box-g11" style="margin-top: 1rem;">
+                <p>💡 <strong>Pista:</strong> recuerda las 3 reglas de la dualidad. Si aplicas la dualidad a la forma SOP, deberías obtener la forma POS (o algo muy parecido). Verifica si tus dos ecuaciones son duales entre sí.</p>
+            </div>
+            </div>
 
+        <ul>
+          <li><strong>Simula:</strong> construye el circuito simplificado en Tinkercad. Compara el número de compuertas con el circuito original.</li>
+          <li><strong>Cierre:</strong> registra en tu bitácora. Responder: ¿Qué descubrí hoy? ¿Qué me costó más? ¿Para qué me sirve?</li>
+        </ul>
+
+        <h3>📅 Semana 3: Síntesis y evaluación</h3>
+        <p><strong>Objetivo:</strong> consolidar los conceptos y reflexionar sobre la verificación formal en sistemas críticos.</p>
+        <ul>
+          <li><strong>Repaso general:</strong> resolución de dudas y síntesis de la dualidad.</li>
+          <li><strong>Evaluación formativa:</strong> quiz o taller escrito sobre la dualidad y la traducción de reglas.</li>
+          <li><strong>Reflexión:</strong> «¿Cómo le explicarías a un estudiante de primaria que la dualidad simplifica circuitos?».</li>
+          <li><strong>Conexión con la IA:</strong> la Verificación Formal de Modelos (VFM) en sistemas críticos. Ejemplo: los frenos de un vehículo autónomo.</li>
+          <li><strong>Metacognición final:</strong> «¿Qué descubrí hoy?», «¿Qué me costó más?», «¿Para qué me sirve?».</li>
+        </ul>
+
+        <div class="highlight-box box-g11">
+          <p>📌 <strong>Para concluir:</strong> la dualidad no es solo un truco matemático: es una forma de pensar que permite al ingeniero ver dos soluciones donde otros ven una.</p>
+          <p>❓ <strong>Pregunta para tu bitácora:</strong> en tu vida diaria, ¿puedes identificar una situación donde "la regla opuesta" también sea válida? (Por ejemplo: "si llueve, llevo paraguas" ↔ "si no llueve, no llevo paraguas").</p>
+        </div>
+      </section>
+
+      <!-- Cápsula histórica -->
+      <section class="capsula-edison">
+        <h2>📜 Augustus DeMorgan: el matemático de las leyes duales</h2>
+        <p>Augustus DeMorgan (1806–1871) fue un matemático británico que formuló las leyes que llevan su nombre. Su trabajo complementó el álgebra de Boole y demostró que la lógica podía expresarse de forma dual: toda proposición tiene una proposición opuesta que también es válida.</p>
+        <p>DeMorgan fue contemporáneo de George Boole y uno de los primeros en reconocer la importancia de su trabajo. Juntos sentaron las bases de la lógica matemática moderna, que décadas después Claude Shannon aplicaría al diseño de circuitos eléctricos.</p>
+        <p>Las Leyes de DeMorgan son la base de la simplificación de circuitos digitales y se siguen enseñando en todas las carreras de ingeniería del mundo.</p>
+        <span class="fuente">Fuente: archivos históricos de la Royal Society y la historia del álgebra de Boole.</span>
+      </section>
+
+      <!-- Dato STEAM -->
+      <section class="card">
+        <h2>🔬 Dato curioso STEAM: El LED que diagnostica</h2>
+        <p>Cuando una computadora moderna no enciende, la placa base no te muestra un mensaje: enciende un pequeño LED rojo al lado del componente que falló (CPU, RAM o disco). Ese LED es la aplicación más pura de la dualidad: encendido (1) o apagado (0). La lógica binaria que estás estudiando está presente incluso en el diagnóstico de tu propio computador.</p>
+        
+        <div class="highlight-box">
+          <p>🌾 <strong>Conexión local:</strong> en los ingenios azucareros del Valle del Cauca, los paneles de control de las prensas de caña usan el mismo principio: un LED encendido indica "falla en el sistema hidráulico", un LED apagado indica "todo normal". La dualidad (encendido/apagado) permite diagnosticar problemas a distancia, sin detener la producción.</p>
+        </div>
+      </section>
+
+      <!-- Repaso visual -->
+      <section class="card">
+        <h2>🗺️ Repaso visual</h2>
+        <figure class="figura-ruta figura-ruta--amplia">
+          <div class="placeholder-img placeholder-g11">
+            <p>📸 Infografía en preparación</p>
+            <p class="subtext">Muy pronto encontrarás aquí el mapa visual del Principio de Dualidad.</p>
+          </div>
+          <figcaption><strong>Fig. 5:</strong> Infografía de síntesis — El Principio de Dualidad. Articula las 3 reglas de la dualidad, las Leyes de DeMorgan y la optimización de circuitos. (Toca la imagen para ampliarla)</figcaption>
+        </figure>
+      </section>
+
+
+      <!-- Podcast -->
+      <section class="podcast-section podcast-g11">
+        <div class="podcast-header">
+          <h3>🎧 Audio-Guía · Episodio 3</h3>
+          <p>El Principio de Dualidad</p>
+        </div>
+        <p>Dale play y descubre cómo simplificar circuitos con la dualidad:</p>
+        <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔁</span><span><strong>Las 3 reglas:</strong> cómo obtener la forma dual de cualquier ecuación.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>DeMorgan:</strong> las leyes duales que simplifican circuitos.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📊</span><span><strong>SOP vs. POS:</strong> las dos formas de expresar la misma función y cómo elegir la más eficiente.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Ahorro de chips:</strong> por qué la optimización es clave en la industria.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>La historia de DeMorgan:</strong> el matemático que vio que toda regla tiene su gemela.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>El LED que diagnostica:</strong> cuando la dualidad se vuelve luz en tu computador.</span></li>
+          <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🏭</span><span><strong>Del prototipo al PCB:</strong> cómo los archivos Gerber convierten tu diseño en un producto real.</span></li>
+        </ul>
+        <div class="podcast-player">
+          <audio controls>
+            <source src="audio/grado11.mp3" type="audio/mpeg">
+            Tu navegador no soporta el reproductor de audio.
+          </audio>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.88rem;">
+          <a href="audio/grado11.mp3" style="color: rgba(255,255,255,0.95);">⬇️ Descargar audio</a> · 
+          <a href="pdf/grado11.pdf" style="color: rgba(255,255,255,0.95);">📄 Descargar guía (transcripción)</a>
+        </p>
+      </section>
+
+      <!-- Conexión con la IA -->
+      <section class="card">
+        <h2>🧠 Conexión con la IA: la dualidad como base de la verificación</h2>
+        <p>La dualidad es la base de la Verificación Formal (VFM) en sistemas críticos. Entender que un circuito se comporta de la misma manera en su forma "dual" es lo que permite a los ingenieros demostrar que un sistema de IA (como los frenos de un auto) nunca fallará en ciertas condiciones.</p>
+        
+        <div class="highlight-box">
+          <p><strong>Pregunta:</strong> si un ingeniero demuestra que un circuito es seguro en su forma original, ¿qué le dice la dualidad sobre su forma opuesta? ¿Por qué eso es valioso para la IA?</p>
+        </div>
+      </section>
+
+      <!-- Cierre metacognitivo -->
+      <section class="cierre-metacognitivo">
+        <h3>🧠 Cierre: la dualidad como herramienta</h3>
+        
+        <h3>Sobre lo que aprendiste:</h3>
+        <ul>
+          <li><strong>El Principio de Dualidad:</strong> ¿Qué es y cómo se aplica?</li>
+          <li><strong>Las 3 reglas de la dualidad:</strong> ¿Cómo intercambiar OR por AND, 0 por 1, y mantener las variables?</li>
+          <li><strong>Las Leyes de DeMorgan:</strong> ¿Cómo se relacionan con la dualidad?</li>
+          <li><strong>SOP vs. POS:</strong> ¿Cuál es la diferencia entre Suma de Productos y Producto de Sumas? ¿Cuándo conviene usar cada una?</li>
+          <li><strong>La optimización:</strong> ¿Por qué es importante simplificar circuitos en la industria?</li>
+          <li><strong>El LED de diagnóstico (Dato STEAM):</strong> Si un LED encendido significa 'fallo' y uno apagado significa 'todo bien', ¿cómo se aplica la dualidad a esa lectura?</li>
+          <li><strong>La conexión local:</strong> ¿Cómo usan los ingenios azucareros del Valle la dualidad para diagnosticar fallas?</li>
+          <li><strong>Del prototipo al PCB:</strong> ¿Qué son los archivos Gerber y por qué son el puente entre tu diseño y la fabricación industrial?</li>
+          <li><strong>La conexión con la IA:</strong> ¿En qué situaciones de tu vida diaria podrías aplicar la idea de que "toda regla tiene una regla opuesta" para simplificar un problema?</li>
+        </ul>
+
+        <h3>👩‍🏫 Transposición didáctica (Ejercicio para tu rol docente):</h3>
+        <p>Imagina que debes explicar el Principio de Dualidad a estudiantes de grado 9°. ¿Qué analogía usarías? ¿Cómo les mostrarías que "toda regla tiene su gemela"? Escribe tu propuesta en 5 líneas.</p>
+
+        <h3>Sobre tu proceso:</h3>
+        <ul>
+          <li>¿Qué descubriste hoy que no sabías antes?</li>
+          <li>¿Qué fue lo que más te costó entender o hacer?</li>
+          <li>¿Para qué te sirve lo que aprendiste hoy fuera del salón?</li>
+        </ul>
+      </section>
+
+      <!-- Nota para familias -->
+      <section class="info-familia">
+        <h3>🏡 El cierre de un camino, el inicio de otro</h3>
+        <p>Esta semana su hija o hijo cerró el segundo periodo con una idea poderosa: toda regla tiene su gemela. Es una idea que aparece en la vida cotidiana: "si llueve, llevo paraguas" y "si no llueve, no lo llevo". En los ingenios azucareros del Valle, los ingenieros usan esta misma idea para simplificar los sistemas que controlan las prensas de caña. Una conversación posible en casa: ¿qué reglas de la casa tienen una "regla gemela" que también funciona? Por ejemplo: "si terminas la tarea, puedes salir" ↔ "si no terminas la tarea, no puedes salir". No hay tarea, ni firma, ni formato. Solo una conversación para celebrar el cierre del periodo.</p>
+      </section>
+
+      <!-- Línea de tiempo del periodo (R-CIE-02: lección de cierre) -->
+      <section class="card">
+        <h2>📅 Tu recorrido en este periodo</h2>
+        <p>Has llegado al final de un viaje de 9 semanas. Este es el mapa de todo lo que construiste en el Grado 11°:</p>
+
+        <ul>
+          <li><strong>Lección 1: El límite de la fuerza bruta</strong> ✅ — Aprendiste por qué la tabla de verdad no es suficiente y conociste los 5 axiomas de Huntington.</li>
+          <li><strong>Lección 2: La unicidad del complemento</strong> ✅ — Comprendiste la Ley de Involución y cómo el buffer (7407) estabiliza las señales en hardware.</li>
+          <li><strong>Lección 3: El Principio de Dualidad (Estás aquí)</strong> ✅ — Descubriste cómo obtener teoremas gratis, simplificar circuitos y ahorrar chips.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p>📚 <strong>Lecciones siguientes del periodo:</strong> tu grado no tiene una lección propia en las próximas lecciones, pero puedes volver a los portales para explorar las miradas de otros grados o repasar los conceptos.</p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
+          <a href="../periodo2_leccion4/index.html" class="btn-res-mini">🔗 Portal de la Lección 4</a>
+          <a href="../periodo2_leccion5/index.html" class="btn-res-mini">🔗 Portal de la Lección 5</a>
+          <a href="../periodo2_leccion6/index.html" class="btn-res-mini">🔗 Portal de la Lección 6</a>
+        </div>
+
+        <div class="highlight-box box-g11" style="margin-top: 1.5rem;">
+          <p>🏁 <strong>¡Felicidades!</strong> Has completado el Periodo 2. Llevas contigo los axiomas, la unicidad, la dualidad y la certeza matemática. En el tercer periodo, aplicarás todo esto para diseñar tu propio sistema digital.</p>
+          <p><a href="../index.html" style="color: var(--c-g11); font-weight: 700;">[Volver al Portal Principal →]</a></p>
+        </div>
+      </section>
+
+      <!-- Navegación entre miradas (R-NAV-03, R-CIE-03) -->
       <nav class="nav-estaciones">
         <p class="nav-intro nav-intro-g11">🔴 Entraste al umbral de la mirada experta. Los otros cinco enfoques te esperan.</p>
         <div class="nav-estaciones-links">
@@ -309,24 +447,16 @@
           <a href="grado9.html" class="btn-estacion">🌐 Mirada sistémica (Grado 9°)</a>
           <a href="grado10.html" class="btn-estacion">🟢 Mirada analítica (Grado 10°)</a>
         </div>
-      </nav>      
-      
-      <!-- BOTÓN ORIGINAL DE VOLVER AL PORTAL PRINCIPAL -->
-      <div style="text-align: center; padding-top: 1rem; border-top: 1px dashed #fca5a5;">
-        <p style="font-size: 0.9rem; color: #991b1b; margin-bottom: 0.5rem;">
-          <strong>🏁 ¡Felicidades! Has completado el Periodo 2.</strong>
-        </p>
-        <a href="../index.html" class="btn-ingresar" style="background: var(--c-g11); display: inline-block; padding: 0.6rem 1.2rem; font-size: 0.9rem;">Volver al Portal Principal</a>
-      </div>
-    </div>
-  </section>
+      </nav>
+    </main>
 
-  <!-- Script y Footer -->
-  <footer class="footer">
-    <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
-    <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Alineado con la Ley 2626 de 2026</p>
-  </footer>
+    <footer class="footer">
+      <p>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí</p>
+      <p>Tecnología e Informática • Prof. José Vicente Concha Escobar</p>
+      <p>Alineado con la Ley 2626 de 2026 • Versión 3.0 — Noviembre de 2026</p>
+    </footer>
+  </div>
+
   <script src="../js/lector.js"></script>
-</main>
 </body>
 </html>
