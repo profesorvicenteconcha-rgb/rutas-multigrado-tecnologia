@@ -8,13 +8,18 @@
 </head>
 <body id="top">
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
-<main class="container" id="contenido-principal">
+
+  <main class="container" id="contenido-principal">
 
   <nav class="top-nav-bar">
-    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
-    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
-      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
+    <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <div class="top-nav-bar" aria-hidden="true">
+      <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+      
+      <div class="lector-controls">
+        <button id="btn-leer" class="btn-lector">🔊 Escuchar</button>
+        <button id="btn-detener" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
     </div>
   </nav>
 

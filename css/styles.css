@@ -1180,8 +1180,11 @@ table tbody tr:nth-child(even) {
 .nav-intro-g11 { background-color: #fef2f2; border-left-color: var(--c-g11); }
 
 .neg {
-  text-decoration: overline;
+  border-top: 1.5px solid currentColor;
+  padding-top: 3px;
+  display: inline-block;
   font-weight: 600;
+  line-height: 1;
 }
 
 /* ==========================================================================
@@ -1291,4 +1294,17 @@ Ajustes para pantallas medianas (421px - 768px)
     min-height: 44px;
     padding: 0.6rem 1rem;
   }
+}
+
+/* Para la doble negación (Ley de Involución) */
+.doble-negacion {
+  text-decoration: overline double;
+  font-weight: 600;
+  padding: 0 4px; /* Da un poco de aire a los lados */
+}
+
+/* Para notación matemática con líneas superiores */
+.math-overline {
+  text-decoration: overline;
+  padding: 0 2px;
 }

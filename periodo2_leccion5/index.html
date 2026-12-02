@@ -8,16 +8,24 @@
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 <body id="top">
-  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
-<main class="container" id="contenido-principal" aria-label="Portal de la lección El ancla del ruido">
+  
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
 
-  <nav class="top-nav-bar" aria-label="Navegación superior y controles de lectura">
-    <a href="../index.html" class="btn-back">← Volver al portal principal</a>
-    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-      <button id="btn-leer" type="button" class="btn-download-top" aria-label="Reproducir o pausar lectura en voz alta" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
-      <button id="btn-detener" type="button" class="btn-download-top" aria-label="Detener lectura en voz alta" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
-    </div>
-  </nav>
+  <main class="container" id="contenido-principal">
+
+    <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <nav class="top-nav-bar">
+      <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+      
+      <div class="lector-controls">
+        <button id="btn-leer" type="button" class="btn-lector">🔊 Escuchar</button>
+        <button id="btn-detener" type="button" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
+      
+      <!-- Si el index no lleva PDF, puedes omitir esta línea -->
+    </nav>
+
+    <!-- Resto del contenido (header, panel-bienvenida, etc.) -->
 
   <header class="header">
     <h1 style="color: var(--c-portal);">⚓ El ancla del ruido</h1>

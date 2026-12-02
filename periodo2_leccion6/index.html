@@ -9,6 +9,22 @@
 <body id="top">
 <div class="container">
 
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <main class="container" id="contenido-principal">
+
+    <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <nav class="top-nav-bar">
+      <a href="../index.html" class="btn-back">← Volver al portal principal</a>
+      
+      <div class="lector-controls">
+        <button id="btn-leer" type="button" class="btn-lector">🔊 Escuchar</button>
+        <button id="btn-detener" type="button" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
+      
+      <!-- Si el index no lleva PDF, puedes omitir esta línea -->
+    </nav>
+
   <header class="header">
     <h1 style="color: var(--c-portal);">🏭 Laboratorio Integrador</h1>
     <div class="sub">
@@ -215,5 +231,7 @@
     <p style="font-size: 0.78rem; color: var(--text-soft); margin-top: 0.8rem;">Versión 2.0 — Octubre de 2026</p>
   </footer>
 </div>
+  <script src="../js/lector.js"></script>
+</main>
 </body>
 </html>

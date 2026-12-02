@@ -8,8 +8,8 @@
 </head>
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
-      <!-- Barra de controles superiores (Navegación y Lectura) -->
-    <div class="top-nav-bar" aria-hidden="true">
+    <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <div class="top-nav-bar">
       <a href="index.html" class="btn-back">← Volver al portal</a>
       
       <div class="lector-controls">
@@ -17,7 +17,7 @@
         <button id="btn-detener" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
       </div>
       
-      <a href="pdf/grado11.pdf" class="btn-download-top">📄 Guía PDF</a>
+      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
     </div>
 
     <header class="header">
@@ -26,7 +26,7 @@
       <p class="sub">La Ley de Involución y los buffers que estabilizan las señales</p>
     </header>
 
-    <main id="contenido-principal">        
+    <main class="container" id="contenido-principal">      
       
       <!-- Tarjeta 1: Unicidad del Complemento -->
       <section class="card">
@@ -55,11 +55,7 @@
         <h2>🔄 La Ley de Involución</h2>
         <p>Si el complemento de A es Ā, entonces el complemento del complemento de A es A. Esto se conoce como la <strong>Ley de Involución</strong>:</p>
         <div class="formula">
-          <span style="display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; vertical-align: middle; font-style: normal;">
-            <span style="border-top: 1.5px solid currentColor; padding-top: 2px; display: inline-flex; align-items: center;">
-              (<span style="display: inline-flex; flex-direction: column; align-items: center; margin: 0 1px;"><span style="border-top: 1.5px solid currentColor; padding-top: 1px; display: inline-block;">A</span></span>)
-            </span>
-          </span> = A
+          <span class="neg">(<span class="neg">A</span>)</span> = A
         </div>
 
         <p>En palabras sencillas: la doble negación devuelve el estado original. Si una señal se invierte dos veces, vuelve a ser la misma. Esta ley es la base de los buffers: circuitos que amplifican y estabilizan una señal sin invertirla.</p>
@@ -98,7 +94,6 @@
           <p>📌 <strong>Para concluir:</strong> el buffer no cambia la lógica de la señal, solo su fuerza. Es esencial en las GPU y los chips de IA para que los datos no se corrompan al viajar.</p>
           <p>❓ <strong>Pregunta para tu bitácora:</strong> ¿Por qué crees que los ingenieros usan dos compuertas NOT en serie en lugar de un cable directo para fortalecer una señal?</p>
         </div>
-      </section>
 
       <figure class="figura-ruta figura-ruta--amplia">
         <a href="img/buffer_vs_inversor.png" target="_blank" rel="noopener">
@@ -106,6 +101,7 @@
         </a>
         <figcaption><strong>Fig. 3:</strong> Inversor (7404) vs. Buffer (7407). El inversor cambia el estado lógico; el buffer lo fortalece sin alterarlo, aplicando la Ley de Involución. (Toca la imagen para ampliarla)</figcaption>
       </figure>
+      </section>
 
       <!-- Taller -->
     <section class="card">
