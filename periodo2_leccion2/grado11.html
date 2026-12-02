@@ -8,10 +8,15 @@
 </head>
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
-  
-  <div class="container">
-    <div class="top-nav-bar">
+      <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <div class="top-nav-bar" aria-hidden="true">
       <a href="index.html" class="btn-back">← Volver al portal</a>
+      
+      <div class="lector-controls">
+        <button id="btn-leer" class="btn-lector">🔊 Escuchar</button>
+        <button id="btn-detener" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
+      
       <a href="pdf/grado11.pdf" class="btn-download-top">📄 Guía PDF</a>
     </div>
 
@@ -21,12 +26,7 @@
       <p class="sub">La Ley de Involución y los buffers que estabilizan las señales</p>
     </header>
 
-    <main id="contenido-principal">
-      <!-- 👇 AQUÍ van los botones de lectura 👇 -->
-      <div class="lector-controls" style="...">
-        <button id="btn-leer">🔊 Escuchar</button>
-        <button id="btn-detener" style="display: none;">⏹️ Detener</button>
-      </div>
+    <main id="contenido-principal">        
       
       <!-- Tarjeta 1: Unicidad del Complemento -->
       <section class="card">

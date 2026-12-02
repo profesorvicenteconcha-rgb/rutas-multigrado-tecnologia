@@ -10,20 +10,17 @@
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
 <main class="container" id="contenido-principal">
 
-      <!-- 👇 AQUÍ van los botones de lectura 👇 -->
-      <div class="lector-controls" style="...">
-        <button id="btn-leer">🔊 Escuchar</button>
-        <button id="btn-detener" style="display: none;">⏹️ Detener</button>
-      </div>
-
-  <nav class="top-nav-bar">
+  <!-- Barra de controles superiores -->
+  <div class="top-nav-bar">
     <a href="index.html" class="btn-back">← Volver al portal</a>
-    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-      <button id="btn-leer" class="btn-download-top" aria-label="Reproducir o pausar lectura" style="cursor: pointer; font-family: inherit;">🔊 Escuchar</button>
-      <button id="btn-detener" class="btn-download-top" aria-label="Detener lectura" style="cursor: pointer; font-family: inherit; display: none; background-color: #dc2626; border-color: #dc2626;">⏹️ Detener</button>
-      <a href="pdf/grado11.pdf" download class="btn-download-top">📄 Guía PDF</a>
+
+    <div class="lector-controls">
+      <button id="btn-leer" class="btn-lector" type="button">🔊 Escuchar</button>
+      <button id="btn-detener" class="btn-lector btn-detener" type="button" style="display: none;">⏹️ Detener</button>
     </div>
-  </nav>
+
+    <a href="pdf/grado11.pdf" class="btn-download-top">📄 Guía PDF</a>
+  </div>
 
   <header class="header">
     <span class="badge" style="background: var(--c-g11);">Grado 11° • Mirada Experta</span>
@@ -467,6 +464,7 @@
   </figure>
 
   <!-- PODCAST -->
+  <!-- PODCAST [Periodo 2 - Lección 1 - Grado 11°] -->
   <section class="podcast-section" style="background: linear-gradient(135deg, var(--c-g11), #7f1d1d);">
     <div class="podcast-header">
       <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
@@ -474,12 +472,12 @@
     </div>
     <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre por qué los axiomas son la herramienta que la fuerza bruta no puede reemplazar:</p>
     <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>El límite de la fuerza bruta:</strong> por qué el crecimiento exponencial hace imposible comprobar todos los casos.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>Los axiomas:</strong> las 5 reglas que garantizan que un circuito funciona siempre.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>Comprobar vs. demostrar:</strong> por qué probar mil casos no equivale a demostrar uno solo.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔤</span><span><strong>Traducir reglas a ecuaciones:</strong> cómo una regla del mundo real se convierte en un circuito que un chip puede ejecutar.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>La historia de Huntington (1904):</strong> el matemático que puso reglas formales al álgebra binaria.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>Rayos cósmicos vs. lógica perfecta:</strong> cuando la física le gana a las matemáticas.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧮</span><span><strong>El límite de la fuerza bruta:</strong> por qué la explosión combinatoria (como 64 variables) hace inviable comprobar todos los casos.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📐</span><span><strong>Los axiomas:</strong> las reglas mínimas que permiten demostrar propiedades de un circuito sin probar cada combinación.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔍</span><span><strong>Comprobar vs. demostrar:</strong> por qué validar casos sueltos no equivale a demostrar la seguridad en todos los escenarios.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔤</span><span><strong>Traducir reglas a ecuaciones:</strong> cómo pasar de una condición en lenguaje natural a una expresión lógica y a un circuito.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">📜</span><span><strong>La historia de Huntington (1904):</strong> cómo la axiomatización formal dio sustento a la electrónica digital.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>Rayos cósmicos vs. lógica perfecta:</strong> cómo un impacto físico puede alterar un bit y por qué se combinan pruebas formales con protección física.</span></li>
     </ul>
     <div class="podcast-player">
       <audio controls preload="metadata">

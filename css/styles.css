@@ -1183,3 +1183,112 @@ table tbody tr:nth-child(even) {
   text-decoration: overline;
   font-weight: 600;
 }
+
+/* ==========================================================================
+Botones de la barra superior (volver / escuchar / PDF)
+Optimizados para uso táctil en móviles
+========================================================================== */
+.top-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.btn-back,
+.btn-download-top,
+.btn-lector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Botón de descarga (PDF) con estilo destacado */
+.btn-download-top {
+  background: var(--c-portal);
+  color: #fff;
+  border-color: var(--c-portal);
+}
+
+/* Botón de detener (gris) */
+.btn-lector.btn-detener {
+  background: #6b7280;
+  color: #fff;
+  border-color: #6b7280;
+}
+
+/* Estados hover y active */
+.btn-back:hover,
+.btn-download-top:hover,
+.btn-lector:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+}
+
+.btn-back:active,
+.btn-download-top:active,
+.btn-lector:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Controles de lectura */
+.lector-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+Ajustes para pantallas pequeñas (≤420px)
+========================================================================== */
+@media (max-width: 420px) {
+  .top-nav-bar {
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  
+  .btn-back,
+  .btn-download-top,
+  .btn-lector {
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    font-size: 0.88rem;
+  }
+  
+  .lector-controls {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+Ajustes para pantallas medianas (421px - 768px)
+========================================================================== */
+@media (min-width: 421px) and (max-width: 768px) {
+  .btn-back,
+  .btn-download-top,
+  .btn-lector {
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+  }
+}

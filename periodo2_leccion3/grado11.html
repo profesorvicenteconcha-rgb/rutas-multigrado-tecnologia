@@ -9,9 +9,15 @@
 <body>
   <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
   
-  <div class="container">
-    <div class="top-nav-bar">
+    <!-- Barra de controles superiores (Navegación y Lectura) -->
+    <div class="top-nav-bar" aria-hidden="true">
       <a href="index.html" class="btn-back">← Volver al portal</a>
+      
+      <div class="lector-controls">
+        <button id="btn-leer" class="btn-lector">🔊 Escuchar</button>
+        <button id="btn-detener" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
+      </div>
+      
       <a href="pdf/grado11.pdf" class="btn-download-top">📄 Guía PDF</a>
     </div>
 
@@ -22,12 +28,6 @@
     </header>
 
     <main id="contenido-principal">
-      <!-- 👇 AQUÍ van los botones de lectura 👇 -->
-      <div class="lector-controls" style="...">
-        <button id="btn-leer">🔊 Escuchar</button>
-        <button id="btn-detener" style="display: none;">⏹️ Detener</button>
-      </div>
-
       <!-- Tarjeta 1: Principio de Dualidad -->
       <section class="card">
         <h2>🧮 El Principio de Dualidad</h2>
