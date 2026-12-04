@@ -12,15 +12,13 @@
 
 <main class="container" id="contenido-principal">
 
-  <!-- Barra de controles superiores (Navegación y Lectura) -->
+  <!-- Barra de controles superiores -->
   <div class="top-nav-bar">
     <a href="index.html" class="btn-back">← Volver al portal</a>
-    
     <div class="lector-controls">
       <button id="btn-leer" type="button" class="btn-lector">🔊 Escuchar</button>
       <button id="btn-detener" type="button" class="btn-lector btn-detener" style="display: none;">⏹️ Detener</button>
     </div>
-    
     <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Guía PDF</a>
   </div>
 
@@ -30,6 +28,7 @@
     <div class="sub">Transistores, relés y el principio de seguridad</div>
   </header>
 
+  <!-- SECCIÓN 1: EL LÍMITE HUMANO -->
   <section class="card green">
     <h2>⚡ El límite de la velocidad humana</h2>
     <p style="font-style: italic; color: var(--c-g10); font-weight: 600; margin-bottom: 1rem;">
@@ -38,20 +37,22 @@
     
     <p>Un interruptor mecánico es una maravilla de la ingeniería: simple, confiable, económico. Pero tiene un límite: <strong>necesita un dedo humano para accionarlo</strong>. Y el ser humano más rápido del mundo apenas puede pulsar un botón unas 10 veces por segundo.</p>
     <p>Sin embargo, un chip moderno ejecuta <strong>miles de millones de operaciones por segundo</strong>. ¿Cómo se controla un interruptor a esa velocidad? La respuesta: con un interruptor que <strong>no necesita dedos</strong>. Se acciona con corriente eléctrica.</p>
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    
+    <div class="highlight-box box-g10">
       <p><strong>💡 Idea clave:</strong> para automatizar, hace falta un interruptor que se accione con electricidad en lugar de con la mano. Ese componente existe desde 1947 y se llama <strong>transistor</strong>.</p>
     </div>
     
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>📌 Para concluir:</strong> el límite de la velocidad humana nos obliga a buscar componentes que puedan conmutar millones de veces por segundo para procesar información.</p>
       <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué tareas de tu vida diaria podrían automatizarse si existiera un interruptor que no necesitara que un humano lo presione?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 2: EL TRANSISTOR Y SU ANATOMÍA -->
   <section class="card">
     <h2>🔌 El transistor: una corriente que controla a otra</h2>
     <p>El <strong>transistor</strong> es un componente semiconductor con tres terminales. Se comporta como un interruptor, pero con una diferencia crucial:</p>
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+    <div class="highlight-box box-g10">
       <p>En un interruptor mecánico, un <em>dedo</em> controla el paso de la corriente. En un transistor, <strong>una pequeña corriente controla el paso de una corriente mayor</strong>.</p>
     </div>
 
@@ -70,16 +71,63 @@
       <figcaption><strong>Fig. 1:</strong> El transistor BJT. Observa sus tres terminales: el Colector por donde entra la corriente, el Emisor por donde sale, y la Base que actúa como el "botón" de control. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
 
+    <!-- SECCIÓN: ANATOMÍA EN LA PROTOBOARD -->
+    <h3>🔍 La anatomía del transistor en la protoboard</h3>
+    <p>Los transistores que usarás en tu kit tienen tres patas. Pero no te dejes engañar: cada una tiene una función específica y <strong>no están marcadas</strong> en el componente.</p>
+    <p>Existen dos familias principales de transistores BJT: los <strong>NPN</strong> y los <strong>PNP</strong>. Ambos tienen la misma estructura de tres terminales (Colector, Base, Emisor), pero la corriente fluye en sentidos opuestos:</p>
+    <ul>
+      <li><strong>NPN:</strong> la corriente entra por el Colector y la Base, y sale por el Emisor. Se activa con voltaje <em>positivo</em> en la Base.</li>
+      <li><strong>PNP:</strong> la corriente entra por el Emisor y sale por el Colector y la Base. Se activa cuando la Base está a <em>menor potencial</em> (casi como un "interruptor invertido").</li>
+    </ul>
+
+    <div class="figura-doble">
+      <figure>
+        <a href="img/transistor_npn_protoboard.png" target="_blank" rel="noopener">
+          <img src="img/transistor_npn_protoboard.png" alt="Montaje de transistor NPN en protoboard con resistencias, LED, diodo y condensador." />
+        </a>
+        <figcaption><strong>Fig. 2a:</strong> Montaje NPN. La corriente fluye del Colector al Emisor. <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+      <figure>
+        <a href="img/transistor_pnp_protoboard.png" target="_blank" rel="noopener">
+          <img src="img/transistor_pnp_protoboard.png" alt="Montaje de transistor PNP en protoboard con resistencias, LED, diodo y condensador." />
+        </a>
+        <figcaption><strong>Fig. 2b:</strong> Montaje PNP. La corriente fluye del Emisor al Colector. <em>(Toca para ampliar)</em></figcaption>
+      </figure>
+    </div>
+
+    <div class="highlight-box box-g10">
+      <p><strong>🎨 Convención de colores en el montaje:</strong></p>
+      <ul style="margin-top: 0.5rem;">
+        <li><strong>Cables rojos:</strong> positivo (VCC, alimentación).</li>
+        <li><strong>Cables negros:</strong> negativo (GND, tierra).</li>
+        <li><strong>Cables amarillos:</strong> señales (por ejemplo, la salida del Colector hacia el LED).</li>
+      </ul>
+      <p style="margin-top: 0.6rem;">Esta convención te ayudará a identificar rápidamente qué hace cada conexión. Nota: algunas conexiones (como el pull-down) se hacen directamente a través de las resistencias, sin necesidad de cables adicionales.</p>
+    </div>
+
+    <p>⚠️ <strong>Error clásico:</strong> si conectas la base directamente a la fuente sin resistencia, el transistor se daña por exceso de corriente.</p>
+    <p>✅ <strong>Regla de oro:</strong> siempre usa una resistencia en la base (típicamente 1 kΩ a 10 kΩ).</p>
+
+    <div class="highlight-box box-g10">
+      <p><strong>📌 Para identificar las patas:</strong> busca el datasheet de tu transistor. En un NPN común (como el 2N2222), con el lado plano hacia ti: <strong>Emisor</strong> (izquierda), <strong>Base</strong> (centro), <strong>Colector</strong> (derecha). En un PNP (como el 2N2907), el orden es el mismo, pero el flujo de corriente es inverso.</p>
+    </div>
+
+    <div class="highlight-box box-g10">
+      <p><strong>🔌 Sobre el pulsador de 4 patas:</strong> el pulsador que usarás en este montaje tiene cuatro patas, pero internamente solo hay dos pares conectados (pata 1 con 2, y pata 3 con 4). Para que funcione como interruptor, debes conectar los cables en <strong>diagonal</strong> (pata 1 con 4, o pata 2 con 3). Si conectas en el mismo lado (1 con 2), el circuito quedará siempre cerrado y el botón no tendrá efecto.</p>
+    </div>
+    <!-- FIN SECCIÓN ANATOMÍA -->
+
     <h3>🧠 MOSFET vs. BJT: los transistores de la IA</h3>
     <p>Existen dos grandes familias de transistores. El que acabamos de describir (con Base, Colector y Emisor) es un <strong>BJT</strong> (Transistor Bipolar de Unión), que se controla con corriente. Pero los chips de IA usan otro tipo: el <strong>MOSFET</strong> (Transistor de Efecto de Campo de Semiconductor de Óxido Metálico).</p>
     <p>La diferencia es clave: el MOSFET se controla con <strong>voltaje</strong> (no con corriente) y gasta <strong>casi cero energía</strong> cuando está apagado o encendido (solo gasta energía en el instante en que cambia de estado). Esa es la razón por la que podemos meter miles de millones de transistores en un solo chip sin que se derritan.</p>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>📌 Para concluir:</strong> el transistor funciona como una válvula eléctrica. El MOSFET es la evolución que permite empaquetar miles de millones de ellos en los chips modernos sin sobrecalentamiento.</p>
       <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Qué ventaja tiene un MOSFET sobre un BJT si queremos construir un chip con millones de transistores?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 3: EL RELÉ -->
   <section class="card slate">
     <h2>🧲 El relé: el hermano electromecánico del transistor</h2>
     <p>Antes de que existieran los transistores, ya existía otro interruptor automático: el <strong>relé</strong>. A diferencia del transistor (que es 100% electrónico), el relé es <strong>electromecánico</strong>.</p>
@@ -95,7 +143,7 @@
       <a href="img/esquema_rele.png" target="_blank" rel="noopener">
         <img src="img/esquema_rele.png" alt="Esquema de un relé electromagnético mostrando la bobina, el contacto móvil y los terminales." />
       </a>
-      <figcaption><strong>Fig. 2:</strong> La anatomía de un relé. Una pequeña corriente en la bobina genera un campo magnético que atrae un contacto móvil, cerrando el circuito de alta potencia. <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 3:</strong> La anatomía de un relé. Una pequeña corriente en la bobina genera un campo magnético que atrae un contacto móvil, cerrando el circuito de alta potencia. <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
 
     <p>Entonces, <strong>¿en qué se diferencia del transistor?</strong></p>
@@ -125,12 +173,13 @@
       </p>
     </div>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>📌 Para concluir:</strong> aunque ambos permiten que una señal pequeña controle una corriente grande, el transistor reemplazó al relé en la computación por su velocidad y tamaño microscópico. Sin embargo, el relé sigue siendo el rey en la industria para manejar corrientes muy altas con total aislamiento.</p>
       <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué crees que una máquina industrial que mueve un motor de 220 V preferiría usar un relé en lugar de un transistor?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 4: PRINCIPIO DE SEGURIDAD -->
   <section class="card green">
     <h2>🛡️ El principio de seguridad: a prueba de fallos</h2>
     <p>Los interruptores que controlan sistemas críticos deben diseñarse pensando en qué pasa <strong>si algo falla</strong>.</p>
@@ -144,7 +193,7 @@
       <a href="img/falla_activa_inerte.png" target="_blank" rel="noopener">
         <img src="img/falla_activa_inerte.png" alt="Diagrama que compara una falla activa (el sistema se queda encendido por error) con una falla inerte (el sistema se apaga de forma segura)." />
       </a>
-      <figcaption><strong>Fig. 3:</strong> Falla activa vs. Falla inerte. Un buen diseño busca siempre que, ante un fallo, el sistema quede en el estado más seguro (apagado o en modo de emergencia). <em>(Toca la imagen para ampliarla)</em></figcaption>
+      <figcaption><strong>Fig. 4:</strong> Falla activa vs. Falla inerte. Un buen diseño busca siempre que, ante un fallo, el sistema quede en el estado más seguro (apagado o en modo de emergencia). <em>(Toca la imagen para ampliarla)</em></figcaption>
     </figure>
 
     <div class="tabla-scroll">
@@ -158,12 +207,13 @@
       </table>
     </div>
 
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>📌 Para concluir:</strong> un diseño "a prueba de fallos" (fail-safe) garantiza que, si un componente se rompe o el cable se corta, el sistema pase automáticamente a su estado más seguro para proteger a las personas.</p>
       <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> ¿Por qué se dice que un semáforo que se apaga por completo ante una falla es más seguro que uno que se queda en verde?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 5: CHIPS DE IA -->
   <section class="card">
     <h2>🧠 Miles de millones de interruptores: los chips de IA</h2>
     <p>Un solo transistor es un interruptor microscópico. Si pones <strong>miles de millones</strong>, puedes construir un procesador capaz de entrenar modelos de inteligencia artificial.</p>
@@ -172,29 +222,31 @@
       <li>Una <strong>GPU</strong> de entrenamiento de IA contiene aún más.</li>
       <li>Cada uno se enciende y se apaga millones de veces por segundo.</li>
     </ul>
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>📌 Para concluir:</strong> el transistor permitió reemplazar los grandes tubos de vacío por un interruptor microscópico controlado por electricidad, sentando las bases del hardware moderno y de los procesadores que hoy entrenan modelos de IA.</p>
       <p style="margin-top: 0.6rem;"><strong>❓ Pregunta para tu bitácora:</strong> si un transistor gasta energía principalmente al cambiar de estado (encendido/apagado), ¿qué implicaciones tiene esto para el diseño de los chips que funcionan a altísimas velocidades?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 6: TALLER REORGANIZADO -->
   <section class="taller-electroscopio">
-    <h2>🔬 Taller: Análisis de un sistema a prueba de fallos</h2>
-    <p>Vas a analizar cómo se diseñan los sistemas que deben ser seguros incluso cuando fallan. <strong>Este taller se desarrolla en dos semanas (Aula Invertida, 1 hora semanal).</strong></p>
+    <h2>🔬 Taller: De la teoría a la práctica</h2>
+    <p>Vas a analizar sistemas a prueba de fallos y luego implementar físicamente un transistor. <strong>Este taller se desarrolla en dos semanas (Aula Invertida, 1 hora semanal).</strong></p>
     
     <div class="highlight-box">
-      <p><strong>💡 Modalidad de trabajo:</strong> este taller es de análisis escrito (no necesitas montar circuitos físicos). Solo necesitas tu bitácora y lápiz. Si tienes los materiales y la supervisión del docente, puedes hacer el montaje físico opcional del Caso 2.</p>
+      <p><strong>💡 Modalidad de trabajo:</strong> la Semana 1 es de análisis escrito (solo necesitas tu bitácora y lápiz). La Semana 2 requiere los materiales del kit y la supervisión del docente para el montaje físico.</p>
     </div>
 
-    <!-- BLOQUE DE SEGURIDAD (R-SEG-01) -->
+    <!-- BLOQUE DE SEGURIDAD -->
     <div class="nota-seguridad">
-      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> si decides hacer el montaje físico, trabaja siempre con fuentes seguras de 5 V (cargador USB o regulador 7805). Si usas una pila de 9 V, úsala solo para el relé o motores, nunca directamente en LEDs sin resistencia o chips lógicos. Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
+      <p><strong>⚠️ Seguridad — Elementos de protección personal (EPP):</strong> trabaja siempre con fuentes seguras de 5 V (cargador USB o regulador 7805). Si usas una pila de 9 V, úsala solo para el relé o motores, nunca directamente en LEDs sin resistencia o chips lógicos. Si debes cortar cables, usa gafas de seguridad y hazlo sobre la mesa.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ Prevención de cortocircuitos:</strong> antes de conectar la fuente, verifica que los cables no estén tocándose entre sí sin pasar por el componente.</p>
       <p style="margin-top: 0.6rem;"><strong>⚠️ En caso de emergencia:</strong> si hay humo o un cable se calienta, desconecta la fuente de inmediato y avisa al docente. Si te quemas, lava la zona con agua fría durante 10 minutos y reporta.</p>
       <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-soft);"><em>Este protocolo se alinea con el D.3 del Plan de Área (SG-SST, Decreto 1072 de 2015 y Resolución 0312 de 2019).</em></p>
     </div>
 
-    <h3>📅 Semana 1: Análisis de los Casos 1 y 2</h3>
+    <!-- SEMANA 1: ANÁLISIS DE LOS 3 CASOS -->
+    <h3>📅 Semana 1: Análisis de sistemas a prueba de fallos</h3>
     
     <h3>🧠 Caso 1: La alarma de puerta</h3>
     <p>Imagina que estás diseñando una alarma que debe sonar cuando alguien abra la puerta de un almacén. ¿Qué tipo de interruptor usarías (NO o NC)? ¿Qué pasaría si un ladrón corta el cable de la alarma para desactivarla?</p>
@@ -204,17 +256,108 @@
     <p>En una planta procesadora de pollos del Valle del Cauca, hay una máquina empacadora de alta velocidad. Si un operario abre la compuerta de seguridad para limpiar un atasco, la cuchilla debe detenerse inmediatamente para no causarle una lesión grave. ¿Usarías un interruptor NO o NC para el sensor de la compuerta? ¿Qué pasa si el cable que va al interruptor se corta por la vibración constante de la máquina?</p>
     <p><em>Pista: Se usa NC (Normalmente Cerrado). Si el cable se corta, el circuito se abre y la máquina se detiene de inmediato. Si usaras un NO, el corte de cable haría que la máquina siga funcionando (falla activa), lo cual podría ser mortal. En los ingenios azucareros ocurre exactamente lo mismo con las prensas de caña.</em></p>
     
-    <h3>📅 Semana 2: Análisis del Caso 3 y Síntesis</h3>
-    
     <h3>🧠 Caso 3: El marcapasos</h3>
     <p>Un marcapasos regula los latidos del corazón. Si la batería se agota o un componente falla, el dispositivo no puede detenerse del todo (el paciente moriría). ¿Qué tipo de "fallo" es más seguro en un marcapasos?</p>
     <p><em>Pista: El "fallo" seguro es entrar en un modo de emergencia que mantenga el corazón latiendo a un ritmo fijo y seguro, aunque no sea el ritmo óptimo para hacer deporte.</em></p>
     
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1.5rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
       <p><strong>🚀 Del análisis al diseño profesional:</strong> Los principios de seguridad que acabas de analizar son los que se aplican al diseñar las placas de los sistemas críticos. Un ingeniero debe prever qué pasa si un componente falla y asegurarse de que el sistema quede en el estado más seguro.</p>
+    </div>
+
+    <!-- SEMANA 2: MONTAJE FÍSICO NPN vs PNP -->
+    <h3>📅 Semana 2: Implementación del transistor en la protoboard</h3>
+    
+    <div class="highlight-box box-g10">
+      <p><strong>👥 Organización del grupo:</strong> la mitad de la clase montará el circuito con transistor <strong>NPN</strong> y la otra mitad con transistor <strong>PNP</strong>. Al final, cada grupo le explicará al otro cómo funciona su montaje. ¡Así aprenden los dos tipos en una sola sesión!</p>
+    </div>
+
+    <h3>🧰 Materiales (reúne todo antes de empezar)</h3>
+    <ul>
+      <li>Protoboard y cables puente.</li>
+      <li>Fuente de voltaje seguro: portapilas de 3 pilas AA (4,5 V) o cargador USB de 5 V.</li>
+      <li><strong>Grupo A:</strong> Un transistor NPN (2N2222). <strong>Grupo B:</strong> Un transistor PNP (2N2907).</li>
+      <li><strong>Un diodo rectificador (1N4007 o similar)</strong> — para protección contra inversión de polaridad.</li>
+      <li><strong>Un condensador cerámico de 100 nF (0,1 µF)</strong> — para filtrado de ruido.</li>
+      <li>Tres resistencias: 1 kΩ (para la base), 330 Ω (para el LED) y 10 kΩ (pull-down/pull-up).</li>
+      <li>Un LED.</li>
+      <li>Un pulsador de 4 patas.</li>
+    </ul>
+
+    <!-- ESQUEMÁTICO -->
+    <figure class="figura-ruta figura-ruta--amplia">
+      <a href="img/esquematico_transistor_npn.png" target="_blank" rel="noopener">
+        <img src="img/esquematico_transistor_npn.png" alt="Esquemático del circuito con transistor NPN, mostrando la fuente de 4.5V, diodo de protección, condensador de 100nF, pulsador, resistencias de 10kΩ, 1kΩ y 330Ω, LED y transistor NPN." />
+      </a>
+      <figcaption>
+        <strong>Fig. 6:</strong> Esquemático del circuito con transistor NPN. Este diagrama es tu "mapa" para el montaje: identifica cada componente y sus conexiones antes de armar el circuito físico. Observa el diodo de protección en el riel positivo y el condensador de filtrado entre los rieles. <em>(Toca la imagen para ampliarla)</em>
+      </figcaption>
+    </figure>
+    
+    <div class="center-wrapper">
+      <a href="https://www.tinkercad.com/things/..." target="_blank" rel="noopener" class="btn-tinkercad">
+        🔧 Simular este circuito en Tinkercad
+      </a>
+    </div>
+
+    <h3>🔧 Paso 0: Protección de la fuente (ambos grupos)</h3>
+    <ol>
+      <li>Inserta el <strong>diodo 1N4007</strong> en el rail positivo de la protoboard, con la <strong>banda plateada (cátodo) mirando hacia el circuito</strong>. Esto protege el circuito si conectas la batería al revés.</li>
+      <li>Inserta el <strong>condensador de 100 nF</strong> entre el rail positivo y el rail negativo, en las mismas filas donde está el transistor (puede ser a la izquierda o a la derecha, lo importante es que esté cerca). Esto filtra el ruido eléctrico.</li>
+    </ol>
+    <div class="highlight-box box-g10">
+      <p><strong>⚠️ Importante:</strong> el diodo introduce una caída de voltaje de ~0,7 V. Tu circuito funcionará con ~3,8 V en lugar de 4,5 V, pero sigue siendo suficiente para el LED y el transistor.</p>
+    </div>
+
+    <h3>🔧 Grupo A: Montaje con transistor NPN</h3>
+    <ol>
+      <li>Identifica las patas del 2N2222: <strong>Emisor</strong> (izquierda), <strong>Base</strong> (centro), <strong>Colector</strong> (derecha), con el lado plano hacia ti.</li>
+      <li>Conecta el <strong>Emisor</strong> al rail negativo (tierra) de la protoboard.</li>
+      <li>Conecta el <strong>Colector</strong> al cátodo del LED (pata corta).</li>
+      <li>Conecta el ánodo del LED (pata larga) a la resistencia de 330 Ω, y esta al rail positivo (después del diodo).</li>
+      <li>Conecta la <strong>Base</strong> a la resistencia de 1 kΩ, y esta a un terminal del pulsador. El otro terminal del pulsador va al rail positivo.</li>
+      <li>Conecta la resistencia de <strong>10 kΩ</strong> entre la Base y el rail negativo (pull-down).</li>
+      <li>Alimenta el circuito: el LED debe encender <em>solo cuando presiones el pulsador</em>.</li>
+    </ol>
+
+    <h3>🔧 Grupo B: Montaje con transistor PNP</h3>
+    <ol>
+      <li>Identifica las patas del 2N2907: el orden físico es igual (Emisor-Base-Colector), pero el flujo es inverso.</li>
+      <li>Conecta el <strong>Emisor</strong> al rail positivo de la protoboard (después del diodo).</li>
+      <li>Conecta el <strong>Colector</strong> al ánodo del LED (pata larga).</li>
+      <li>Conecta el cátodo del LED (pata corta) a la resistencia de 330 Ω, y esta al rail negativo.</li>
+      <li>Conecta la <strong>Base</strong> a la resistencia de 1 kΩ, y esta a un terminal del pulsador. El otro terminal del pulsador va al rail negativo.</li>
+      <li>Conecta la resistencia de <strong>10 kΩ</strong> entre la Base y el rail positivo (pull-up).</li>
+      <li>Alimenta el circuito: el LED debe encender <em>por defecto</em> y apagarse cuando presiones el pulsador.</li>
+    </ol>
+
+    <h3>🔍 Paso 3: Observa y reflexiona (ambos grupos)</h3>
+    <p>¿El LED se comporta como esperabas? ¿Qué pasa si retiras la resistencia de 1 kΩ y conectas la base directamente a la fuente? <strong>⚠️ No lo hagas por más de un segundo: puedes dañar el transistor.</strong></p>
+
+    <h3>📏 Paso 4 (opcional): Verificación con multímetro</h3>
+    <p>Si tienes un multímetro, mide los siguientes voltajes y anótalos en tu bitácora:</p>
+    <ol>
+      <li>Voltaje entre Base y Emisor (V<sub>BE</sub>) con el pulsador presionado. Debe ser ≈ 0,7 V.</li>
+      <li>Voltaje entre Colector y Emisor (V<sub>CE</sub>) con el LED encendido. Debe ser ≈ 0,2 V (transistor en saturación).</li>
+      <li>Voltaje en el rail positivo después del diodo. Debe ser ≈ 3,8 V (4,5 V − 0,7 V del diodo).</li>
+    </ol>
+    <div class="highlight-box box-g10">
+      <p><strong>💡 ¿Qué significa esto?</strong> Estas mediciones confirman que el transistor está funcionando en <strong>saturación</strong> (como un interruptor cerrado) y que el diodo de protección está haciendo su trabajo.</p>
+    </div>
+
+    <h3>🤝 Paso 5: Síntesis comparativa (trabajo en parejas cruzadas)</h3>
+    <p>Busca un compañero del otro grupo y comparen sus montajes. Respondan juntos en la bitácora:</p>
+    <ol>
+      <li>¿En qué se diferencia el flujo de corriente entre el NPN y el PNP?</li>
+      <li>¿Cuál de los dos transistores enciende el LED "por defecto" y cuál lo enciende "al activar la base"?</li>
+      <li>Si tuvieras que diseñar una alarma que suene <em>cuando se corta la energía</em>, ¿qué transistor usarías y por qué?</li>
+    </ol>
+
+    <div class="highlight-box box-g10" style="margin-top: 1.5rem;">
+      <p><strong>📌 Conexión con la Semana 1:</strong> el transistor que acabas de montar es un interruptor controlado eléctricamente. Si lo usas en un sistema de seguridad (como la alarma del Caso 1), ¿qué tipo de fallo sería más seguro: que el transistor se quede encendido o apagado si falla? ¿Cambia la respuesta si usas NPN o PNP?</p>
     </div>
   </section>
 
+  <!-- SECCIÓN 7: CÁPSULA HISTÓRICA -->
   <section class="capsula-edison">
     <h2>📜 Los tres físicos que inventaron el interruptor sin dedos</h2>
     <p>En 1947, en los laboratorios de Bell Telephone, tres físicos trabajaban en cómo controlar la corriente sin partes móviles. Los tubos de vacío eran grandes, frágiles y se quemaban.</p>
@@ -224,7 +367,7 @@
   </section>
 
   <!-- DATO CURIOSO STEAM -->
-  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+  <div class="highlight-box box-g10" style="margin-top: 1rem;">
     <p>
       <strong>🔬 Dato curioso STEAM: El cerebro de los aviones modernos.</strong>
       Los aviones modernos tienen miles de sensores que miden todo, desde la presión del aire hasta la temperatura del motor. Toda esa información se procesa con transistores que toman decisiones en milisegundos. Si un sensor falla, el sistema debe pasar a un estado seguro para que el avión no se caiga. La física (sensores) y la electrónica (transistores) trabajan juntas para que el avión vuele seguro. ¡La próxima vez que tomes un avión, piensa en los millones de transistores que están cuidando de ti!
@@ -232,14 +375,15 @@
   </div>
   
   <figure class="figura-ruta figura-ruta--amplia">
-  <a href="img/infografia_grado10.png" target="_blank" rel="noopener">
-    <img src="img/infografia_grado10.png" alt="Infografía de síntesis sobre el interruptor sin dedos. Muestra la comparación entre el transistor y el relé, el concepto de falla activa versus falla inerte en sistemas a prueba de fallos, y la conexión con los chips de IA." />
-  </a>
-  <figcaption>
-    <strong>Fig. 4:</strong> Infografía de síntesis — El interruptor sin dedos. Articula la evolución del interruptor mecánico al transistor y el relé, el principio de diseño a prueba de fallos (falla inerte vs. activa) y su impacto en los chips de IA. <em>(Toca la imagen para ampliarla)</em>
-  </figcaption>
-</figure>
+    <a href="img/infografia_grado10.png" target="_blank" rel="noopener">
+      <img src="img/infografia_grado10.png" alt="Infografía de síntesis sobre el interruptor sin dedos." />
+    </a>
+    <figcaption>
+      <strong>Fig. 5:</strong> Infografía de síntesis — El interruptor sin dedos. Articula la evolución del interruptor mecánico al transistor y el relé, el principio de diseño a prueba de fallos (falla inerte vs. activa) y su impacto en los chips de IA. <em>(Toca la imagen para ampliarla)</em>
+    </figcaption>
+  </figure>
 
+  <!-- PODCAST -->
   <section class="podcast-section podcast-g10">
     <div class="podcast-header">
       <span style="display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em;">🎧 Audio-Guía · Episodio 1</span>
@@ -248,10 +392,11 @@
     <p style="font-size: 1.05rem; line-height: 1.5; margin: 0.3rem 0 0.6rem; color: #fff;"><strong>Dale play</strong> y descubre:</p>
     <ul style="list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.55rem;">
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">⚡</span><span><strong>El límite humano:</strong> por qué no podemos pulsar botones a la velocidad que necesita un chip.</span></li>
-      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>A prueba de fallos:</strong> cómo diseñar sistemas que se apaguen de forma segura.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🛡️</span><span><strong>Fail-safe:</strong> los tres casos reales (alarma, planta de pollos, marcapasos) y por qué un sistema debe apagarse para estar seguro.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧠</span><span><strong>Los chips de IA:</strong> miles de millones de interruptores microscópicos pensando al mismo tiempo.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔌</span><span><strong>El transistor (BJT vs. MOSFET):</strong> cómo una corriente diminuta controla una corriente enorme, y por qué el MOSFET permite meter miles de millones de interruptores en un chip sin que se derrita.</span></li>
       <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🧲</span><span><strong>El relé y su diferencia con el transistor:</strong> cómo un campo magnético cierra un circuito con un "clic", y por qué la industria pesada sigue prefiriéndolo sobre el transistor.</span></li>
+      <li style="display: flex; gap: 0.65rem; align-items: flex-start; background: rgba(255,255,255,0.15); padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; line-height: 1.45; color: #fff;"><span style="font-size: 1.3em; flex-shrink: 0; line-height: 1;">🔬</span><span><strong>El taller práctico:</strong> cómo montar un transistor NPN o PNP en la protoboard, con diodo de protección y condensador de filtrado.</span></li>
     </ul>
     <div class="podcast-player">
       <audio controls preload="metadata"><source src="audio/grado10.mp3" type="audio/mpeg" />Tu navegador no soporta el reproductor de audio.</audio>
@@ -263,8 +408,8 @@
     </p>
   </section>
 
-  <!-- BLOQUE IA (R-HTML-07 autocontenido) -->
-  <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4;">
+  <!-- CONEXIÓN IA -->
+  <div class="highlight-box box-g10">
     <p>
       <strong>🧠 Conexión con la IA: el transistor como unidad de cómputo.</strong> Los chips que entrenan modelos de IA contienen miles de millones de transistores. El <strong>MOSFET</strong> gasta muy poca energía cuando está apagado o encendido, y solo gasta en el instante en que cambia de estado. Esa es la razón por la que se pueden meter miles de millones de transistores en un chip. Cuando un modelo de IA se entrena, cada operación se reduce a millones de conmutaciones. El transistor no "piensa": conmuta.
     </p>
@@ -286,8 +431,7 @@
       <li><strong>La conexión con la IA:</strong> Si los chips de IA tienen miles de millones de transistores que conmutan millones de veces por segundo, ¿qué desafío energético crees que enfrenta la industria? ¿Cómo se podría mitigar?</li>
     </ul>
 
-    <!-- TRANSPOSICIÓN DIDÁCTICA -->
-    <div class="highlight-box" style="border-left-color: var(--c-g10); background: #f0fdf4; margin-top: 1rem;">
+    <div class="highlight-box box-g10" style="margin-top: 1rem;">
       <p><strong>👩‍🏫 Transposición didáctica (Ejercicio para tu rol docente):</strong></p>
       <p>Imagina que debes explicar el concepto de "falla segura" a estudiantes de grado 6°. ¿Qué ejemplo cotidiano usarías? ¿Cómo les explicarías que un sistema que se apaga solo es más seguro que uno que se queda encendido? Escribe tu respuesta en 4 líneas.</p>
     </div>
@@ -300,7 +444,7 @@
     </ul>
   </section>
 
-  <!-- INFO FAMILIA (R-FAM-03) -->
+  <!-- INFO FAMILIA -->
   <section class="info-familia">
     <h3>🏡 Lo que se apaga para estar seguro</h3>
     <p>

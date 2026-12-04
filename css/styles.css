@@ -1308,3 +1308,11 @@ Ajustes para pantallas medianas (421px - 768px)
   text-decoration: overline;
   padding: 0 2px;
 }
+
+/* ==========================================================================
+   Contenedor centrado (para botones y elementos inline)
+   ========================================================================== */
+.center-wrapper {
+  text-align: center;
+  margin: 1.5rem 0;
+}
